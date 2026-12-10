@@ -1,26 +1,21 @@
 package mk.tripwise.controller;
 
 import mk.tripwise.model.domain.Attraction;
-import mk.tripwise.model.domain.Destination;
-import mk.tripwise.repository.AttractionRepository;
+import mk.tripwise.service.AttractionService;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
 @RequestMapping("/attractions")
 public class AttractionController {
-    private final AttractionRepository repository;
+    private final AttractionService service;
 
-    public AttractionController(AttractionRepository repository) {
-        this.repository = repository;
+    public AttractionController(AttractionService service) {
+        this.service = service;
     }
 
     @GetMapping
     public List<Attraction> find(@RequestParam(required = false) Long destinationId) {
-        if (destinationId == null) {
-            return repository.findAll();
-        }
-        return repository.findByDestinationId(destinationId);
+        return service.find(destinationId);
     }
-
 }

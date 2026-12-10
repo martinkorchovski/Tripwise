@@ -1,0 +1,35 @@
+package mk.tripwise.model.domain;
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.*;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+public class Trip {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(optional = false)
+    private User user;
+
+    @ManyToOne(optional = false)
+    private Destination destination;
+
+    private LocalDate startDate;
+    private int numberOfDays;
+    private BigDecimal budget;
+
+    @ElementCollection
+    @Enumerated(EnumType.STRING)
+    private Set<Category> interests = new HashSet<>();
+
+    @OneToMany(mappedBy = "trip", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("dayNumber")
+    private List<TripDay> days = new ArrayList<>();
+}
