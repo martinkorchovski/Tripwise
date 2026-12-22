@@ -20,4 +20,6 @@ public class User {
     @JsonIgnore
     private String passwordHash;
     private String name;
+    private String role;
+    private Long sessionVersion;
 }

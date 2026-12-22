@@ -4,5 +4,5 @@ public enum Category {
     NATURE,
     MUSEUM,
     NIGHTLIFE,
-    FOOD
+    FOOD, HISTORY, BEACH, SPORT, ART, SHOPPING, FAMILY, WELLNESS, LANDMARK
 }

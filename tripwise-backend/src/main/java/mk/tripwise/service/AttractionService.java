@@ -8,7 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
-public class AttractionService {
+public class AttractionService implements Providers.AttractionProvider {
     private final AttractionRepository repository;
 
     public AttractionService(AttractionRepository repository) {

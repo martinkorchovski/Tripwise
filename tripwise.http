@@ -1,0 +1,49 @@
+@base = http://127.0.0.1:8080
+
+### Use a fresh local email and set TRIPWISE_TEST_PASSWORD in the IDE environment
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{"firstName":"Demo","lastName":"Traveller","email":"demo@example.org","password":"{{$processEnv TRIPWISE_TEST_PASSWORD}}"}
+
+###
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"email":"demo@example.org","password":"{{$processEnv TRIPWISE_TEST_PASSWORD}}"}
+
+> {% client.global.set("access",response.body.token); %}
+
+###
+GET {{base}}/auth/me
+Authorization: Bearer {{access}}
+
+###
+GET {{base}}/destinations
+
+###
+POST {{base}}/recommendations
+Content-Type: application/json
+
+{"departure":"Skopje","destinationId":null,"startDate":"2027-06-10","days":5,"travellers":2,"budget":1500,"currency":"EUR","style":"Culture","climate":"Any","pace":"Balanced","interests":["HISTORY","ART"],"transport":"Any","stay":"Hotel","driving":false,"roadKm":0,"consumption":7,"fuelPrice":1.7,"tolls":0,"parking":0,"extras":0,"contingency":5}
+
+###
+POST {{base}}/trips
+Authorization: Bearer {{access}}
+Content-Type: application/json
+
+{"departure":"Skopje","destinationId":1,"startDate":"2027-06-10","days":5,"travellers":2,"budget":1500,"currency":"EUR","style":"Culture","climate":"Any","pace":"Balanced","interests":["HISTORY","ART"],"transport":"Any","stay":"Hotel","driving":false,"roadKm":0,"consumption":7,"fuelPrice":1.7,"tolls":0,"parking":0,"extras":0,"contingency":5}
+
+> {% client.global.set("tripId",response.body.id); %}
+
+###
+GET {{base}}/trips/{{tripId}}/summary
+Authorization: Bearer {{access}}
+
+###
+GET {{base}}/trips/{{tripId}}/alternatives?day=1
+Authorization: Bearer {{access}}
+
+###
+POST {{base}}/auth/logout
+Authorization: Bearer {{access}}

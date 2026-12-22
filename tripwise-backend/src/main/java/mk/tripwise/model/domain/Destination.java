@@ -14,4 +14,6 @@ public class Destination {
 
     private String name;
     private String country;
+    private String region, continent, styles, climate, season, description, image;
+    private double latitude, longitude, nightly, food, localCost;
 }

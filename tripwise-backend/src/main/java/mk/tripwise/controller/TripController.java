@@ -1,41 +1,41 @@
 package mk.tripwise.controller;
 
-import mk.tripwise.model.domain.*;
-import mk.tripwise.model.dto.TripRequest;
-import mk.tripwise.service.*;
+import java.security.Principal;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
+import lombok.RequiredArgsConstructor;
+import mk.tripwise.repository.UserRepository;
+import mk.tripwise.service.TripService;
+import mk.tripwise.service.TripService.Edit;
+import mk.tripwise.model.domain.User;
+import mk.tripwise.model.dto.TripRequest;
 
-@RestController
-@RequestMapping("/trips")
+@RestController @RequestMapping("/trips") @RequiredArgsConstructor
 public class TripController {
-    private final TripService tripService;
-    private final PlannerService plannerService;
-    private final CostService costService;
-
-    public TripController(TripService tripService, PlannerService plannerService, CostService costService) {
-        this.tripService = tripService;
-        this.plannerService = plannerService;
-        this.costService = costService;
+    private final TripService service;
+    private final UserRepository users;
+    private User user(Principal p){return users.findByEmail(p.getName()).orElseThrow();}
+    @GetMapping Object list(Principal p){return service.all(user(p));}
+    @GetMapping("/{id}") Object get(Principal p,@PathVariable long id){return service.get(user(p),id);}
+    @GetMapping("/{id}/summary") Object summary(Principal p,@PathVariable long id){return service.get(user(p),id).plan().summary();}
+    @DeleteMapping("/{id}") void delete(Principal p,@PathVariable long id){service.delete(user(p),id);}
+    @PostMapping Object create(Principal p,@Valid @RequestBody TripRequest body){return service.save(user(p),null,body,null);}
+    @PutMapping("/{id}") Object update(Principal p,@PathVariable long id,@Valid @RequestBody TripRequest body){return service.save(user(p),id,body,null);}
+    @PostMapping("/{id}/duplicate") Object copy(Principal p,@PathVariable long id){return service.duplicate(user(p),id);}
+    @PostMapping("/{id}/generate") Object generate(Principal p,@PathVariable long id){
+        return service.edit(user(p),id,"generate",null,new Edit(0,null,0));
     }
-
-    @PostMapping
-    public Trip create(@RequestBody TripRequest request) {
-        return tripService.create(request);
+    @DeleteMapping("/{id}/activities/{activity}") Object remove(Principal p,@PathVariable long id,@PathVariable long activity){
+        return service.edit(user(p),id,"remove",activity,new Edit(0,null,0));
     }
-
-    @GetMapping
-    public List<Trip> findByUser(@RequestParam Long userId) {
-        return tripService.findByUser(userId);
+    @PostMapping("/{id}/activities/{activity}/{action:replace|move}")
+    Object change(Principal p,@PathVariable long id,@PathVariable long activity,@PathVariable String action,@RequestBody(required=false) Edit body){
+        return service.edit(user(p),id,action,activity,body==null?new Edit(0,null,0):body);
     }
-
-    @PostMapping("/{id}/generate")
-    public Trip generate(@PathVariable Long id) {
-        return plannerService.generate(id);
+    @PostMapping("/{id}/{action:add|regenerate}") Object day(Principal p,@PathVariable long id,@PathVariable String action,@RequestBody Edit body){
+        return service.edit(user(p),id,action,null,body);
     }
-
-    @GetMapping("/{id}/summary")
-    public TripSummary summary(@PathVariable Long id) {
-        return costService.summarize(id);
+    @GetMapping("/{id}/alternatives") Object options(Principal p,@PathVariable long id,@RequestParam int day,@RequestParam(required=false) Long activity){
+        return service.edit(user(p),id,"alternatives",activity,new Edit(day,null,0));
     }
 }

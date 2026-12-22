@@ -1,0 +1,59 @@
+# TripWise provider guide
+
+All planner features run on local catalogue data and demo cost models by default once dependencies have installed. No partner accounts, subscriptions or secrets are included. The browser independently requests Leaflet from unpkg, map tiles from OpenStreetMap and illustrative images from Unsplash. External service documentation was reviewed during development. Network restrictions prevented end-to-end verification of provider calls.
+
+**No external API key is needed for the current local application.** The server's JWT_SECRET and PostgreSQL password are application credentials, not provider keys. Live airline and lodging searches are not connected. Reserved partner credentials alone will not change that.
+
+## Enabling optional data
+
+In the backend PowerShell session, before starting the application, choose only the services whose terms apply to your use.
+
+```powershell
+$env:TRIPWISE_METEO='true'
+$env:TRIPWISE_RATES='true'
+# Only if you already operate an OSRM driving server on this port
+$env:TRIPWISE_OSRM='http://localhost:5000'
+.\start-dev.ps1
+```
+
+Omit the OSRM variable without an authorized server. Disable both boolean flags or leave them unset for local data only. Inspect GET /providers or open the footer for configuration and exchange sources. Enabled means an adapter is configured. The response for an individual search, rate, map or weather card is authoritative about successful retrieval.
+
+## Implemented adapters
+
+| Service | Behaviour and setup | Access and usage |
+|---|---|---|
+| [Open-Meteo forecast](https://open-meteo.com/en/docs) | TRIPWISE_METEO enables current model temperature, precipitation, WMO condition and seven local calendar days on destination pages. Half-hour cache. No extrapolation to future travel dates. | Public non-commercial endpoint without a key. [Pricing and limits](https://open-meteo.com/en/pricing) list 600 calls/min, 5,000/hour and 10,000/day. Commercial deployment needs appropriate licensed access and a different endpoint. |
+| [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Same flag. Press Search worldwide to send a departure query of 3–80 characters. Up to eight results with coordinates from GeoNames via Open-Meteo. One-day cache. Local suggestions never send keystrokes. External departures do not add cities to the itinerary catalogue. | Same non-commercial service restrictions. Attribute Open-Meteo and GeoNames. No separate GeoNames key for this integration. |
+| [Frankfurter v2](https://frankfurter.dev/) | TRIPWISE_RATES enables hourly reference-rate retrieval for USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD per EUR. Invalid, future, unavailable or more than seven-day-old rates use labelled demonstration values per currency. EUR is the base. Source and publication date are shown in the budget. | Public no-key reference data. No approval required for the documented API. No guaranteed quota assumed. Respect fair use and underlying data licences. Rates are not executable payment quotes. |
+| [OSRM Route service](https://project-osrm.org/docs/v5.24.0/api/) | TRIPWISE_OSRM is an origin with no path or credentials. Use HTTPS or local HTTP loopback. A driving itinerary sends 2–30 public stop coordinates including the central return. Line geometry, time and length are shown as a separate preview with a six-hour cache. Scheduling and intercity fuel estimates still use the local model. | Use a self-hosted driving instance or a compatible authorized host without client-side secrets. Self-hosting has no vendor API key or free hosted quota. Host limits apply. No shared demo server configured. |
+| [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) | Browser loads Leaflet 1.9.4 with integrity checks. Interactive maps request visible tiles only with attribution. No client key or environment setting. | Standard tile service is shared and best effort with no SLA. Keep attribution, browser caching and referrer, avoid prefetch and offline downloads. Arrange dedicated hosting for production traffic. |
+| [Unsplash](https://unsplash.com/license) | Static images.unsplash.com URLs for editorial imagery. No search API or API key. The local SVG is a fallback. | Review individual image subjects and applicable rights before publication. No API quota assumed for an image search service. |
+
+## Partner options evaluated
+
+These are **not live connectors**. No live credentials were found or requested. The environment names below are reserved placeholders. Setting them alone cannot activate these services. A future authorized backend adapter must implement quote retrieval, data validation, expiry, attribution, link handling and contract tests against the granted product. Never send keys through Vite.
+
+| Provider | How to obtain access | Limits and current state |
+|---|---|---|
+| [Skyscanner](https://developers.skyscanner.net/docs/getting-started/authentication) | Use the [official partner application](https://www.partners.skyscanner.net/contact/general), apply to Partnerships, await approval and store the issued key as SKYSCANNER_API_KEY. Use the documented server-side x-api-key header for [create and poll](https://developers.skyscanner.net/docs/flights-live-prices/overview). | [Standard limits](https://developers.skyscanner.net/docs/getting-started/rate-limits) list 100 flight-create and 500 flight-poll requests per minute. Contract-specific limits prevail. No unconditional free tier assumed. |
+| [Booking.com Demand](https://developers.booking.com/demand/docs/getting-started/prerequisites) | Become a managed affiliate, obtain Partner Centre access and generate an API token and affiliate ID. Reserve BOOKING_API_TOKEN and BOOKING_AFFILIATE_ID on the server. | Approval required. Verify free allowance, contract-specific quotas, caching and display restrictions in the partner portal. |
+| [Expedia Rapid](https://developers.expediagroup.com/rapid/setup) | Apply for partner onboarding and complete launch requirements. Reserve EXPEDIA_API_KEY and EXPEDIA_SECRET for the approved product. | No unauthenticated inventory assumed. Confirm credential type, pricing and limits with the partner team. |
+| [Amadeus Flight Offers](https://developers.amadeus.com/self-service/category/flights/api-doc/flight-offers-search) | Check current service availability and onboarding directly with Amadeus before choosing it. AMADEUS_CLIENT_ID and AMADEUS_CLIENT_SECRET are reserved only. | The documentation page did not expose enough information here to confirm active onboarding, free quotas or approval terms. |
+| [OpenRouteService](https://openrouteservice.org/dev/) | Alternative to OSRM. Check current API key eligibility in the developer portal. ORS_API_KEY reserved. | Review [hosted restrictions](https://openrouteservice.org/restrictions/) and plan limits before use. No free allowance or partner access assumed. |
+| [Public Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | No integration or variable. No public autocomplete calls. | The public service prohibits client autocomplete and limits requests to one per second. Local suggestions and explicit Open-Meteo searches serve this application. |
+
+## Reliability and privacy
+
+ProviderHttp uses fixed service URLs, two-second connection and four-second request timeouts, no redirects, a bounded 200-entry cache, a one-second per-host gap and backoff on failure or HTTP 429. Concurrent misses may fall back during cooldown. This per-process cache does not guarantee daily provider quotas. Add shared quota enforcement before public deployment. No user identifiers, passwords, JWTs, budgets or checklists are sent to providers. Explicit geocoding sends search text, forecast sends city coordinates and routing sends the stop sequence. Browser asset hosts can see network and request metadata. Never type personal addresses in the departure search.
+
+Service interfaces live in Providers.java. DemoProvider implements flight, ground and accommodation estimates. Cabin factors are illustrative and airport codes are notes only. Stays assume the centre with no real room inventory. Bus and train options are arithmetic estimates without timetable or seat claims. There is no real airline, hotel, transit or payment integration.
+
+## Editorial photography
+
+TripWise uses the existing Unsplash image URLs in the local catalogue (see tripwise-frontend/src/editorial.json and the demo migrations). The lake hero uses [this image](https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1). The following photographs replace generic landscape fallbacks for cities with no stored photo.
+
+- [Innsbruck by Sinthujan Thangavelu](https://unsplash.com/photos/colorful-buildings-line-a-river-with-mountains-behind-fmdjpdYbXZE)
+- [Hurghada by Jean Carlo Emer](https://unsplash.com/photos/beach-scene-with-umbrellas-and-lounge-chairs-THql0b6KGuA)
+- [Nice by Johan Mouchet](https://unsplash.com/photos/promenade-des-anglais-in-nice-IJG2n_Nb020)
+
+Each listed source page identifies the photograph as free under the [Unsplash License](https://unsplash.com/license). Attribution is appreciated and provided on the Data sources page. The original catalogue does not record photographer pages for every legacy CDN URL. Verify remaining provenance and delivery before public release. The browser requests responsive crops and falls back to a local illustration on failure. No photo download, live CDN check or visual verification was possible in this environment.
