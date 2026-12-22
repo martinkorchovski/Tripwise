@@ -25,7 +25,7 @@ Omit the OSRM variable without an authorized server. Disable both boolean flags 
 | [Open-Meteo forecast](https://open-meteo.com/en/docs) | TRIPWISE_METEO enables current model temperature, precipitation, WMO condition and seven local calendar days on destination pages. Half-hour cache. No extrapolation to future travel dates. | Public non-commercial endpoint without a key. [Pricing and limits](https://open-meteo.com/en/pricing) list 600 calls/min, 5,000/hour and 10,000/day. Commercial deployment needs appropriate licensed access and a different endpoint. |
 | [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Same flag. Press Search worldwide to send a departure query of 3–80 characters. Up to eight results with coordinates from GeoNames via Open-Meteo. One-day cache. Local suggestions never send keystrokes. External departures do not add cities to the itinerary catalogue. | Same non-commercial service restrictions. Attribute Open-Meteo and GeoNames. No separate GeoNames key for this integration. |
 | [Frankfurter v2](https://frankfurter.dev/) | TRIPWISE_RATES enables hourly reference-rate retrieval for USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD per EUR. Invalid, future, unavailable or more than seven-day-old rates use labelled demonstration values per currency. EUR is the base. Source and publication date are shown in the budget. | Public no-key reference data. No approval required for the documented API. No guaranteed quota assumed. Respect fair use and underlying data licences. Rates are not executable payment quotes. |
-| [OSRM Route service](https://project-osrm.org/docs/v5.24.0/api/) | TRIPWISE_OSRM is an origin with no path or credentials. Use HTTPS or local HTTP loopback. A driving itinerary sends 2–30 public stop coordinates including the central return. Line geometry, time and length are shown as a separate preview with a six-hour cache. Scheduling and intercity fuel estimates still use the local model. | Use a self-hosted driving instance or a compatible authorized host without client-side secrets. Self-hosting has no vendor API key or free hosted quota. Host limits apply. No shared demo server configured. |
+| [OSRM Route service](https://project-osrm.org/docs/v5.24.0/api/) | TRIPWISE_OSRM is an origin with no path or credentials. Use HTTPS or local HTTP loopback. A driving itinerary sends 2–30 public stop coordinates including the central return. Line geometry, time and length are shown as a separate preview with a six-hour cache. Daily time limits use local estimates. A chosen city can also trigger one OSRM request for origin, destination and origin. Each returned leg feeds the car budget. Responses lacking both legs, valid GeoJSON or three waypoint snaps within 5 km fall back to the estimate. | Use a self-hosted driving instance or a compatible authorized host without client-side secrets. Self-hosting has no vendor API key or free hosted quota. Host limits apply. No shared demo server configured. |
 | [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) | Browser loads Leaflet 1.9.4 with integrity checks. Interactive maps request visible tiles only with attribution. No client key or environment setting. | Standard tile service is shared and best effort with no SLA. Keep attribution, browser caching and referrer, avoid prefetch and offline downloads. Arrange dedicated hosting for production traffic. |
 | [Unsplash](https://unsplash.com/license) | Static images.unsplash.com URLs for editorial imagery. No search API or API key. The local SVG is a fallback. | Review individual image subjects and applicable rights before publication. No API quota assumed for an image search service. |
 
@@ -44,7 +44,7 @@ These are **not live connectors**. No live credentials were found or requested. 
 
 ## Reliability and privacy
 
-ProviderHttp uses fixed service URLs, two-second connection and four-second request timeouts, no redirects, a bounded 200-entry cache, a one-second per-host gap and backoff on failure or HTTP 429. Concurrent misses may fall back during cooldown. This per-process cache does not guarantee daily provider quotas. Add shared quota enforcement before public deployment. No user identifiers, passwords, JWTs, budgets or checklists are sent to providers. Explicit geocoding sends search text, forecast sends city coordinates and routing sends the stop sequence. Browser asset hosts can see network and request metadata. Never type personal addresses in the departure search.
+ProviderHttp uses fixed service URLs, two-second connection and four-second request timeouts, no redirects, a bounded 200-entry cache, a one-second per-host gap and backoff on failure or HTTP 429. Concurrent misses may fall back during cooldown. This per-process cache does not guarantee daily provider quotas. Add shared quota enforcement before public deployment. No account identity, account password, JWT, budget or checklist is sent to providers. The dedicated Duffel test adapter uses its own server-side access token. Explicit geocoding sends search text, forecast sends city coordinates and routing sends the stop sequence. Browser asset hosts can see network and request metadata. Never type personal addresses in the departure search.
 
 Service interfaces live in Providers.java. DemoProvider implements flight, ground and accommodation estimates. Cabin factors are illustrative and airport codes are notes only. Stays assume the centre with no real room inventory. Bus and train options are arithmetic estimates without timetable or seat claims. There is no real airline, hotel, transit or payment integration.
 
@@ -57,3 +57,45 @@ TripWise uses the existing Unsplash image URLs in the local catalogue (see tripw
 - [Nice by Johan Mouchet](https://unsplash.com/photos/promenade-des-anglais-in-nice-IJG2n_Nb020)
 
 Each listed source page identifies the photograph as free under the [Unsplash License](https://unsplash.com/license). Attribution is appreciated and provided on the Data sources page. The original catalogue does not record photographer pages for every legacy CDN URL. Verify remaining provenance and delivery before public release. The browser requests responsive crops and falls back to a local illustration on failure. No photo download, live CDN check or visual verification was possible in this environment.
+
+## Provider activation and verification for this revision
+
+Live API traffic was unavailable in the sandbox. Source and provider pages were reviewed. A configured flag reports capability, never a guarantee of a successful request. No paid subscriptions or partner accounts were activated.
+
+### Driving
+
+- OSRM needs road data covering the entire journey, including border regions, prepared with the driving profile. Use the [official server setup](https://github.com/Project-OSRM/osrm-backend) on your own infrastructure. Set TRIPWISE_OSRM to its authorized origin before backend startup. No shared public demonstration server is used. Fixture tests verify asymmetric distance, travel times and shared costs. A server response may contain ferries and does not establish legal travel, road closures, tolls or live traffic.
+- [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) use api=1 with encoded origin, destination and travelmode for external driving and transit. The links are tested for direction and Unicode encoding. No account, key or Maps Platform billing is needed for these URLs. [Google Routes API](https://developers.google.com/maps/documentation/routes/usage-and-billing) is separate and unimplemented. It requires billing and authenticated access.
+- [OpenRouteService](https://openrouteservice.org/dev/) offers developer access under [published plans](https://openrouteservice.org/plans/). ORS_API_KEY remains reserved. No ORS connector is enabled.
+
+### Flight search
+
+[Duffel](https://duffel.com/) offers [flight onboarding](https://duffel.com/docs/guides/getting-started-with-flights), [offer requests](https://duffel.com/docs/api/offer-requests) and [offer fields](https://duffel.com/docs/api/offers). Use the official site to sign up, select Developer test mode and create a test token under Access tokens. Check [pricing](https://duffel.com/pricing) including search fees before any production work. The dashboard registration URL could not be independently loaded here. This project accepts only developer test tokens. No billing or live search is activated.
+
+In the backend PowerShell window before startup
+
+```powershell
+$env:DUFFEL_TEST_TOKEN = [Net.NetworkCredential]::new('',(Read-Host 'Duffel test token' -AsSecureString)).Password
+.\start-dev.ps1 -BackendOnly
+```
+
+Sign in and open Compare transport. Expand Duffel test flight search. Only explicit searches send IATA codes, adult count, dates and cabin to the Duffel v2 API. A 3-second connection timeout, 12-second overall timeout, 7-second supplier window, 5-second request gap, two-minute bounded cache and ten-minute HTTP 429 cooldown apply. Returned test offers are filtered by route, dates, expiration and price. Fixture tests cover parsing and rejection of unsupported responses. No actual test credential or live response was available. Test offers are never used as authoritative budget figures. Live use would require separately reviewed supplier terms, access and fare revalidation.
+
+### External searches and transport partnerships
+
+Links below open searches outside TripWise. Users enter trip details there. They require no key for ordinary navigation. No official authorization for automated inventory access was supplied. No partner-only parameters or unverified booking links are generated. Pricing, free tiers and quotas for partner services must be confirmed during onboarding. No environment variable activates the following link-only providers.
+
+| Search page | Integration or application information |
+|---|---|
+| [FlixBus](https://www.flixbus.com/) | [Affiliate partners](https://global.flixbus.com/company/partners/affiliate-partners). Affiliate access alone does not establish API entitlement. |
+| [Busbud](https://www.busbud.com/) | [Distribution partnership](https://www.busbud.com/en/distribution). Request access directly. |
+| [Omio](https://www.omio.com/) | [Affiliate programme](https://www.omio.com/affiliate). Confirm distribution rights separately. |
+| [Skopje bus station](https://skopjebus.mk/en/app/lines/) | Local timetable lookup. No public inventory API confirmed. |
+| [Deutsche Bahn](https://int.bahn.de/en) and [Trainline](https://www.thetrainline.com/) | Search links. [Trainline partnerships](https://www.thetrainline.com/about-us/partnerships) and [Rail Europe](https://agent.raileurope.com/) require onboarding for distribution. No direct international route assumed. |
+| [GTFS](https://gtfs.org/documentation/schedule/reference/) | Public specification. No licensed, current cross-border feed selected. No feed imports or fare inference. |
+| [Google Flights](https://www.google.com/travel/flights) and [Skyscanner](https://www.skyscanner.com/) | Search links only. Google returned an unsupported-browser page to the web tool. See Skyscanner partner requirements above. |
+| [Booking.com](https://www.booking.com/) and [Expedia](https://www.expedia.com/) | External lodging searches only. See Demand and Rapid requirements above. A Google Maps area search is prefilled by location. |
+
+### Geography and media
+
+[GeoNames](https://www.geonames.org/login) is used through Open-Meteo. [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) and [OpenTripMap](https://dev.opentripmap.org/) were considered for points of interest. Neither has a connector or configured key. Consult current dataset licensing and provider plans before automated use. City autocomplete and attraction suggestions use the limited local dataset. V6 adds Sofia, Ohrid and Athens with approximate planning coordinates, sample prices and sample ratings. See [Sofia tourism](https://www.visitsofia.bg/), [North Macedonia tourism](https://northmacedonia-timeless.com/eng/things_to_do/senses/touch/archaeology/plaosnik/) and [Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/acropolis-of-athens). Additional Unsplash source pages are [Sofia](https://unsplash.com/photos/3QDDixL_FRo), [Ohrid](https://unsplash.com/photos/M0XZ5ZX9h1I) and [Athens](https://unsplash.com/photos/kLT5Lne_ESk). Their image delivery was not verified in a browser.

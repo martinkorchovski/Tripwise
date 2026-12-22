@@ -27,14 +27,29 @@ class AccessTest {
     @Test void flywayCreatedSeededTestSchema(){
         var versions=database.queryForList(
             "select version from flyway_schema_history where success = true and version is not null",String.class);
-        assertTrue(versions.containsAll(List.of("1","2","3","4","5")));
-        assertTrue(database.queryForObject("select count(*) from destination",Integer.class)>=13);
-        assertTrue(database.queryForObject("select count(*) from attraction",Integer.class)>=65);
+        assertTrue(versions.containsAll(List.of("1","2","3","4","5","6")));
+        assertTrue(database.queryForObject("select count(*) from destination",Integer.class)>=16);
+        assertTrue(database.queryForObject("select count(*) from attraction",Integer.class)>=80);
     }
     @Autowired ObjectMapper mapper;
+    @Autowired org.springframework.web.context.WebApplicationContext context;
+    @Autowired org.springframework.security.web.FilterChainProxy security;
     final HttpClient http=HttpClient.newHttpClient();
 
     String call(String method,String path,String token,Object body,int expected) throws Exception {
+        // Same controller, filters, token handling and assertions in network-restricted environments.
+        if(Boolean.getBoolean("tripwise.test.inProcess")){
+            var mvc=org.springframework.test.web.servlet.setup.MockMvcBuilders.webAppContextSetup(context)
+                .addFilters(security).build();
+            var req=org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+                .request(org.springframework.http.HttpMethod.valueOf(method),path).contentType("application/json");
+            if(token!=null)req.header("Authorization","Bearer "+token);
+            if(body!=null)req.content(mapper.writeValueAsBytes(body));
+            var result=mvc.perform(req).andReturn().getResponse();
+            assertEquals(expected,result.getStatus(),method+" "+path);
+            assertFalse(result.getContentAsString().contains("passwordHash"));
+            return result.getContentAsString();
+        }
         var request=HttpRequest.newBuilder(URI.create("http://localhost:"+port+path))
             .header("Content-Type","application/json");
         if(token!=null) request.header("Authorization","Bearer "+token);
@@ -92,6 +107,32 @@ class AccessTest {
         call("DELETE","/destinations/"+id,admin,null,409);
         call("DELETE","/attractions/"+sid,admin,null,200);
         call("DELETE","/destinations/"+id,admin,null,200);
+        call("POST","/providers/flight-search",null,Map.of(),401);
+        var prague=new mk.tripwise.model.dto.TripRequest(3L,"Skopje, North Macedonia",java.time.LocalDate.of(2027,5,10),
+            5,2,1500,"EUR",Set.of(mk.tripwise.model.domain.Category.ART,mk.tripwise.model.domain.Category.FOOD,
+            mk.tripwise.model.domain.Category.LANDMARK),"City breaks","Any","Balanced","Any","Apartment",false,0,7,1.7,0,0,0,5,null);
+        var preview=mapper.readTree(call("POST","/recommendations",null,prague,200)).get(0);
+        assertEquals("Prague",preview.path("destination").path("name").asString());
+        var plan=mapper.readTree(call("POST","/trips",token,prague,200));
+        assertEquals(5,plan.path("plan").path("days").size());
+        var planned=plan.path("plan").path("summary");
+        assertEquals("Apartment",planned.path("stay").path("name").asString());
+        assertEquals(5,planned.path("offers").path("journeys").size());
+        assertEquals(7,planned.path("offers").path("stays").size());
+        assertEquals(preview.path("plan").path("summary").path("total"),planned.path("total"));
+        var savedPath="/trips/"+plan.path("id").asLong();
+        tools.jackson.databind.JsonNode first=null;
+        for(var day:plan.path("plan").path("days"))
+            for(var stop:day.path("activities"))if(stop.path("tickets").asDouble()>0)first=stop;
+        assertNotNull(first);
+        String removal=savedPath+"/activities/"+first.path("id").asLong();
+        call("DELETE",removal,admin,null,404);
+        var changed=mapper.readTree(call("DELETE",removal,token,null,200));
+        var again=mapper.readTree(call("GET",savedPath,token,null,200));
+        assertEquals(changed.path("plan"),again.path("plan"));
+        assertTrue(again.path("plan").path("summary").path("total").asDouble()<planned.path("total").asDouble());
+        System.out.printf("Prague authenticated trip: %.2f EUR before and %.2f after removal%n",planned.path("total").asDouble(),
+            again.path("plan").path("summary").path("total").asDouble());
         call("POST","/auth/logout",token,null,200);
         call("GET","/auth/me",token,null,401);
     }

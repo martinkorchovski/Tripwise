@@ -47,6 +47,10 @@ public class RecommendationService {
             if(p.climate().equalsIgnoreCase(d.getClimate())){score+=10; reasons.add(d.getClimate()+" climate");}
         }
         int journey=summary.journey().minutes();
+        if(summary.journey().name().equals("Car")&&summary.offers().road()!=null){
+            journey=Math.max(journey,summary.offers().road().returnMinutes());
+            reasons.add("Driving time from OSRM");
+        }
         if(journey<360){score+=5;reasons.add("Under 6 hours each way");}
         long active=days.stream().filter(day->!day.isEmpty()).count();
         score+=(int)(5*active/p.days());

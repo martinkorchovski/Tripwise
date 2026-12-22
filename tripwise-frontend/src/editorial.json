@@ -895,5 +895,212 @@
         "id": -5
       }
     ]
+  },
+  {
+    "name": "Sofia",
+    "country": "Bulgaria",
+    "region": "Sofia City",
+    "continent": "Europe",
+    "styles": "City breaks, Culture, History, Budget, Food",
+    "climate": "Mild",
+    "season": "4,5,6,9",
+    "description": "Walk from a gold-domed cathedral to theatre gardens and Roman ruins.",
+    "latitude": 42.6977,
+    "longitude": 23.3219,
+    "nightly": 55,
+    "food": 20,
+    "localCost": 4,
+    "image": "https://images.unsplash.com/photo-1547629872-05cec7e4ff6c?auto=format&fit=crop&w=1100&q=82",
+    "id": -14,
+    "sights": [
+      {
+        "name": "Alexander Nevsky Cathedral",
+        "category": "LANDMARK",
+        "latitude": 42.6959,
+        "longitude": 23.3329,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -66
+      },
+      {
+        "name": "Ivan Vazov National Theatre",
+        "category": "ART",
+        "latitude": 42.6943,
+        "longitude": 23.326,
+        "price": 12,
+        "durationMinutes": 110,
+        "rating": 4,
+        "id": -67
+      },
+      {
+        "name": "Ancient Serdica",
+        "category": "HISTORY",
+        "latitude": 42.6978,
+        "longitude": 23.3226,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -68
+      },
+      {
+        "name": "Borisova Gradina",
+        "category": "NATURE",
+        "latitude": 42.6848,
+        "longitude": 23.3439,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -69
+      },
+      {
+        "name": "Central Market Hall",
+        "category": "FOOD",
+        "latitude": 42.6998,
+        "longitude": 23.322,
+        "price": 6,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -70
+      }
+    ]
+  },
+  {
+    "name": "Ohrid",
+    "country": "North Macedonia",
+    "region": "Southwestern",
+    "continent": "Europe",
+    "styles": "Nature, Culture, Budget, Beach, Romantic, Family",
+    "climate": "Mild",
+    "season": "5,6,7,8,9",
+    "description": "Follow lakeside paths from the old port to the cliffs at Kaneo.",
+    "latitude": 41.112,
+    "longitude": 20.799,
+    "nightly": 48,
+    "food": 17,
+    "localCost": 3,
+    "image": "https://images.unsplash.com/photo-1611845697829-77c54b55801b?auto=format&fit=crop&w=1100&q=82",
+    "id": -15,
+    "sights": [
+      {
+        "name": "Saint John at Kaneo",
+        "category": "LANDMARK",
+        "latitude": 41.1111,
+        "longitude": 20.7889,
+        "price": 3,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -71
+      },
+      {
+        "name": "Plaosnik",
+        "category": "HISTORY",
+        "latitude": 41.1127,
+        "longitude": 20.7909,
+        "price": 3,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -72
+      },
+      {
+        "name": "Samuel Fortress",
+        "category": "HISTORY",
+        "latitude": 41.115,
+        "longitude": 20.7906,
+        "price": 3,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -73
+      },
+      {
+        "name": "Ancient Theatre of Ohrid",
+        "category": "ART",
+        "latitude": 41.1145,
+        "longitude": 20.7932,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -74
+      },
+      {
+        "name": "Potpesh Beach",
+        "category": "BEACH",
+        "latitude": 41.1108,
+        "longitude": 20.792,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4,
+        "id": -75
+      }
+    ]
+  },
+  {
+    "name": "Athens",
+    "country": "Greece",
+    "region": "Attica",
+    "continent": "Europe",
+    "styles": "City breaks, History, Culture, Food, Nightlife",
+    "climate": "Warm",
+    "season": "3,4,5,9,10",
+    "description": "Explore the Acropolis, then head into the market streets around Monastiraki.",
+    "latitude": 37.9838,
+    "longitude": 23.7275,
+    "nightly": 81,
+    "food": 27,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1571759796533-4aa0e23f040c?auto=format&fit=crop&w=1100&q=82",
+    "id": -16,
+    "sights": [
+      {
+        "name": "Acropolis of Athens",
+        "category": "HISTORY",
+        "latitude": 37.9715,
+        "longitude": 23.7257,
+        "price": 30,
+        "durationMinutes": 120,
+        "rating": 4,
+        "id": -76
+      },
+      {
+        "name": "Acropolis Museum",
+        "category": "MUSEUM",
+        "latitude": 37.9684,
+        "longitude": 23.7285,
+        "price": 20,
+        "durationMinutes": 100,
+        "rating": 4,
+        "id": -77
+      },
+      {
+        "name": "National Garden",
+        "category": "NATURE",
+        "latitude": 37.9726,
+        "longitude": 23.738,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -78
+      },
+      {
+        "name": "Varvakios Central Market",
+        "category": "FOOD",
+        "latitude": 37.981,
+        "longitude": 23.7267,
+        "price": 7,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -79
+      },
+      {
+        "name": "Monastiraki Square",
+        "category": "LANDMARK",
+        "latitude": 37.9761,
+        "longitude": 23.7258,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -80
+      }
+    ]
   }
 ]

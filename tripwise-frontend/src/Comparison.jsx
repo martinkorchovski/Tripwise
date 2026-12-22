@@ -4,6 +4,9 @@ import {Field,Photo} from './Controls'
 import {Icon,Filters} from './Visuals'
 import {money} from './api'
 import {daysFrom} from './travel'
+import FlightSearch from './FlightSearch'
+import Road from './Road'
+import {searches} from './connections'
 import MapView from './Map'
 
 export default function Comparison({stay,p,d,s,select}){
@@ -11,7 +14,8 @@ export default function Comparison({stay,p,d,s,select}){
   const [minimum,floor]=useState('')
   const [types,pick]=useState([]),[max,cap]=useState(''),[hours,limit]=useState('')
   const [reverse,back]=useState(false),[sort,order]=useState('Recommended'),[map,view]=useState(false)
-  const offers=stay?s.offers.stays:s.offers.journeys
+  const road=s.offers.road
+  const offers=stay?s.offers.stays:s.offers.journeys.map(o=>o.name==='Car'&&road&&reverse?{...o,minutes:road.returnMinutes}:o)
   const current=stay?s.stay:s.journey
   const cash=n=>money(n,p.currency)
   const rank=o=>{
@@ -43,22 +47,34 @@ export default function Comparison({stay,p,d,s,select}){
       <section>
         <div className="rail">{(stay?['Recommended','Cheapest','Budget fit']:['Recommended','Cheapest','Fastest','Best value']).map(t=><button key={t} className="chip" aria-pressed={t===sort} onClick={()=>order(t)}>{t}</button>)}</div>
         {sort==='Best value'&&<small>Equal weight for relative duration and group cost.</small>}
-        <p>{s.offers.source} · {stay?'Illustrative stays':'Round-trip estimates, same duration assumed each way'} · No bookings</p>
+        <p>{s.offers.source} · {stay?'Illustrative stays':'Round-trip estimates · sample travel times'} · No bookings</p>
         {stay?<button className="chip" onClick={()=>view(!map)}>{map?'Hide map':'Show centre on map'}</button>:
           ['Outbound','Return'].map((t,i)=><button className="link" key={t} aria-pressed={reverse===!!i} onClick={()=>back(!!i)}>{t} · {dates[i]}</button>)}
+        <div className="outlinks"><small>External search · check dates and availability on the provider site</small>
+          {stay&&searches('Stay',p.departure,d).map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
+        </div>
+        {!stay&&(!types.length||types.includes('Flight'))&&<FlightSearch p={p} d={d}/>}
         {map&&<MapView city={d} stops={[]}/>}
         {!results.length&&<p className="warn">No estimates meet these limits. Reset the filters to see all options.</p>}
         {results.map(o=><article key={o.name} className={'offer '+(o.name===current.name?'picked':'')}>
           {stay?<Photo city={d} category={false}/>:<strong><Icon name={o.name} size={26}/> {o.name}</strong>}
-          <section>{stay?<><h3>{o.accommodation?.property||o.name}</h3><p>{d.name} · {o.name} estimate</p><small>Destination image · {p.days-1} nights</small></>:
+          <section><span className="sourceBadge">{stay?'Sample accommodation':o.name==='Car'?road?'Verified routing data · estimated costs':'Driving estimate':'Demo fare · no timetable'}</span>
+            {stay?<><h3>{o.accommodation?.property||o.name}</h3><p>{d.name} · {o.name} estimate</p><small>Destination image · {p.days-1} nights</small></>:
             <><b>{Math.floor(o.minutes/60)}h {o.minutes%60}m</b><div className="journey">{reverse?d.name:p.departure}<i/><Icon name="arrow"/>{reverse?p.departure:d.name}</div></>}
+            {!stay&&<div className="outlinks">{searches(o.name,p.departure,d,reverse).map(([name,url])=><a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div>}
+            {o.name==='Car'&&<p>{road?(reverse?road.returnKm:road.outboundKm).toFixed(1)+' km by road · OSRM':p.roadKm?p.roadKm+' km entered each way':'Estimated from geographic distance · no verified road route'}</p>}
             <details><summary>Estimate details</summary><small>{o.source} · {o.total===current.total?'Same total as selected':cash(Math.abs(current.total-o.total))+(o.total>current.total?' more':' less')+' before reserve'}</small>
-              {o.name==='Car'&&<p>{Math.round(100*o.fuel/p.fuelPrice/p.consumption)} km return · {p.roadKm?'Entered distance':'Based on straight-line distance'} · {p.consumption} L/100 km at {cash(p.fuelPrice)}/L · Fuel {cash(o.fuel)} · Tolls {cash(p.tolls)} · Parking {cash(p.parking)}</p>}
+              {o.name==='Car'&&<p>{(o.fuel/p.fuelPrice).toFixed(1)} L return · {p.consumption} L/100 km at {cash(p.fuelPrice)}/L · Fuel {cash(o.fuel)} · Tolls {cash(p.tolls)} · Parking {cash(p.parking)}. Tolls and parking use your assumptions.</p>}
               {o.flight&&<p>{o.flight.carrier} · {o.flight.stops} stops · {o.flight.departure} – {o.flight.arrival}</p>}
             </details>
           </section>
           <div>{o.name===current.name&&<span className="eyebrow">✓ Selected</span>}<strong>{cash(o.total)}</strong><small>{cash(o.unit)} / {stay?'night':'traveller'}</small>
             <button disabled={busy} onClick={()=>select(stay?'stay':'transport',o.name)}>Select {o.name}</button></div>
+          {o.name==='Car'&&road&&<div className="drivePreview">
+            <b>Round trip · {(road.outboundKm+road.returnKm).toFixed(1)} km</b>
+            <p>Outbound {road.outboundMinutes} min · Return {road.returnMinutes} min · Routed {new Date(road.fetched).toLocaleString()}</p>
+            <Road road={road} from={p.departure} to={d.name}/>
+          </div>}
         </article>)}
       </section>
     </div>

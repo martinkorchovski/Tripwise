@@ -3,6 +3,7 @@ import {api,money} from './api'
 import {Budget} from './Explore'
 import MapView from './Map'
 import {Checklist,Export} from './Workspace'
+import {directions} from './connections'
 import {schedule} from './travel'
 import {Field} from './Controls'
 
@@ -30,6 +31,10 @@ export default function Itinerary({trip,run,setTrip,edit}) {
     <div className="actions"><button onClick={()=>edit(trip)}>Edit preferences</button>
     <button className="chip" onClick={()=>confirm('Regenerate all days?')&&update('/generate')}>Regenerate trip</button>
     <a href="#trips">My trips</a></div>
+    {s.journey.name==='Car'&&<div className="outlinks">
+      <b>{s.offers.road?'OSRM · '+(s.offers.road.outboundKm+s.offers.road.returnKm).toFixed(1)+' km return':'Estimated drive · no verified road route'}</b>
+      <a href={directions(p.departure,d.name+', '+d.country)} target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+    </div>}
     <Export trip={trip}/>
     <div className="split timeline"><section>
     {plan.days.map((_,i)=><button className="chip" key={i} aria-pressed={i===index} onClick={()=>{highlight(null);select(i);setChoices(null)}}>Day {i+1}</button>)}

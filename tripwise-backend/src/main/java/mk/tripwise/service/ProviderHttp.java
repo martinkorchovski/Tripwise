@@ -44,7 +44,9 @@ public class ProviderHttp {
                 }
             }
             if(response.statusCode()==429){
-                long delay=response.headers().firstValueAsLong("Retry-After").orElse(600);
+                long delay=600;
+                try{delay=response.headers().firstValueAsLong("Retry-After").orElse(600);}
+                catch(NumberFormatException ignored){ /* HTTP-date or unknown format, retain cooldown */ }
                 pause(uri,Math.max(60,Math.min(delay,86400)));
                 return Optional.empty();
             }

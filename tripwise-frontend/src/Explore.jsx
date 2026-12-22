@@ -45,7 +45,7 @@ export function Details({match:m,sights,p,choose,save,edit,adjust,review,stayFir
       <p>Food {money(d.food)} and transit {money(d.localCost)} per person daily</p>
       <button onClick={adjust}>Adjust preferences</button> <Save place={d}/></section>
     </div>
-    <JourneyBar p={p} city={d} summary={s} local={m.local}/>
+    <div className="comparePage"><JourneyBar p={p} city={d} summary={s} local={m.local}/><div className="compareContent">
     <section id="compare" className="compareSteps">
       {s.warning&&<p className="warn">{s.warning}</p>}
       {['Transport','Accommodation','Budget & itinerary'].map((t,i)=><button className="chip" key={t} aria-pressed={tab===i} onClick={()=>set(i)}>{i+1}. {t}</button>)}
@@ -57,6 +57,7 @@ export function Details({match:m,sights,p,choose,save,edit,adjust,review,stayFir
         {m.local?<p>Reconnect using the button above to include activities and save this trip.</p>:<button disabled={busy} onClick={save}>{edit?'Update and regenerate':'Generate and save trip'} ↗</button>}
         {m.plan.days.map((day,i)=><p key={i}><b>Day {i+1}</b> · {day.activities.map(a=>a.name).join(' → ')||'Free time'}</p>)}
       </aside></div>}
+    </div></div>
     <div className="split"><MapView city={d} stops={sights}/>{!m.local&&<Forecast key={d.id} city={d} date={p.startDate}/>}</div>
     <h2>Places to explore</h2><div className="grid">{sights.map((a,i)=><article className="panel" key={a.id}>
       <b>{i+1}. {a.name}</b><p>{a.category} · {a.durationMinutes} min · {money(a.price)} each</p><Save kind="sights" place={a}/>

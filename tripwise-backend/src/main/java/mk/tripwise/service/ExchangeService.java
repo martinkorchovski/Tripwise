@@ -48,7 +48,9 @@ public class ExchangeService implements Providers.CurrencyProvider {
         var request=RequestContextHolder.getRequestAttributes();
         String key="tripwise.rate."+code;
         if(request!=null && request.getAttribute(key,0) instanceof Rate cached)return cached;
-        Rate value=published.getOrDefault(code,new Rate(fallback.get(code),code.equals("EUR")?"Base EUR":"Demo rate",""));
+        Rate value=published.get(code);
+        if(value==null||LocalDate.parse(value.date()).isBefore(LocalDate.now(ZoneOffset.UTC).minusDays(7)))
+            value=new Rate(fallback.get(code),code.equals("EUR")?"Base EUR":"Demo rate","");
         if(request!=null)request.setAttribute(key,value,0);
         return value;
     }

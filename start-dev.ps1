@@ -2,6 +2,7 @@
 param(
     [ValidateSet('local','demo','postgres','browser')][string]$ProfileName='local',
     [switch]$BackendOnly,
+    [switch]$FrontendOnly,
     [switch]$CheckOnly
 )
 $ErrorActionPreference='Stop'
@@ -46,28 +47,31 @@ function New-TripWiseSecret {
     return [Convert]::ToBase64String($bytes)
 }
 
-$javaHome=Find-TripWiseJdk
+if ($FrontendOnly -and $BackendOnly) {throw 'Choose only one service switch.'}
+$javaHome='skipped'
+if (!$FrontendOnly) { $javaHome=Find-TripWiseJdk }
 if (!$BackendOnly) {
 Get-Command npm.cmd -ErrorAction Stop | Out-Null
 $nodeVersion=[version](node -p 'process.versions.node')
 if ($nodeVersion -lt [version]'22.12.0' -and !($nodeVersion.Major -eq 20 -and $nodeVersion.Minor -ge 19)) {
     throw 'Vite requires Node 20.19.x or a later 20.x, or Node 22.12+. Use Node 24 LTS.'
 }
-if (!(Test-Path "$backend/mvnw.cmd")) {throw 'Missing Maven wrapper.'}
+if (!$FrontendOnly -and !(Test-Path "$backend/mvnw.cmd")) {throw 'Missing Maven wrapper.'}
 $installed=Test-TripWiseModules
 } else { $nodeVersion="skipped"; $installed="skipped" }
 Write-Host "JDK $javaHome | Node $nodeVersion | Profile $ProfileName | Frontend packages complete: $installed"
-if ($ProfileName -eq 'demo' -and (!$env:DB_PASSWORD -or !$env:JWT_SECRET)) {
+if (!$FrontendOnly -and $ProfileName -eq 'demo' -and (!$env:DB_PASSWORD -or !$env:JWT_SECRET)) {
     throw 'Native PostgreSQL demo needs DB_PASSWORD and JWT_SECRET. See DATABASE.md.'
 }
-if ($ProfileName -eq 'postgres' -and !(Get-Command docker.exe -ErrorAction SilentlyContinue)) {
+if (!$FrontendOnly -and $ProfileName -eq 'postgres' -and !(Get-Command docker.exe -ErrorAction SilentlyContinue)) {
     throw 'Docker Desktop is required for the isolated PostgreSQL profile. Use local for H2.'
 }
-if ($ProfileName -ne 'demo' -and ($env:SPRING_FLYWAY_URL -or $env:SPRING_DATASOURCE_URL -or $env:SPRING_APPLICATION_JSON)) {
+if (!$FrontendOnly -and $ProfileName -ne 'demo' -and ($env:SPRING_FLYWAY_URL -or $env:SPRING_DATASOURCE_URL -or $env:SPRING_APPLICATION_JSON)) {
     throw 'Database overrides detected. Use a clean terminal without Spring database overrides for isolated profiles.'
 }
 $listeners=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
-$ports=@(8080)
+$ports=@()
+if (!$FrontendOnly) { $ports+=8080 }
 if (!$BackendOnly) { $ports+=5173 }
 foreach ($port in $ports) {
     if ($listeners.Port -contains $port) {throw "Port $port is occupied. Check for an existing instance."}
@@ -81,6 +85,12 @@ try {
         if ($LASTEXITCODE -or !(Test-TripWiseModules)) {
             throw 'Incomplete npm installation. Check registry connectivity and run npm.cmd ci in tripwise-frontend.'
         }
+    }
+    if ($FrontendOnly) {
+        Write-Host 'Starting Vite at http://localhost:5173. API requests use 127.0.0.1:8080.'
+        npm.cmd run dev
+        if ($LASTEXITCODE) {throw "Vite exited with code $LASTEXITCODE."}
+        return
     }
     $dbPassword=$null
     if ($ProfileName -eq 'postgres') {
@@ -116,8 +126,13 @@ try {
             $env:ADMIN_PASSWORD=''
             $selected='local'
         }
-        & .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=$selected"
-        if ($LASTEXITCODE) {throw 'Spring Boot failed. Check the Maven output above.'}
+        # Windows PowerShell serializes native stderr as error records across job boundaries.
+        # Preserve both streams as text. Maven's exit code decides whether startup failed.
+        $ErrorActionPreference='Continue'
+        & .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=$selected" 2>&1 |
+            ForEach-Object { $_.ToString() }
+        $exitCode=$LASTEXITCODE
+        if ($exitCode -ne 0) {throw "Spring Boot failed with Maven exit code $exitCode."}
     }
     Write-Host 'Starting Spring Boot. Initial dependency installation may take several minutes.'
     $lastProbe='Waiting for server'
@@ -151,7 +166,7 @@ try {
         Write-Host 'Vite port is occupied. Use Retry connection in the existing TripWise tab.'
     }
     if ($BackendOnly) {
-        Receive-Job $job -Wait
+        Receive-Job $job -Wait -ErrorAction Continue
         if ($job.State -ne 'Completed') {throw 'Backend stopped unexpectedly.'}
         return
     }

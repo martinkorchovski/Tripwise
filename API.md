@@ -82,6 +82,18 @@ The last travel date is startDate plus days minus one. Days must be 1–14, trav
 | PUT /trips/{id}/tasks/{task}?done=true | Owner | Set completion |
 | DELETE /trips/{id}/tasks/{task} | Owner | Remove an item |
 
-Supported currencies are EUR, USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD. The optional journey object contains origin coordinates, airport notes and Economy, Premium or Business cabin. Cabin factors on demonstration fares are 1, 1.45 and 2.5 respectively. Airport codes are not sent to a flight provider. Plan dailyCosts contains one group amount per day. Summary exchange identifies the rate used. Print and calendar generation use the already authorized trip view on the client. No public export links are created.
+Supported currencies are EUR, USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD. The optional journey object contains origin coordinates, airport notes and Economy, Premium or Business cabin. Cabin factors on demonstration fares are 1, 1.45 and 2.5 respectively. Only a separate explicit test flight search sends airport codes to Duffel. Plan dailyCosts contains one group amount per day. Summary exchange identifies the rate used. Print and calendar generation use the already authorized trip view on the client. No public export links are created.
 
 The login and registration endpoints share an in-memory per-address limit of 20 calls per minute and return 429 when exceeded. Behind Vite or another proxy many users may appear as one address. Review trusted proxy configuration and add an external shared limiter before public deployment.
+
+## Travel comparison responses
+
+POST /recommendations and the authenticated trip views expose plan.summary.offers.journeys and stays. Options carry source, status, total, unit, minutes and fuel. DEMONSTRATION identifies sample transport and accommodation. ESTIMATE identifies calculated car costs. A non-null offers.road with VERIFIED_ROUTING_DATA includes outboundKm, returnKm, outboundMinutes, returnMinutes, destination, fetched and GeoJSON LineString geometry from OSRM. This status describes routing only. Manual km and unverified estimates have no road geometry. A provider failure falls back to estimates. Daily route previews remain independent.
+
+GET /providers reports duffelTest as a boolean. POST /providers/flight-search requires a bearer token and developer test mode. Example body
+
+```json
+{"origin":"SKP","destination":"PRG","outbound":"2027-05-10","inbound":"2027-05-14","adults":2,"cabin":"economy"}
+```
+
+Use future dates. Accepted cabins are economy, premium_economy and business. Request 1–9 adults. A result includes status, fetched, fares and message. Each fare contains group, currency, expires and two legs with flight segments. Results are DEMONSTRATION or UNAVAILABLE. No returned offer is a bookable ticket. LIVE is reserved. EXTERNAL_SEARCH describes links outside the API. The browser does not send booking or purchase requests.

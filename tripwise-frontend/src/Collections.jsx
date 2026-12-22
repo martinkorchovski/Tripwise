@@ -18,6 +18,7 @@ const collections=[
  ['Family holidays','Parks, waterfronts and time at the beach',['Sydney','Barcelona','Hurghada']],
  ['Nature & hiking','Find a trail beyond the city streets',['Cape Town','Ubud','Innsbruck']],
  ['Weekend adventures','Two nights, short walks and a change of scene',['Lisbon','Prague','Barcelona','Rome']],
+ ['Balkan escapes','From lakeside churches to Athenian markets',['Ohrid','Sofia','Athens']],
  ['Adventure holidays','Ridge walks, mountain paths and open water',['Cape Town','Rio de Janeiro','Innsbruck','Ubud']]
 ]
 function Card({city,feature=false}){

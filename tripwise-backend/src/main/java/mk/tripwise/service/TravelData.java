@@ -11,7 +11,7 @@ import mk.tripwise.model.domain.Destination;
 import mk.tripwise.service.Providers.*;
 
 @Service
-public class TravelData implements GeographyProvider,WeatherProvider,RoutingProvider {
+public class TravelData implements GeographyProvider,WeatherProvider,RoutingProvider,DrivingRouteProvider {
     private final ProviderHttp http;
     private final boolean meteo;
     private final String osrm;
@@ -50,6 +50,30 @@ public class TravelData implements GeographyProvider,WeatherProvider,RoutingProv
             Duration.ofMinutes(30)).filter(r->r.data().path("current").path("temperature_2m").isNumber()
                 &&r.data().path("daily").path("time").isArray());
     }
+    public Optional<TravelProvider.Road> roundTrip(Point origin,Point destination){
+        return route(List.of(origin,destination,origin)).flatMap(result->{
+            var path=result.data().path("routes").path(0);
+            var legs=path.path("legs");
+            if(!legs.isArray()||legs.size()!=2)return Optional.empty();
+            for(var leg:legs){
+                for(String key:List.of("distance","duration")){
+                    var value=leg.path(key);
+                    if(!value.isNumber()||!(value.asDouble()>0&&value.asDouble()<50000000))return Optional.empty();
+                }
+            }
+            var waypoints=result.data().path("waypoints");
+            if(!waypoints.isArray()||waypoints.size()!=3)return Optional.empty();
+            for(var waypoint:waypoints){
+                double snap=waypoint.path("distance").asDouble(-1);
+                if(!(snap>=0&&snap<=5000))return Optional.empty();
+            }
+            var a=legs.path(0);
+            var b=legs.path(1);
+            return Optional.of(new TravelProvider.Road(a.path("distance").asDouble()/1000,
+                b.path("distance").asDouble()/1000,(int)Math.ceil(a.path("duration").asDouble()/60),
+                (int)Math.ceil(b.path("duration").asDouble()/60),path.path("geometry"),destination,result.fetched()));
+        });
+    }
     public Optional<ProviderHttp.Result> route(List<Point> points){
         if(osrm.isEmpty())return Optional.empty();
         String coords=points.stream().map(p->p.longitude()+","+p.latitude()).collect(Collectors.joining(";"));
@@ -58,8 +82,8 @@ public class TravelData implements GeographyProvider,WeatherProvider,RoutingProv
             .filter(r->{
                 var route=r.data().path("routes").path(0);
                 var coordsList=route.path("geometry").path("coordinates");
-                if(!coordsList.isArray()||coordsList.size()<2||!route.path("duration").isNumber()||!route.path("distance").isNumber())return false;
-                for(var pair:coordsList) if(!pair.isArray()||Math.abs(pair.path(0).asDouble(999))>180||Math.abs(pair.path(1).asDouble(999))>90)return false;
+                if(!"LineString".equals(route.path("geometry").path("type").asString(""))||!coordsList.isArray()||coordsList.size()<2||!route.path("duration").isNumber()||!route.path("distance").isNumber())return false;
+                for(var pair:coordsList) if(!pair.isArray()||!pair.path(0).isNumber()||!pair.path(1).isNumber()||Math.abs(pair.path(0).asDouble(999))>180||Math.abs(pair.path(1).asDouble(999))>90)return false;
                 return true;
             });
     }

@@ -1,6 +1,20 @@
 # TripWise
 
-TripWise helps a group choose a destination, compare estimated costs, and save an editable day-by-day itinerary. The local catalogue contains 13 destinations and 65 sample attractions across six continents. This is a development application. Its prices, ratings, seasons, routes and travel connections are illustrative.
+TripWise helps a group choose a destination, compare estimated costs, and save an editable day-by-day itinerary. The local catalogue contains 16 destinations and 80 sample attractions across six continents. This is a development application. Its prices, ratings, seasons, routes and travel connections are illustrative.
+
+## Obtain the project
+
+Once the feature branch has been published, use a fresh folder and run the following in PowerShell.
+
+```powershell
+git clone --branch feature/tripwise-development https://github.com/martinkorchovski/Tripwise.git TripWise-dev
+Set-Location .\TripWise-dev
+Push-Location tripwise-frontend
+try { npm.cmd ci } finally { Pop-Location }
+.\start-dev.ps1
+```
+
+After the change has merged, use master in the clone command. If using a local development clone from the original workspace, the GitHub remote is named github. A fresh GitHub clone normally names it origin.
 
 ## Run on Windows
 
@@ -29,6 +43,8 @@ try {
 ```
 
 Open http://127.0.0.1:8080/destinations and http://127.0.0.1:8080/categories to verify the local seed. Use **Retry connection** on the website. When disconnected, the local collection supports editorial browsing and provisional trip estimates without attraction tickets. It has separate negative place IDs. Saving, authentication and generated itineraries require the server. Travel styles and interest aliases are defined in tripwise-frontend/src/catalog.js. The five-step planner displays the scoring categories before submission. Several interests can share one scoring category.
+
+Choose `.\start-dev.ps1 -FrontendOnly` if Spring Boot is already running, or `.\start-dev.ps1 -BackendOnly` if Vite is running. The launcher checks only the requested ports. If both are already running, restart your own processes after saving work to load Java code and V6. The backend job preserves Java warnings as text and checks the native exit code. An occupied port is reported without terminating its owner.
 
 Use `.\start-dev.ps1 -CheckOnly` to inspect the selected JDK, Node, occupied ports and frontend packages without downloading anything. A report of `Frontend packages complete: False` requires npm installation. The launcher checks the lockfile manifests and Vite and Oxlint executables. It stops when installation is incomplete. It uses a compatible JAVA_HOME or an installed JDK under ~/.jdks and only sets JAVA_HOME inside the backend job.
 
@@ -97,12 +113,12 @@ React 19 and Vite 8 use hash navigation, a single API client, and forms backed b
 - Destination scores award 35 points for budget fit, 15 proportional to distinct scheduled interests matched, 10 for a suggested month, 5 for journeys under six hours and up to 5 for the fraction of days with activities. A specific style adds 25 possible points and a specific climate adds 10. Divide earned points by available points (70–105) and round to a percentage. Any preferences are omitted from the denominator. This is a preference ranking, not a probability.
 - The greedy planner cycles through days adding one unused feasible sight per turn. Score = 10 for matching interest + twice rating − EUR price / 10 − visit minutes / 90 − distance from the last stop times 1 walking or 0.3 driving − 8 for repeating a category. Free time is preferable to a duplicate or an impossible visit. Replacing a stop removes it from consideration and scores the remaining unused options.
 - Haversine estimates great-circle distances. Nearest neighbor repeatedly visits the closest unused stop. 2-opt reverses segments while distance falls. The planner keeps the optimized order only if its day including the return to the assumed city-centre stay takes no longer. Walking uses 4.5 km/h and driving 28 km/h. Relaxed, balanced and intensive limits are 240, 360 and 480 minutes. Manual moves preserve the chosen order. The optional OSRM driving preview is independent of schedule generation. Opening hours, flight schedules and traffic are unavailable.
-- CostService is shared by discovery, generation and edits. Round-trip fares are per traveller. A car shares fuel (twice one-way road km × litres per 100 km × fuel price / 100), tolls and parking. Hostel beds scale per traveller and other rooms per pair for days minus one nights. Food and local transit scale by days and people. Group tickets, extras and percentage reserve complete the estimate. The daily ledger spreads recurring costs and reserve, puts half the journey on departure, and assigns the balance including rounding to the final day. Amounts are rounded to cents for estimates, unsuitable for payments.
+- CostService is shared by discovery, generation and edits. Round-trip fares are per traveller. A car shares fuel (outbound plus return road km, × litres per 100 km × fuel price / 100), tolls and parking. Hostel beds scale per traveller and other rooms per pair for days minus one nights. Food and local transit scale by days and people. Group tickets, extras and percentage reserve complete the estimate. The daily ledger spreads recurring costs and reserve, puts half the journey on departure, and assigns the balance including rounding to the final day. Amounts are rounded to cents for estimates, unsuitable for payments.
 - Catalogue prices use EUR. RATES_USD, RATES_GBP and RATES_MKD are configurable demonstration units per euro. Enter fuel price, tolls, parking and extras in the chosen currency. Re-enter these amounts if changing currencies.
 
 ## Data and external access
 
-- Real local persistence covers accounts, saved preferences and itinerary changes. City and sight coordinates are approximate curated examples. Review them before real navigation. Seasons use month numbers. Ratings and prices are samples. Data is limited to Rome, Barcelona, Prague, Innsbruck, Ubud, Hurghada, New York, Rio de Janeiro, Sydney, Lisbon, Kyoto, Cape Town and Nice.
+- Real local persistence covers accounts, saved preferences and itinerary changes. City and sight coordinates are approximate curated examples. Review them before real navigation. Seasons use month numbers. Ratings and prices are samples. Data is limited to Rome, Barcelona, Prague, Innsbruck, Ubud, Hurghada, New York, Rio de Janeiro, Sydney, Lisbon, Kyoto, Cape Town, Nice, Sofia, Ohrid and Athens.
 - DemoProvider implements TravelProvider. It estimates origin distance for Skopje, London, Paris, Berlin, Rome, New York, Madrid and Vienna, using 1800 km otherwise unless coordinates were selected through the origin picker. Road distance defaults to 1.3 times straight-line distance. Ground options are hypothetical, may cross water and have no verified schedules. Stays describe types at an assumed centre. No real room inventory, bookings or payments. Live access would need [Skyscanner credentials](https://developers.skyscanner.net/docs/getting-started/authentication) or [Booking.com partner access](https://developers.booking.com/demand/docs/getting-started/prerequisites). Neither is configured.
 - [Leaflet](https://leafletjs.com/) uses pinned CDN assets with integrity hashes. [OSM](https://operations.osmfoundation.org/policies/tiles/) provides attributed tiles for interactive viewing only. Use a suitable tile service before scaling. Remote illustrative photography uses images.unsplash.com under the [Unsplash license](https://unsplash.com/license). An original SVG covers missing photos. Remote assets require network access.
 
@@ -170,3 +186,11 @@ try {npx.cmd playwright test e2e/tripwise.spec.js --workers=1} finally {Remove-I
 For a live API check in tripwise-frontend, run `node .\e2e\check-api.mjs` while Vite and Spring Boot are running. This verifies catalogue responses and a Skopje search for two travellers, five days and EUR 1,500 through the Vite proxy. Journey and accommodation options come from plan.summary.offers in POST /recommendations. To test registration, login, saving, ownership denial, activity removal and logout, run the same command **only on the disposable browser profile** with TRIPWISE_TEST_DISPOSABLE=yes. It creates two temporary members and a trip. The script prints status codes and counts only.
 
 Screenshots in tripwise-frontend/screenshots are for review. Check the actual mobile navigation, keyboard focus, map attribution, form layout, print preview and admin actions manually as well. The browser suite was authored but could not run in the restricted workspace.
+
+## Driving and provider searches
+
+See [external providers](EXTERNAL_APIS.md). Intercity routing is opt-in. For a selected destination, known origin, at most five travellers and zero manual road kilometres, OSRM can supply a car route with distinct outbound and return legs. The planner uses both distances for fuel. A positive manual distance overrides routing. Flexible discovery uses estimates to avoid requesting routes for every destination. Recheck the budget upon selecting a city. Saved trips store preferences and activities. Estimates can change when a route or rate expires or becomes unavailable.
+
+External links open independent searches. Google Maps receives the selected origin and destination only when opened. Stay estimates assume a central location and two travellers per room, except hostel beds. No properties, schedules or tickets are reserved. The optional signed-in Duffel test search is isolated from saved budgets.
+
+For a restricted test machine with the Maven dependencies installed but no loopback client access, run `.\mvnw.cmd "-Dtripwise.test.inProcess=true" test` in tripwise-backend. This uses the same AccessTest assertions through MockMvc with the Spring Security filter chain. Default tests retain random-port HTTP verification.

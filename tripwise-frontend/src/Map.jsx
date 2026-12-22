@@ -5,6 +5,7 @@ import {Workspace} from './context'
 export default function MapView({city,stops,locations,route=false,driving=false,onSelect,selected}){
   const box=useRef(null), mapRef=useRef(null), markers=useRef(new Map()), notify=useRef(onSelect)
   const [offline,setOffline]=useState(false),[large,expand]=useState(false),[preview,result]=useState(null)
+  const fitMap=useRef(null)
   const {provider}=useContext(Workspace)
   const road=preview?.stops===stops?preview?.data:null
   const canRoute=driving&&provider?.services?.routing?.includes('OSRM')
@@ -45,7 +46,8 @@ export default function MapView({city,stops,locations,route=false,driving=false,
       return point
     })
     function fit(){map.invalidateSize();map.fitBounds(coords,{padding:[32,32],maxZoom:14})}
-    const observer=new ResizeObserver(fit)
+    fitMap.current=fit
+    const observer=new ResizeObserver(()=>fitMap.current?.())
     observer.observe(box.current)
     fit()
     if(route&&stops.length){
@@ -58,12 +60,13 @@ export default function MapView({city,stops,locations,route=false,driving=false,
             if(!data||controller.signal.aborted)return
             const line=L.geoJSON(data.geometry,{style:{color:'#174983'}}).addTo(map)
             estimate.remove()
-            map.fitBounds(line.getBounds(),{padding:[20,20]})
+            fitMap.current=()=>{map.invalidateSize();map.fitBounds(line.getBounds(),{padding:[20,20]})}
+            fitMap.current()
             result({data,stops})
           }).catch(()=>{})
       }
     }
-    return ()=>{controller.abort();observer.disconnect();tracked.clear();map.remove();mapRef.current=null}
+    return ()=>{controller.abort();observer.disconnect();fitMap.current=null;tracked.clear();map.remove();mapRef.current=null}
   },[city,stops,route,locations,ready,canRoute])
   useEffect(()=>{
     const marker=markers.current.get(selected)
@@ -71,6 +74,7 @@ export default function MapView({city,stops,locations,route=false,driving=false,
     else mapRef.current?.closePopup()
   },[selected,stops,ready])
   return <figure className={large?'expanded':''} onKeyDown={e=>{if(e.key==='Escape')expand(false)}}>
+    {ready&&<button className="chip" onClick={()=>fitMap.current?.()}>Fit map</button>}
     {ready&&<button className="chip" aria-expanded={large} onClick={()=>expand(!large)}>{large?'Collapse map':'Expand map'}</button>}
     <div className="map" ref={box} aria-label={locations?'Destination map':'Map of '+city.name}/>
     <figcaption>{!ready||offline?'Map unavailable. Use the list. ':''}

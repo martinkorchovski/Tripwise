@@ -9,20 +9,22 @@ import mk.tripwise.service.Providers.Search;
 import static mk.tripwise.service.CostService.round;
 
 @Service
-public class DemoProvider implements Providers.FlightProvider, Providers.GroundProvider, Providers.AccommodationProvider {
+public class DemoProvider implements Providers.BusProvider, Providers.TrainProvider, Providers.FlightProvider, Providers.GroundProvider, Providers.AccommodationProvider {
     public List<Option> flights(Search search){
         var details=search.journey();
         double km=search.km();
         double cabin=details==null?1:"Business".equals(details.cabin())?2.5:"Premium".equals(details.cabin())?1.45:1;
         return List.of(ticket("Flight",45+km*.052,120+km/12,search.travellers(),search.rate()*cabin));
     }
+    public Option train(double road,int n,double rate){return ticket("Train",18+road*.065,30+road*.65,n,rate);}
+    public Option bus(double road,int n,double rate){return ticket("Bus",12+road*.038,25+road*.95,n,rate);}
     public List<Option> ground(double km,TripRequest p,double rate){
         var journeys=new ArrayList<Option>();
         double road=p.roadKm()>0?p.roadKm():km*1.3;
         int n=p.travellers();
         if (road<=2800 || p.roadKm()>0) {
-            journeys.add(ticket("Train",18+road*.065,30+road*.65,n,rate));
-            journeys.add(ticket("Bus",12+road*.038,25+road*.95,n,rate));
+            journeys.add(train(road,n,rate));
+            journeys.add(bus(road,n,rate));
             journeys.add(ticket("Combined",28+km*.06,95+km*.4,n,rate));
             double fuel = round(2*road*p.consumption()*p.fuelPrice()/100);
             double total = round(fuel+p.tolls()+p.parking());

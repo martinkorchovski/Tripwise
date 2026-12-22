@@ -2,6 +2,7 @@ import {useContext,useEffect,useState} from 'react'
 import {Workspace} from './context'
 import JourneyBar from './JourneyBar'
 import {Icon} from './Visuals'
+import {airports} from './connections'
 import {api} from './api'
 import {styles,interestMap,withInterests,labelsFor,editorial,modes,lodging,resolveCity} from './catalog'
 import {currencies,storeDraft,daysFrom} from './travel'
@@ -105,7 +106,7 @@ export function Form({p,set,cities,categories,submit,quick=false,edit=false,star
   const num=(key,label,max=1000000,min=0,step='any',icon)=>field(key,label,{min,max,step,type:'number',icon})
   const choice=(key,label,options,icon)=>field(key,label,{options,icon})
   const journey=(key,label,options)=><Field label={label} value={p.journey?.[key]??(options?'Economy':'')} options={options}
-    onChange={v=>set({...p,journey:{...p.journey,[key]:options?v:v.toUpperCase()}})} required={false} maxLength={3} pattern="[A-Z]{3}"/>
+    onChange={v=>set({...p,journey:{...p.journey,[key]:options?v:v.toUpperCase()}})} list={options?undefined:'airports'} required={false} maxLength={3} pattern="[A-Z]{3}"/>
   const styleKeys=['Any',...categories.styles.filter(s=>s!=='Any')]
   return <>{!quick&&<JourneyBar p={p} city={resolveCity(p.destinationId,cities)}/>}<form className={quick?'quick':'panel wizard'} onSubmit={next} onChange={()=>fail('')}>
     {!quick&&<><ol className="steps">{steps.map((name,i)=><li key={name} aria-current={step===i+1?'step':undefined} className={step>i+1?'done':''}>
@@ -142,7 +143,8 @@ export function Form({p,set,cities,categories,submit,quick=false,edit=false,star
     {step===4&&<>
       <h3>Getting there</h3><Choices icons values={modes} selected={p.transport} choose={transport=>set({...p,transport})}/>
       <div className="fields">{journey('fromAirport','From airport · IATA')}{journey('toAirport','To airport · IATA')}{journey('cabin','Cabin',['Economy','Premium','Business'])}</div>
-      <small>Airport codes are optional notes. Flight estimates use city distance and cabin.</small>
+      <datalist id="airports">{Object.entries(airports).map(([name,code])=><option key={code} value={code}>{name}</option>)}</datalist>
+      <small>Optional airports for flight search. Sample fares use city distance and cabin.</small>
       <details open={p.transport==='Car'}><summary>Car assumptions · {p.currency}</summary><div className="fields">{num('roadKm','One-way km (0 = estimate)',50000)}
         {num('consumption','L / 100 km',100,.01)}{num('fuelPrice','Price / L',10000,.01)}{num('tolls','All tolls')}{num('parking','Parking')}</div></details>
       <h3>Accommodation</h3><Choices values={lodging} selected={p.stay} choose={stay=>set({...p,stay})}/>

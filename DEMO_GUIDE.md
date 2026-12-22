@@ -6,7 +6,7 @@ Use the local profile on a connected development machine with dependencies insta
 
 ## A seven-minute walkthrough
 
-1. **Discovery.** Open the homepage. Browse editorial picks, open Inspiration, and explain that the catalogue contains 13 example destinations across six continents. Prices, ratings and recommended months are teaching examples.
+1. **Discovery.** Open the homepage. Browse editorial picks, open Inspiration, and explain that the catalogue contains 16 example destinations across six continents. Prices, ratings and recommended months are teaching examples.
 2. **Preferences.** Choose Plan a trip. Enter Skopje, leave Destination blank for Anywhere and select dates six days apart next April, two travellers and EUR 1,500. Choose Beach holiday, Beaches and History interests, Warm climate, Balanced pace, walking, Any transport and Hotel. Leave the wizard briefly and resume its draft from the homepage. Drafts belong to this browser tab.
 3. **Recommendations.** Read the match reasons. Compare Hurghada with Barcelona or another visible match, inspect costs and sort by journey time. Explain why a high match is not a booking guarantee. Clear filters before comparing if necessary.
 4. **Transport and stay.** Open a destination. Compare cheapest and fastest journeys. Choose a different transport mode and a guesthouse. Observe the new group estimate, nightly price, reserve and remaining balance. Select a budget bar. If enabled, show the source date of the currency rate or explicitly identify the demo rate.
@@ -24,3 +24,11 @@ The planner ranks feasible attractions by interests, rating, price, duration, di
 ## Limits to disclose
 
 The itinerary engine is deterministic. Sparse places can yield empty days. Prices do not establish availability. Forecast data has a limited horizon. Map previews are not turn-by-turn guidance. No paid subscriptions are needed for the demo. Full build, secured HTTP flows, PostgreSQL and browser layout require confirmation in an unrestricted development environment. See DEVELOPMENT_PLAN.md for executed checks.
+
+## Five-day Skopje to Prague demonstration
+
+1. Sign in on a disposable browser profile. Choose Skopje, North Macedonia and Prague, Czechia. Enter dates four days apart, two adults, EUR 1,500, City break, Culture, Food and Architecture (LANDMARK). Select Any transportation and Apartment.
+2. Compare the five illustrative modes. Open outbound and return Google Maps directions. A solid OSRM route requires a configured server with data covering both cities. Without coverage explain the visible distance fallback. Change fuel, tolls and parking through Adjust preferences.
+3. Inspect external flight, bus and railway search links. Enter SKP and PRG for optional Duffel developer tests. Do not describe test fares as inventory.
+4. Compare Hotel and Apartment, then generate and save. Remove a paid museum or castle visit and check remaining funds before reopening the saved trip. The central stay marker is an assumption.
+5. Fixture-based route tests exercise unequal outbound and return legs. The end-to-end in-process security test exercises a separate demo fare scenario. No live Prague route was verified here.
