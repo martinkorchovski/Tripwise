@@ -1,0 +1,1106 @@
+[
+  {
+    "name": "Rome",
+    "country": "Italy",
+    "region": "Lazio",
+    "continent": "Europe",
+    "styles": "History, Culture, Romantic, Food",
+    "climate": "Mild",
+    "season": "4,5,9,10",
+    "description": "Wander from ancient amphitheatres to fountains and espresso bars.",
+    "latitude": 41.895,
+    "longitude": 12.482,
+    "nightly": 94,
+    "food": 30,
+    "localCost": 7,
+    "image": "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1100&q=82",
+    "id": -1,
+    "sights": [
+      {
+        "name": "Colosseum",
+        "category": "HISTORY",
+        "latitude": 41.8902,
+        "longitude": 12.4922,
+        "price": 18,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Pantheon",
+        "category": "HISTORY",
+        "latitude": 41.8986,
+        "longitude": 12.4769,
+        "price": 5,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Trevi Fountain",
+        "category": "LANDMARK",
+        "latitude": 41.9009,
+        "longitude": 12.4833,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Villa Borghese",
+        "category": "NATURE",
+        "latitude": 41.9142,
+        "longitude": 12.4852,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      },
+      {
+        "name": "Capitoline Museums",
+        "category": "MUSEUM",
+        "latitude": 41.893,
+        "longitude": 12.483,
+        "price": 16,
+        "durationMinutes": 90,
+        "rating": 4.3999999999999995,
+        "id": -5
+      },
+      {
+        "name": "Campo de Fiori",
+        "category": "FOOD",
+        "latitude": 41.8955,
+        "longitude": 12.4722,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.3,
+        "id": -6
+      },
+      {
+        "name": "Spanish Steps",
+        "category": "ART",
+        "latitude": 41.9059,
+        "longitude": 12.4823,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.199999999999999,
+        "id": -7
+      },
+      {
+        "name": "Piazza Navona",
+        "category": "ART",
+        "latitude": 41.8992,
+        "longitude": 12.4731,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.1,
+        "id": -8
+      }
+    ]
+  },
+  {
+    "name": "Barcelona",
+    "country": "Spain",
+    "region": "Catalonia",
+    "continent": "Europe",
+    "styles": "Beach, Nightlife, Culture, Family",
+    "climate": "Warm",
+    "season": "5,6,9",
+    "description": "Pair modernist architecture with a swim on the Mediterranean coast.",
+    "latitude": 41.387,
+    "longitude": 2.17,
+    "nightly": 105,
+    "food": 29,
+    "localCost": 8,
+    "image": "https://images.unsplash.com/photo-1583422409516-2895a77efded?auto=format&fit=crop&w=1100&q=82",
+    "id": -2,
+    "sights": [
+      {
+        "name": "Sagrada Familia",
+        "category": "LANDMARK",
+        "latitude": 41.4036,
+        "longitude": 2.1744,
+        "price": 26,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "La Boqueria",
+        "category": "FOOD",
+        "latitude": 41.3817,
+        "longitude": 2.1716,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Barceloneta Beach",
+        "category": "BEACH",
+        "latitude": 41.3784,
+        "longitude": 2.1925,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Park Guell",
+        "category": "NATURE",
+        "latitude": 41.4145,
+        "longitude": 2.1527,
+        "price": 10,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      },
+      {
+        "name": "Casa Batllo",
+        "category": "ART",
+        "latitude": 41.3917,
+        "longitude": 2.165,
+        "price": 25,
+        "durationMinutes": 90,
+        "rating": 4.3999999999999995,
+        "id": -5
+      },
+      {
+        "name": "Picasso Museum",
+        "category": "MUSEUM",
+        "latitude": 41.3852,
+        "longitude": 2.1809,
+        "price": 14,
+        "durationMinutes": 75,
+        "rating": 4.3,
+        "id": -6
+      }
+    ]
+  },
+  {
+    "name": "Prague",
+    "country": "Czechia",
+    "region": "Bohemia",
+    "continent": "Europe",
+    "styles": "Budget, City breaks, Romantic, History",
+    "climate": "Mild",
+    "season": "4,5,9,12",
+    "description": "Explore cobbled lanes and Gothic spires along the Vltava.",
+    "latitude": 50.087,
+    "longitude": 14.421,
+    "nightly": 68,
+    "food": 21,
+    "localCost": 5,
+    "image": "https://images.unsplash.com/photo-1541849546-216549ae216d?auto=format&fit=crop&w=1100&q=82",
+    "id": -3,
+    "sights": [
+      {
+        "name": "Charles Bridge",
+        "category": "HISTORY",
+        "latitude": 50.0865,
+        "longitude": 14.4114,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Old Town Square",
+        "category": "LANDMARK",
+        "latitude": 50.0875,
+        "longitude": 14.4213,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Prague Castle",
+        "category": "HISTORY",
+        "latitude": 50.0911,
+        "longitude": 14.4016,
+        "price": 16,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Letna Park",
+        "category": "NATURE",
+        "latitude": 50.096,
+        "longitude": 14.417,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      },
+      {
+        "name": "National Museum",
+        "category": "MUSEUM",
+        "latitude": 50.079,
+        "longitude": 14.43,
+        "price": 12,
+        "durationMinutes": 90,
+        "rating": 4.3999999999999995,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Innsbruck",
+    "country": "Austria",
+    "region": "Tyrol",
+    "continent": "Europe",
+    "styles": "Mountain, Skiing, Winter, Hiking, Adventure",
+    "climate": "Cool",
+    "season": "1,2,3,12",
+    "description": "Base yourself below the Nordkette for Alpine days and old town evenings.",
+    "latitude": 47.268,
+    "longitude": 11.394,
+    "nightly": 114,
+    "food": 32,
+    "localCost": 9,
+    "image": "",
+    "id": -4,
+    "sights": [
+      {
+        "name": "Golden Roof",
+        "category": "HISTORY",
+        "latitude": 47.2686,
+        "longitude": 11.3933,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Bergisel Ski Jump",
+        "category": "SPORT",
+        "latitude": 47.249,
+        "longitude": 11.399,
+        "price": 12,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Hofgarten",
+        "category": "NATURE",
+        "latitude": 47.272,
+        "longitude": 11.398,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Hofburg",
+        "category": "MUSEUM",
+        "latitude": 47.269,
+        "longitude": 11.395,
+        "price": 10,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      }
+    ]
+  },
+  {
+    "name": "Ubud",
+    "country": "Indonesia",
+    "region": "Bali",
+    "continent": "Asia",
+    "styles": "Tropical islands, Exotic, Wellness, Nature, Relaxation",
+    "climate": "Tropical",
+    "season": "5,6,7,8,9",
+    "description": "Walk forest trails, visit temple courtyards and browse Balinese crafts.",
+    "latitude": -8.507,
+    "longitude": 115.263,
+    "nightly": 44,
+    "food": 13,
+    "localCost": 5,
+    "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1100&q=82",
+    "id": -5,
+    "sights": [
+      {
+        "name": "Monkey Forest",
+        "category": "NATURE",
+        "latitude": -8.519,
+        "longitude": 115.259,
+        "price": 6,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Ubud Palace",
+        "category": "HISTORY",
+        "latitude": -8.5067,
+        "longitude": 115.2625,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Campuhan Ridge",
+        "category": "NATURE",
+        "latitude": -8.502,
+        "longitude": 115.254,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Ubud Art Market",
+        "category": "SHOPPING",
+        "latitude": -8.5073,
+        "longitude": 115.2631,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      },
+      {
+        "name": "Blanco Museum",
+        "category": "ART",
+        "latitude": -8.506,
+        "longitude": 115.253,
+        "price": 6,
+        "durationMinutes": 90,
+        "rating": 4.3999999999999995,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Hurghada",
+    "country": "Egypt",
+    "region": "Red Sea",
+    "continent": "Africa",
+    "styles": "Beach, Exotic, Family, Relaxation, Budget",
+    "climate": "Warm",
+    "season": "3,4,5,10,11",
+    "description": "Spend slow days by the Red Sea and evenings on the marina.",
+    "latitude": 27.222,
+    "longitude": 33.839,
+    "nightly": 40,
+    "food": 14,
+    "localCost": 4,
+    "image": "",
+    "id": -6,
+    "sights": [
+      {
+        "name": "Hurghada Marina",
+        "category": "LANDMARK",
+        "latitude": 27.226,
+        "longitude": 33.842,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Al Mina Mosque",
+        "category": "HISTORY",
+        "latitude": 27.23,
+        "longitude": 33.843,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Old Vic Beach",
+        "category": "BEACH",
+        "latitude": 27.189,
+        "longitude": 33.838,
+        "price": 6,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "El Sakala Square",
+        "category": "SHOPPING",
+        "latitude": 27.224,
+        "longitude": 33.837,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      }
+    ]
+  },
+  {
+    "name": "New York",
+    "country": "United States",
+    "region": "New York",
+    "continent": "North America",
+    "styles": "City breaks, Nightlife, Luxury, Food",
+    "climate": "Mild",
+    "season": "4,5,9,10",
+    "description": "Cross Manhattan on foot from Midtown galleries to green spaces.",
+    "latitude": 40.758,
+    "longitude": -73.985,
+    "nightly": 210,
+    "food": 54,
+    "localCost": 12,
+    "image": "https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?auto=format&fit=crop&w=1100&q=82",
+    "id": -7,
+    "sights": [
+      {
+        "name": "Central Park",
+        "category": "NATURE",
+        "latitude": 40.7829,
+        "longitude": -73.9654,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "MoMA",
+        "category": "ART",
+        "latitude": 40.7614,
+        "longitude": -73.9776,
+        "price": 28,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Times Square",
+        "category": "NIGHTLIFE",
+        "latitude": 40.758,
+        "longitude": -73.9855,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Bryant Park",
+        "category": "FAMILY",
+        "latitude": 40.7536,
+        "longitude": -73.9836,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      },
+      {
+        "name": "Empire State Building",
+        "category": "LANDMARK",
+        "latitude": 40.7484,
+        "longitude": -73.9857,
+        "price": 40,
+        "durationMinutes": 90,
+        "rating": 4.3999999999999995,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Rio de Janeiro",
+    "country": "Brazil",
+    "region": "Southeast",
+    "continent": "South America",
+    "styles": "Beach, Tropical islands, Nature, Nightlife, Adventure",
+    "climate": "Tropical",
+    "season": "2,3,9,10",
+    "description": "Follow the beachfront from Copacabana to sunset at Arpoador.",
+    "latitude": -22.977,
+    "longitude": -43.19,
+    "nightly": 74,
+    "food": 21,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=1100&q=82",
+    "id": -8,
+    "sights": [
+      {
+        "name": "Copacabana Beach",
+        "category": "BEACH",
+        "latitude": -22.971,
+        "longitude": -43.182,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Copacabana Fort",
+        "category": "HISTORY",
+        "latitude": -22.986,
+        "longitude": -43.186,
+        "price": 3,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "Arpoador",
+        "category": "NATURE",
+        "latitude": -22.99,
+        "longitude": -43.191,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Ipanema Beach",
+        "category": "BEACH",
+        "latitude": -22.984,
+        "longitude": -43.205,
+        "price": 0,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      }
+    ]
+  },
+  {
+    "name": "Sydney",
+    "country": "Australia",
+    "region": "New South Wales",
+    "continent": "Oceania",
+    "styles": "Beach, Road trips, Family, Culture",
+    "climate": "Warm",
+    "season": "3,4,10,11",
+    "description": "Trace harbour paths from the opera house to waterfront markets.",
+    "latitude": -33.862,
+    "longitude": 151.21,
+    "nightly": 140,
+    "food": 42,
+    "localCost": 11,
+    "image": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=1100&q=82",
+    "id": -9,
+    "sights": [
+      {
+        "name": "Opera House",
+        "category": "ART",
+        "latitude": -33.8568,
+        "longitude": 151.2153,
+        "price": 26,
+        "durationMinutes": 90,
+        "rating": 4.8,
+        "id": -1
+      },
+      {
+        "name": "Royal Botanic Garden",
+        "category": "NATURE",
+        "latitude": -33.864,
+        "longitude": 151.216,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4.7,
+        "id": -2
+      },
+      {
+        "name": "The Rocks",
+        "category": "HISTORY",
+        "latitude": -33.859,
+        "longitude": 151.208,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4.6,
+        "id": -3
+      },
+      {
+        "name": "Museum of Contemporary Art",
+        "category": "MUSEUM",
+        "latitude": -33.86,
+        "longitude": 151.209,
+        "price": 12,
+        "durationMinutes": 105,
+        "rating": 4.5,
+        "id": -4
+      }
+    ]
+  },
+  {
+    "name": "Kyoto",
+    "country": "Japan",
+    "region": "Kansai",
+    "continent": "Asia",
+    "styles": "Culture, History, Food, Romantic",
+    "climate": "Mild",
+    "season": "3,4,10,11",
+    "description": "Walk along the Kamo River between market stalls and the lanes of Gion.",
+    "latitude": 35.005,
+    "longitude": 135.768,
+    "nightly": 92,
+    "food": 28,
+    "localCost": 7,
+    "image": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1100&q=82",
+    "id": -10,
+    "sights": [
+      {
+        "name": "Nishiki Market",
+        "category": "FOOD",
+        "latitude": 35.005,
+        "longitude": 135.7647,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -1
+      },
+      {
+        "name": "Yasaka Shrine",
+        "category": "HISTORY",
+        "latitude": 35.0036,
+        "longitude": 135.7785,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -2
+      },
+      {
+        "name": "Maruyama Park",
+        "category": "NATURE",
+        "latitude": 35.0035,
+        "longitude": 135.7815,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -3
+      },
+      {
+        "name": "Kiyomizu-dera",
+        "category": "HISTORY",
+        "latitude": 34.9949,
+        "longitude": 135.785,
+        "price": 4,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -4
+      },
+      {
+        "name": "Kyoto National Museum",
+        "category": "MUSEUM",
+        "latitude": 34.99,
+        "longitude": 135.773,
+        "price": 7,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Lisbon",
+    "country": "Portugal",
+    "region": "Lisboa",
+    "continent": "Europe",
+    "styles": "City breaks, Culture, Food, Budget",
+    "climate": "Warm",
+    "season": "4,5,9,10",
+    "description": "Follow the tiled streets of Alfama downhill to the Tagus waterfront.",
+    "latitude": 38.713,
+    "longitude": -9.139,
+    "nightly": 78,
+    "food": 23,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1100&q=82",
+    "id": -11,
+    "sights": [
+      {
+        "name": "Commerce Square",
+        "category": "LANDMARK",
+        "latitude": 38.7076,
+        "longitude": -9.1366,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -1
+      },
+      {
+        "name": "Santa Justa Lift",
+        "category": "LANDMARK",
+        "latitude": 38.7121,
+        "longitude": -9.1394,
+        "price": 6,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -2
+      },
+      {
+        "name": "Lisbon Cathedral",
+        "category": "HISTORY",
+        "latitude": 38.7098,
+        "longitude": -9.1334,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -3
+      },
+      {
+        "name": "Time Out Market",
+        "category": "FOOD",
+        "latitude": 38.7071,
+        "longitude": -9.1457,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -4
+      },
+      {
+        "name": "Sao Jorge Castle",
+        "category": "HISTORY",
+        "latitude": 38.7139,
+        "longitude": -9.1335,
+        "price": 15,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Cape Town",
+    "country": "South Africa",
+    "region": "Western Cape",
+    "continent": "Africa",
+    "styles": "Hiking, Nature, Beach, Adventure, Road trips",
+    "climate": "Warm",
+    "season": "1,2,3,11,12",
+    "description": "Combine central gardens and museums with walks at the foot of Table Mountain.",
+    "latitude": -33.925,
+    "longitude": 18.424,
+    "nightly": 75,
+    "food": 20,
+    "localCost": 9,
+    "image": "https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=1100&q=82",
+    "id": -12,
+    "sights": [
+      {
+        "name": "Company Gardens",
+        "category": "NATURE",
+        "latitude": -33.928,
+        "longitude": 18.417,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -1
+      },
+      {
+        "name": "District Six Museum",
+        "category": "MUSEUM",
+        "latitude": -33.9277,
+        "longitude": 18.4237,
+        "price": 4,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -2
+      },
+      {
+        "name": "Greenmarket Square",
+        "category": "SHOPPING",
+        "latitude": -33.922,
+        "longitude": 18.42,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -3
+      },
+      {
+        "name": "Castle of Good Hope",
+        "category": "HISTORY",
+        "latitude": -33.926,
+        "longitude": 18.428,
+        "price": 4,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -4
+      },
+      {
+        "name": "Table Mountain lower cable station",
+        "category": "SPORT",
+        "latitude": -33.948,
+        "longitude": 18.403,
+        "price": 23,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Nice",
+    "country": "France",
+    "region": "French Riviera",
+    "continent": "Europe",
+    "styles": "Beach, Luxury, Romantic, Relaxation, Food",
+    "climate": "Warm",
+    "season": "5,6,9",
+    "description": "Browse the market in the old town before a walk along the Mediterranean.",
+    "latitude": 43.697,
+    "longitude": 7.27,
+    "nightly": 118,
+    "food": 35,
+    "localCost": 7,
+    "image": "",
+    "id": -13,
+    "sights": [
+      {
+        "name": "Castle Hill",
+        "category": "NATURE",
+        "latitude": 43.695,
+        "longitude": 7.28,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -1
+      },
+      {
+        "name": "Cours Saleya",
+        "category": "FOOD",
+        "latitude": 43.6956,
+        "longitude": 7.2754,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -2
+      },
+      {
+        "name": "Plage Beau Rivage",
+        "category": "BEACH",
+        "latitude": 43.695,
+        "longitude": 7.269,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -3
+      },
+      {
+        "name": "Place Massena",
+        "category": "LANDMARK",
+        "latitude": 43.6973,
+        "longitude": 7.27,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -4
+      },
+      {
+        "name": "Matisse Museum",
+        "category": "ART",
+        "latitude": 43.719,
+        "longitude": 7.276,
+        "price": 12,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -5
+      }
+    ]
+  },
+  {
+    "name": "Sofia",
+    "country": "Bulgaria",
+    "region": "Sofia City",
+    "continent": "Europe",
+    "styles": "City breaks, Culture, History, Budget, Food",
+    "climate": "Mild",
+    "season": "4,5,6,9",
+    "description": "Walk from a gold-domed cathedral to theatre gardens and Roman ruins.",
+    "latitude": 42.6977,
+    "longitude": 23.3219,
+    "nightly": 55,
+    "food": 20,
+    "localCost": 4,
+    "image": "https://images.unsplash.com/photo-1547629872-05cec7e4ff6c?auto=format&fit=crop&w=1100&q=82",
+    "id": -14,
+    "sights": [
+      {
+        "name": "Alexander Nevsky Cathedral",
+        "category": "LANDMARK",
+        "latitude": 42.6959,
+        "longitude": 23.3329,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -66
+      },
+      {
+        "name": "Ivan Vazov National Theatre",
+        "category": "ART",
+        "latitude": 42.6943,
+        "longitude": 23.326,
+        "price": 12,
+        "durationMinutes": 110,
+        "rating": 4,
+        "id": -67
+      },
+      {
+        "name": "Ancient Serdica",
+        "category": "HISTORY",
+        "latitude": 42.6978,
+        "longitude": 23.3226,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -68
+      },
+      {
+        "name": "Borisova Gradina",
+        "category": "NATURE",
+        "latitude": 42.6848,
+        "longitude": 23.3439,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -69
+      },
+      {
+        "name": "Central Market Hall",
+        "category": "FOOD",
+        "latitude": 42.6998,
+        "longitude": 23.322,
+        "price": 6,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -70
+      }
+    ]
+  },
+  {
+    "name": "Ohrid",
+    "country": "North Macedonia",
+    "region": "Southwestern",
+    "continent": "Europe",
+    "styles": "Nature, Culture, Budget, Beach, Romantic, Family",
+    "climate": "Mild",
+    "season": "5,6,7,8,9",
+    "description": "Follow lakeside paths from the old port to the cliffs at Kaneo.",
+    "latitude": 41.112,
+    "longitude": 20.799,
+    "nightly": 48,
+    "food": 17,
+    "localCost": 3,
+    "image": "https://images.unsplash.com/photo-1611845697829-77c54b55801b?auto=format&fit=crop&w=1100&q=82",
+    "id": -15,
+    "sights": [
+      {
+        "name": "Saint John at Kaneo",
+        "category": "LANDMARK",
+        "latitude": 41.1111,
+        "longitude": 20.7889,
+        "price": 3,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -71
+      },
+      {
+        "name": "Plaosnik",
+        "category": "HISTORY",
+        "latitude": 41.1127,
+        "longitude": 20.7909,
+        "price": 3,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -72
+      },
+      {
+        "name": "Samuel Fortress",
+        "category": "HISTORY",
+        "latitude": 41.115,
+        "longitude": 20.7906,
+        "price": 3,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -73
+      },
+      {
+        "name": "Ancient Theatre of Ohrid",
+        "category": "ART",
+        "latitude": 41.1145,
+        "longitude": 20.7932,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -74
+      },
+      {
+        "name": "Potpesh Beach",
+        "category": "BEACH",
+        "latitude": 41.1108,
+        "longitude": 20.792,
+        "price": 0,
+        "durationMinutes": 90,
+        "rating": 4,
+        "id": -75
+      }
+    ]
+  },
+  {
+    "name": "Athens",
+    "country": "Greece",
+    "region": "Attica",
+    "continent": "Europe",
+    "styles": "City breaks, History, Culture, Food, Nightlife",
+    "climate": "Warm",
+    "season": "3,4,5,9,10",
+    "description": "Explore the Acropolis, then head into the market streets around Monastiraki.",
+    "latitude": 37.9838,
+    "longitude": 23.7275,
+    "nightly": 81,
+    "food": 27,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1571759796533-4aa0e23f040c?auto=format&fit=crop&w=1100&q=82",
+    "id": -16,
+    "sights": [
+      {
+        "name": "Acropolis of Athens",
+        "category": "HISTORY",
+        "latitude": 37.9715,
+        "longitude": 23.7257,
+        "price": 30,
+        "durationMinutes": 120,
+        "rating": 4,
+        "id": -76
+      },
+      {
+        "name": "Acropolis Museum",
+        "category": "MUSEUM",
+        "latitude": 37.9684,
+        "longitude": 23.7285,
+        "price": 20,
+        "durationMinutes": 100,
+        "rating": 4,
+        "id": -77
+      },
+      {
+        "name": "National Garden",
+        "category": "NATURE",
+        "latitude": 37.9726,
+        "longitude": 23.738,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -78
+      },
+      {
+        "name": "Varvakios Central Market",
+        "category": "FOOD",
+        "latitude": 37.981,
+        "longitude": 23.7267,
+        "price": 7,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -79
+      },
+      {
+        "name": "Monastiraki Square",
+        "category": "LANDMARK",
+        "latitude": 37.9761,
+        "longitude": 23.7258,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -80
+      }
+    ]
+  }
+]

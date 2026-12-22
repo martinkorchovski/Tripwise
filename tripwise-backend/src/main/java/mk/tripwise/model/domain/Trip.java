@@ -25,11 +25,14 @@ public class Trip {
     private int numberOfDays;
     private BigDecimal budget;
 
-    @ElementCollection
+    @ElementCollection @CollectionTable(name="trip_interests",joinColumns=@JoinColumn(name="trip_id"))
     @Enumerated(EnumType.STRING)
     private Set<Category> interests = new HashSet<>();
 
     @OneToMany(mappedBy = "trip", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("dayNumber")
     private List<TripDay> days = new ArrayList<>();
+    @Column(length=4000)
+    private String preferences;
+    @Version private Long revision;
 }

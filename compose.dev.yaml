@@ -1,0 +1,19 @@
+name: tripwise-isolated-dev
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: ${TW_DEV_BOOTSTRAP:?Use start-dev.ps1 -ProfileName postgres}
+      TW_DEV_PASSWORD: ${TW_DEV_PASSWORD:?Development database password required}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres-dev.sql:/docker-entrypoint-initdb.d/10-tripwise.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U tripwise_dev -d tripwise_dev"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:

@@ -17,7 +17,7 @@ public class TripActivity {
 
     @JsonIgnore
     @ManyToOne(optional = false)
-    private TripDay day;
+    @JoinColumn(name="day_id") private TripDay day;
 
     @ManyToOne(optional = false)
     private Attraction attraction;
