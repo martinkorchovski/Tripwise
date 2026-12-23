@@ -946,3 +946,9 @@ main:has(.wizard)>h1,main:has(.wizard)>.progressNav{max-width:1100px}
 
 .grid.savedGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,325px),1fr))}
 .savedGrid article .photo{height:190px}
+
+.collectionTitle h2{margin:0}
+.ideaCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px;margin:18px 0}
+.ideaCards .photo{aspect-ratio:16/9;height:auto}
+.ideaCards .editorCard section p{font-size:.95rem;margin:2px 0 10px}
+.ideaCards .editorCard .line{flex-wrap:wrap;gap:4px}

@@ -320,7 +320,7 @@ export default function App() {
     </nav></header>
     {busy&&<div className="loading" role="status">{section==='city'||section==='explore'?'Building your trip…':section==='login'||register?'Signing in…':'Loading…'}</div>}
     {error&&!register&&section!=='login'&&<div role="alert" className="warn notice">{error} <button className="chip" onClick={()=>fail('')}>Dismiss</button></div>}
-    <main id="content" tabIndex={-1} aria-busy={busy} key={page}>
+    <main id="content" tabIndex={-1} aria-busy={busy} key={section==='inspiration'?section:page}>
     {['how','about','sources','privacy'].includes(section)&&<Information section={section} provider={provider}/>}
     {(busy||catalog==='loading')&&section==='city'&&!detail&&<Skeletons count={2}/>}
     {busy&&['trip','trips'].includes(section)&&!trip&&<div className="skeleton" aria-hidden="true"/>}
@@ -334,7 +334,7 @@ export default function App() {
       <div className="actions">{draft&&hasChanges(draft.p,initial,provider?.rates)&&hasChanges(p,initial,provider?.rates)&&<button className="chip" onClick={restore}>Continue draft</button>}</div>
       {catalog==='offline'&&<LocalNote/>}
       {catalog==='empty'&&<LocalNote>The database is empty. Showing the editorial collection.</LocalNote>}
-      <Collections cities={cities}/><details><summary>How planning works</summary><Steps/></details>
+      <Collections cities={cities}/><Steps/>
     </>}
     {section==='plan'&&<><Progress step={1}/><h1>{editId?'Revise your trip':'Trip details'}</h1><Form key={wizardKey} {...form} edit={editId}/></>}
     {failure&&['explore','city'].includes(section)&&(failure.unavailable?<LocalNote>{failure.message}</LocalNote>:

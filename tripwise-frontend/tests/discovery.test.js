@@ -1,3 +1,4 @@
+import {ideasFor,themes} from '../src/inspiration.js'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {airport,directions,searches} from '../src/connections.js'
@@ -74,7 +75,7 @@ test('React renders public routes, planner steps and local estimates',async()=>{
   try{
     const load=name=>server.ssrLoadModule('/src/'+name)
     const {default:App}=await load('App.jsx')
-    for(const [page,label] of Object.entries({home:'Find my trip',how:'Make it your adventure',privacy:'session storage',sources:'Data sources',about:'About TripWise','inspiration/beach':'Mediterranean beaches',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Trip details'})){
+    for(const [page,label] of Object.entries({home:'Find my trip',how:'Make it your adventure',privacy:'session storage',sources:'Data sources',about:'About TripWise','inspiration/beach':'Beach holidays',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Trip details'})){
       globalThis.location={hash:'#'+page}
       assert.ok(render(h(App)).includes(label),page)
     }
@@ -153,4 +154,13 @@ test('Anywhere accepts absent and empty interests without inventing preferences'
     }
   }
   assert.deepEqual(availablePreferences({...initial,interests:['HISTORY'],interestLabels:[]},localOptions).interests,['HISTORY'])
+})
+
+test('each theme has ten distinct supported bases and a stable URL',()=>{
+  assert.equal(new Set(themes.map(t=>t[0])).size,14)
+  for(const theme of themes){
+    const ideas=ideasFor(theme,editorial)
+    assert.equal(new Set(ideas.map(i=>i.city.id)).size,10,theme[1])
+    assert.ok(ideas.every(i=>i.idea))
+  }
 })
