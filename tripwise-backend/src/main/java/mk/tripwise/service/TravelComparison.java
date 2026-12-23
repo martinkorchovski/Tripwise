@@ -36,7 +36,7 @@ public class TravelComparison implements TravelProvider {
             origin=new double[]{details.latitude(),details.longitude()};
         double km = origin == null ? 1800 : DistanceUtil.haversine(origin[0],origin[1],d.getLatitude(),d.getLongitude());
         var search=new Search(p.departure(),d.getName(),d.getCountry(),p.startDate(),
-            p.startDate().plusDays(p.days()-1),p.travellers(),p.currency(),p.journey(),p.stay(),km,rate);
+            p.startDate().plusDays(p.days()-1),p.travellers(),p.currency(),p.journey(),p.stay(),p.stayLevel(),km,rate);
         var journeys=new ArrayList<>(transport.ground(km,p,rate));
         // Only send a chosen city pair to a configured router. A manual road distance takes priority.
         Road road=null;
@@ -61,6 +61,10 @@ public class TravelComparison implements TravelProvider {
             }
         }
         journeys.addAll(flights.flights(search));
+        if(km<5&&p.roadKm()==0){
+            journeys.clear();
+            journeys.add(new Option("Local",0,0,0,0));
+        }
         var stays=new ArrayList<>(rooms.stays(d,search));
         journeys.sort(Comparator.comparingDouble(Option::total));
         stays.sort(Comparator.comparingDouble(Option::unit));

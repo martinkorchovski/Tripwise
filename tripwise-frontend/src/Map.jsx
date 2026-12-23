@@ -1,3 +1,4 @@
+import {useMapLibrary} from './mapLibrary'
 import {useEffect,useRef,useState,useContext} from 'react'
 import {api} from './api'
 import {Workspace} from './context'
@@ -9,19 +10,12 @@ export default function MapView({city,stops,locations,route=false,driving=false,
   const {provider}=useContext(Workspace)
   const road=preview?.stops===stops?preview?.data:null
   const canRoute=driving&&provider?.services?.routing?.includes('OSRM')
-  const [ready,loaded]=useState(Boolean(globalThis.window?.L))
+  const ready=useMapLibrary()
   useEffect(()=>{notify.current=onSelect},[onSelect])
-  useEffect(()=>{
-    if(ready)return
-    const check=()=>loaded(Boolean(window.L))
-    window.addEventListener('load',check)
-    check()
-    return ()=>window.removeEventListener('load',check)
-  },[ready])
   useEffect(()=>{
     const tracked=markers.current
     if(!ready)return
-    const L=window.L
+    const L=ready
     const map=L.map(box.current,{scrollWheelZoom:false})
     mapRef.current=map
     const controller=new AbortController()
@@ -35,7 +29,10 @@ export default function MapView({city,stops,locations,route=false,driving=false,
       popup.textContent=locations?item.name+', '+item.country:base?city.name+(route?' · assumed stay':''):item.name+' · '+item.durationMinutes+' min'
       if(locations){
         const link=document.createElement('a')
-        link.href='#city/'+item.id;link.textContent=' Explore ↗';popup.append(link)
+        link.href='#city/'+item.id
+        link.textContent=' Choose destination'
+        link.onclick=e=>{if(notify.current){e.preventDefault();notify.current(item.id)}}
+        popup.append(link)
       }
       const marker=L.marker(point,{title:item.name,icon:L.divIcon({className:base?'pin base':'pin',
         html:String(base?'◆':locations?i+1:i),iconSize:[29,29]})}).bindPopup(popup).addTo(map)
@@ -75,9 +72,10 @@ export default function MapView({city,stops,locations,route=false,driving=false,
   },[selected,stops,ready])
   return <figure className={large?'expanded':''} onKeyDown={e=>{if(e.key==='Escape')expand(false)}}>
     {ready&&<button className="chip" onClick={()=>fitMap.current?.()}>Fit map</button>}
-    {ready&&<button className="chip" aria-expanded={large} onClick={()=>expand(!large)}>{large?'Collapse map':'Expand map'}</button>}
+    {ready&&!route&&<button className="chip" aria-expanded={large} onClick={()=>expand(!large)}>{large?'Collapse map':'Expand map'}</button>}
     <div className="map" ref={box} aria-label={locations?'Destination map':'Map of '+city.name}/>
-    <figcaption>{!ready||offline?'Map unavailable. Use the list. ':''}
+    <figcaption>{ready===null?'Loading map…':!ready||offline?'Map unavailable. Use the list. ':''}
+      {(ready===false||offline)&&<button className="link" onClick={()=>{if(!ready)window.location.reload();else mapRef.current?.eachLayer(layer=>layer.redraw?.())}}>Retry map</button>}
       {road?'OSRM driving preview · '+(road.distance/1000).toFixed(1)+' km · '+Math.ceil(road.duration/60)+' min. Schedule still uses straight-line estimates.':
         route?'◆ Assumed central stay · dashed lines show straight-line estimates':'Choose a marker for details'}</figcaption>
   </figure>

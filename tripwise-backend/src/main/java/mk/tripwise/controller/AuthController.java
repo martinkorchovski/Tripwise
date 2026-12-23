@@ -53,7 +53,7 @@ public class AuthController implements ApplicationRunner {
     }
     @PostMapping("/auth/register")
     Profile register(@Valid @RequestBody Registration r) {
-        return Profile.of(create(r.email(),r.firstName()+" "+r.lastName(),r.password(),"USER"));
+        return Profile.of(create(r.email(),r.firstName().strip()+" "+r.lastName().strip(),r.password(),"USER"));
     }
     @PostMapping("/auth/login")
     Map<String,Object> login(@Valid @RequestBody Credentials r) {

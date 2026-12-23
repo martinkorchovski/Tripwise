@@ -13,6 +13,7 @@ Use http://127.0.0.1:8080 directly or /api through Vite. JSON request bodies use
 | GET /categories | Public | Interest enum and travel style names |
 | POST /recommendations | Public | Preferences with nullable destinationId. Returns ranked matches with reasons and plans |
 | POST /trips | Member | Preferences with required destinationId. Generates and saves |
+| PUT /trips/{id}/title | Owner | JSON object with a nonblank title up to 80 characters. Returns the updated trip without regenerating it |
 | GET /trips | Member | Own saved trip views |
 | GET, PUT, DELETE /trips/{id} | Owner | Read, regenerate with new preferences, or delete |
 | POST /trips/{id}/duplicate | Owner | Copy preferences and manual ordering |
@@ -30,7 +31,7 @@ Use http://127.0.0.1:8080 directly or /api through Vite. JSON request bodies use
 | POST /categories, DELETE /categories?name=Beach | Admin | Create with name or remove a travel style |
 | PUT /categories/ART?visible=false | Admin | Hide or restore a category in the planner without modifying existing trips |
 
-Within a trip an attraction appears at most once. The activity URL key is the attraction ID shown in day.activities[].id. Regeneration is deterministic. A view contains id, destination, preferences and plan. The plan contains days, dailyCosts and summary. Prices in the catalogue are EUR per person or room. Plan amounts use preferences.currency. journey.unit is return cost per person, stay.unit is nightly group cost. Travel minutes for journeys are one-way.
+Within a trip an attraction appears at most once. The activity URL key is the attraction ID shown in day.activities[].id. Regeneration is deterministic. A view contains id, optional title, destination, preferences and plan. The plan contains days, dailyCosts and summary. Prices in the catalogue are EUR per person or room. Plan amounts use preferences.currency. journey.unit is return cost per person, stay.unit is nightly group cost. Travel minutes for journeys are one-way.
 
 Preferences example:
 
@@ -97,3 +98,23 @@ GET /providers reports duffelTest as a boolean. POST /providers/flight-search re
 ```
 
 Use future dates. Accepted cabins are economy, premium_economy and business. Request 1–9 adults. A result includes status, fetched, fares and message. Each fare contains group, currency, expires and two legs with flight segments. Results are DEMONSTRATION or UNAVAILABLE. No returned offer is a bookable ticket. LIVE is reserved. EXTERNAL_SEARCH describes links outside the API. The browser does not send booking or purchase requests.
+
+### Planning constraints
+
+New recommendation and save requests require a start date of today or later, 1–14 inclusive days, 1–50 travellers and a positive budget with up to two decimals. Supply both origin coordinates or omit both. Stored trips remain readable after their start date.
+
+Flexible travel picks a low-cost estimate with a journey time suitable for the trip length, falling back to the fastest modelled option. Origins within 5 km can use a Local option under Any. Local travel remains a separate expense. Unknown origins use a clearly labelled 1,800 km scenario. Arrival and departure days reserve time for intercity travel inside a 12-hour planning window. Pace caps still apply. These are planning constraints, not transport schedules.
+
+## Editable itinerary previews
+
+POST /trips/preview validates a schedule without storing it. Supply preferences (TripRequest) and days (one ordered array of attraction IDs per day). Omit action to recalculate the plan. For an edit supply action (alternatives, add, remove, move, replace or regenerate), activity (existing attraction ID if applicable) and edit (day, position, attractionId). Days start at one and positions at zero. Alternatives returns eligible attractions. Other operations return a calculated plan.
+
+Authenticated POST /trips/schedule and PUT /trips/{id}/schedule save preferences and days in their supplied order. The server checks destination membership, duplicates and daily time limits. Updates require ownership. Costs are recalculated by the server.
+
+## Preferences and user prices
+
+Interests may be empty or omitted. The stay field accepts Any, Hostel, Hotel, Apartment, Guesthouse and Resort. The optional stayLevel selects Budget, Standard or Premium for estimates. Older Budget and Luxury stays remain readable as hotel price levels.
+
+An optional prices object stores destinationId, transport, travelTotal, stay and stayTotal. The two nullable totals cover the entire group in the trip currency. They override matching estimates for that destination, including fuel and fees. Clearing an amount restores the estimate. The reserve applies to the revised subtotal. The offers list keeps the original estimates. Selected options use the source label User entered for manual totals.
+
+Use action reprice on a preview to recalculate a journey with a different travel duration. The returned plan trims stops from the end of overfilled days. Review those differences before accepting or saving the returned order.

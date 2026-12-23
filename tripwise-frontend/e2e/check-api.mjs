@@ -4,7 +4,7 @@ import {randomUUID} from 'node:crypto'
 import {initial} from '../src/api.js'
 
 async function request(path,{token,body,method=body?'POST':'GET',expected}={}){
-  const response=await fetch('http://localhost:5173/api'+path,{
+  const response=await fetch('http://localhost:'+Number(process.env.TW_WEB_PORT||5173)+'/api'+path,{
     method,redirect:'error',signal:AbortSignal.timeout(25000),
     headers:{...(token&&{Authorization:'Bearer '+token}),...(body&&{'Content-Type':'application/json'})},
     body:body&&JSON.stringify(body)

@@ -1,3 +1,4 @@
+import {Icon} from './Visuals'
 import {useContext,useEffect,useState,Component} from 'react'
 import {api,money} from './api'
 import {calendar,daysFrom,preparations,schedule} from './travel'
@@ -12,11 +13,11 @@ export class Boundary extends Component {
   }
 }
 export function Save({place,kind='cities'}) {
-  const {saved,toggle}=useContext(Workspace)
+  const {saved,toggle,busy}=useContext(Workspace)
   if(place.id<0)return null
   const active=saved[kind].some(d=>d.id===place.id)
-  return <button className="chip save" aria-pressed={active} aria-label={(active?'Unsave ':'Save ')+place.name}
-    onClick={()=>toggle(kind,place.id,!active)}>{active?'♥ Saved':'♡ Save'}</button>
+  return <button className="save" disabled={busy} aria-pressed={active} aria-label={(active?'Unsave ':'Save ')+place.name}
+    onClick={()=>toggle(kind,place.id,!active)}><Icon name="heart"/></button>
 }
 export function Checklist({id,run}){
   const [tasks,update]=useState([]),[item,write]=useState('')
@@ -56,22 +57,28 @@ export function Export({trip}){
       <p>All prices, times and straight-line distances are estimates. Nothing has been booked. Confirm hours before visiting.</p>
       {plan.days.map((day,i)=><section key={i}><h3>{daysFrom(p.startDate,i)} · {money(plan.dailyCosts[i],p.currency)}</h3>
         <p>{day.distanceKm} km · {day.travelMinutes} min travel including return</p>
-        {schedule(day).map(a=><div key={a.id}>{a.start}–{a.end} · {a.name} · {money(a.tickets,p.currency)}</div>)}
+        {schedule(day,s,i).map(a=><div key={a.id}>{a.start}–{a.end} · {a.name} · {money(a.tickets,p.currency)}</div>)}
         {!day.activities.length&&'Free time'}</section>)}
       <h2>Budget</h2>{Object.entries(s.costs).map(([k,v])=><div key={k}>{k} · {money(v,p.currency)}</div>)}
       <b>{money(s.total,p.currency)} of {money(p.budget,p.currency)} · {money(s.remaining,p.currency)} remaining</b>
     </section>
   </>
 }
+function Secret({confirm,register}){
+  const [show,reveal]=useState(false)
+  const name=confirm?'confirmation':'password'
+  function validate(e){
+    const input=e.currentTarget
+    const password=input.form.elements.password.value
+    input.setCustomValidity(new TextEncoder().encode(input.value).length>72?'Use at most 72 UTF-8 bytes.':'')
+    if(register)input.form.elements.confirmation.setCustomValidity(input.form.elements.confirmation.value!==password?'Passwords must match.':'')
+  }
+  return <div><label htmlFor={name}>{confirm?'Confirm password':'Password'}</label>
+    <div className="secret"><input id={name} type={show?'text':'password'} name={name} required minLength={8} maxLength={72}
+      onChange={validate} autoComplete={register?'new-password':'current-password'}/>
+      <button type="button" className="link" aria-label={(show?'Hide ':'Show ')+(confirm?'confirmation':'password')} aria-pressed={show} onClick={()=>reveal(!show)}><Icon name="eye"/></button>
+    </div></div>
+}
 export function Password({register}){
-  const [show,reveal]=useState(false),[value,change]=useState('')
-  const length=new TextEncoder().encode(value).length
-  return <>
-    <label>Password<input type={show?'text':'password'} name="password" required minLength="8" maxLength="72"
-      onChange={e=>{change(e.target.value);e.target.setCustomValidity(new TextEncoder().encode(e.target.value).length>72?'Use 72 UTF-8 bytes or fewer':'')}}
-      autoComplete={register?'new-password':'current-password'}/></label>
-    {register&&<><small>{length>72?'Exceeds 72 bytes':value.length<8?'Use at least 8 characters':value.length<14?'A longer passphrase is stronger':'Good length. Use a unique password.'}</small>
-      <label>Confirm password<input name="confirmation" type={show?'text':'password'} required autoComplete="new-password"/></label></>}
-    <label><input type="checkbox" checked={show} onChange={e=>reveal(e.target.checked)}/> Show password</label>
-  </>
+  return <><Secret register={register}/>{register&&<><small>Use 8 or more characters, up to 72 UTF-8 bytes.</small><Secret confirm register/></>}</>
 }

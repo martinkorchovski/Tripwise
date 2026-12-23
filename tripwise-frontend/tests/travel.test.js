@@ -32,6 +32,8 @@ test('drafts resume on their original step and are scoped to the member',()=>{
   storeDraft(user,{departure:'Lisbon',interests:['ART']},7)
   assert.equal(readDraft(user).step,7)
   assert.equal(readDraft({email:'second@example.org'}),null)
+  storeDraft(user,{departure:'Lisbon'},1)
+  assert.deepEqual(readDraft(user).p.interests,[])
   storeDraft(user,null)
   assert.equal(readDraft(user),null)
   delete globalThis.sessionStorage

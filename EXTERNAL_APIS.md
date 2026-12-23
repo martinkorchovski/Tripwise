@@ -56,7 +56,7 @@ TripWise uses the existing Unsplash image URLs in the local catalogue (see tripw
 - [Hurghada by Jean Carlo Emer](https://unsplash.com/photos/beach-scene-with-umbrellas-and-lounge-chairs-THql0b6KGuA)
 - [Nice by Johan Mouchet](https://unsplash.com/photos/promenade-des-anglais-in-nice-IJG2n_Nb020)
 
-Each listed source page identifies the photograph as free under the [Unsplash License](https://unsplash.com/license). Attribution is appreciated and provided on the Data sources page. The original catalogue does not record photographer pages for every legacy CDN URL. Verify remaining provenance and delivery before public release. The browser requests responsive crops and falls back to a local illustration on failure. No photo download, live CDN check or visual verification was possible in this environment.
+Each listed source page identifies the photograph as free under the [Unsplash License](https://unsplash.com/license). Attribution is appreciated and provided on the Data sources page. The original catalogue does not record photographer pages for every legacy CDN URL. Verify remaining provenance and delivery before public release. The browser requests responsive crops and falls back to a local illustration on failure. The 16 current thumbnails were inspected in Chrome. Some original photo credits remain unverified.
 
 ## Provider activation and verification for this revision
 
@@ -79,7 +79,7 @@ $env:DUFFEL_TEST_TOKEN = [Net.NetworkCredential]::new('',(Read-Host 'Duffel test
 .\start-dev.ps1 -BackendOnly
 ```
 
-Sign in and open Compare transport. Expand Duffel test flight search. Only explicit searches send IATA codes, adult count, dates and cabin to the Duffel v2 API. A 3-second connection timeout, 12-second overall timeout, 7-second supplier window, 5-second request gap, two-minute bounded cache and ten-minute HTTP 429 cooldown apply. Returned test offers are filtered by route, dates, expiration and price. Fixture tests cover parsing and rejection of unsupported responses. No actual test credential or live response was available. Test offers are never used as authoritative budget figures. Live use would require separately reviewed supplier terms, access and fare revalidation.
+Sign in and open Transport. Expand Duffel test flight search. Only explicit searches send IATA codes, adult count, dates and cabin to the Duffel v2 API. A 3-second connection timeout, 12-second overall timeout, 7-second supplier window, 5-second request gap, two-minute bounded cache and ten-minute HTTP 429 cooldown apply. Returned test offers are filtered by route, dates, expiration and price. Fixture tests cover parsing and rejection of unsupported responses. No actual test credential or live response was available. Test offers are never used as authoritative budget figures. Live use would require separately reviewed supplier terms, access and fare revalidation.
 
 ### External searches and transport partnerships
 
@@ -93,9 +93,18 @@ Links below open searches outside TripWise. Users enter trip details there. They
 | [Skopje bus station](https://skopjebus.mk/en/app/lines/) | Local timetable lookup. No public inventory API confirmed. |
 | [Deutsche Bahn](https://int.bahn.de/en) and [Trainline](https://www.thetrainline.com/) | Search links. [Trainline partnerships](https://www.thetrainline.com/about-us/partnerships) and [Rail Europe](https://agent.raileurope.com/) require onboarding for distribution. No direct international route assumed. |
 | [GTFS](https://gtfs.org/documentation/schedule/reference/) | Public specification. No licensed, current cross-border feed selected. No feed imports or fare inference. |
-| [Google Flights](https://www.google.com/travel/flights) and [Skyscanner](https://www.skyscanner.com/) | Search links only. Google returned an unsupported-browser page to the web tool. See Skyscanner partner requirements above. |
-| [Booking.com](https://www.booking.com/) and [Expedia](https://www.expedia.com/) | External lodging searches only. See Demand and Rapid requirements above. A Google Maps area search is prefilled by location. |
+| [Google Flights](https://www.google.com/travel/flights), [Skyscanner](https://www.skyscanner.com/) and [Wizz Air](https://www.wizzair.com/en-gb) | Manual search links only. See Skyscanner partner requirements above. |
+| [Booking.com](https://www.booking.com/) and [Expedia](https://www.expedia.com/) | Booking.com receives city, dates, adults, room count and currency. Expedia opens a manual hotel search. Confirm the property type on the provider site. See Demand and Rapid requirements above. |
+| [Airbnb](https://www.airbnb.com/) and [Hostelworld](https://www.hostelworld.com/) | Apartment searches pass the city, country, check-in, check-out and adult count to Airbnb. Hostelworld opens a manual search. Property types and final prices must be confirmed on the provider site. |
 
 ### Geography and media
 
-[GeoNames](https://www.geonames.org/login) is used through Open-Meteo. [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) and [OpenTripMap](https://dev.opentripmap.org/) were considered for points of interest. Neither has a connector or configured key. Consult current dataset licensing and provider plans before automated use. City autocomplete and attraction suggestions use the limited local dataset. V6 adds Sofia, Ohrid and Athens with approximate planning coordinates, sample prices and sample ratings. See [Sofia tourism](https://www.visitsofia.bg/), [North Macedonia tourism](https://northmacedonia-timeless.com/eng/things_to_do/senses/touch/archaeology/plaosnik/) and [Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/acropolis-of-athens). Additional Unsplash source pages are [Sofia](https://unsplash.com/photos/3QDDixL_FRo), [Ohrid](https://unsplash.com/photos/M0XZ5ZX9h1I) and [Athens](https://unsplash.com/photos/kLT5Lne_ESk). Their image delivery was not verified in a browser.
+[GeoNames](https://www.geonames.org/login) is used through Open-Meteo. [Wikidata](https://www.wikidata.org/wiki/Wikidata:Data_access) and [OpenTripMap](https://dev.opentripmap.org/) were considered for points of interest. Neither has a connector or configured key. Consult current dataset licensing and provider plans before automated use. City autocomplete and attraction suggestions use the limited local dataset. V6 adds Sofia, Ohrid and Athens with approximate planning coordinates, sample prices and sample ratings. See [Sofia tourism](https://www.visitsofia.bg/), [North Macedonia tourism](https://northmacedonia-timeless.com/eng/things_to_do/senses/touch/archaeology/plaosnik/) and [Visit Greece](https://www.visitgreece.gr/en/experiences/culture/archaeological-sites-monuments/acropolis-of-athens). Additional Unsplash source pages are [Sofia](https://unsplash.com/photos/3QDDixL_FRo), [Ohrid](https://unsplash.com/photos/M0XZ5ZX9h1I) and [Athens](https://unsplash.com/photos/kLT5Lne_ESk). Their thumbnails loaded in Chrome.
+
+### Photo corrections
+
+The demo and offline catalogues use [Aayush Gupta’s Lisbon tram](https://unsplash.com/photos/ljhCEaHYWJ8) and [Konrad Ziemlewski’s rice terraces near Ubud](https://unsplash.com/photos/bWtN6lHJ5H4). Both source pages identify the Unsplash License. The older images showed the Porto waterfront and a Balinese lake temple.
+
+## Accommodation photography
+
+Category illustrations are distributed under the [Pexels licence](https://www.pexels.com/license/). These are generic examples, independent of destination or provider listings. Sources include [hotel](https://www.pexels.com/photo/164595/), [apartment](https://www.pexels.com/photo/1571460/), [hostel](https://www.pexels.com/photo/5137980/), [guesthouse](https://www.pexels.com/photo/106399/) and [resort](https://www.pexels.com/photo/261102/).

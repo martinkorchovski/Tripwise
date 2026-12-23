@@ -53,6 +53,25 @@ public class PlannerTest {
         assertTrue(planner.day(p,city,List.of(sight(4,.1))).minutes()>p.limit());
         assertTrue(planner.alternatives(request(1000,"EUR"),city,days,0,List.of(sight(4,.1)),null).isEmpty());
     }
+    @Test void centsReconcileAndTransferDaysStayBounded(){
+        city.setNightly(55);
+        var p=request(1000,"EUR");
+        var days=planner.empty(2);
+        var plan=planner.describe(p,city,days);
+        assertEquals(plan.summary().total(),plan.dailyCosts().stream().mapToDouble(Double::doubleValue).sum(),.001);
+        assertEquals(1.01,CostService.round(1.005));
+        var far=new TripRequest(1L,"Skopje",LocalDate.now(),1,3,5000,"EUR",Set.of(Category.ART),
+            "Any","Any","Balanced","Car","Hotel",false,500,7,2,10,5,0,0,null);
+        var s=costs.summary(far,city,0);
+        assertEquals(0,s.stay().total());
+        assertEquals(155,s.journey().total());
+        assertEquals(0,planner.allowance(far,s,0));
+        assertEquals(30,costs.tickets(far,sight(1,0)));
+        var shared=new TripRequest(1L,"Skopje",LocalDate.now(),3,3,5000,"EUR",Set.of(Category.ART),
+            "Any","Any","Balanced","Car","Hotel",false,500,7,2,10,5,15,10,null);
+        assertEquals(220,costs.summary(shared,city,0).stay().total());
+        assertEquals(429,costs.summary(shared,city,0).total());
+    }
     @Test void diversity() {
         var p=request(1000,"EUR");
         var a=sight(1,0);

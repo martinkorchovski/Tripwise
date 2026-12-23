@@ -18,7 +18,20 @@ public class TripController {
     @GetMapping Object list(Principal p){return service.all(user(p));}
     @GetMapping("/{id}") Object get(Principal p,@PathVariable long id){return service.get(user(p),id);}
     @GetMapping("/{id}/summary") Object summary(Principal p,@PathVariable long id){return service.get(user(p),id).plan().summary();}
+    record Title(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max=80) String title){}
+    @PutMapping("/{id}/title") Object rename(Principal p,@PathVariable long id,@Valid @RequestBody Title title){
+        return service.rename(user(p),id,title.title());
+    }
     @DeleteMapping("/{id}") void delete(Principal p,@PathVariable long id){service.delete(user(p),id);}
+    @PostMapping("/preview") Object preview(@Valid @RequestBody TripService.Schedule body){
+        return service.preview(body);
+    }
+    @PostMapping("/schedule") Object saveSchedule(Principal p,@Valid @RequestBody TripService.Schedule body){
+        return service.store(user(p),null,body);
+    }
+    @PutMapping("/{id}/schedule") Object updateSchedule(Principal p,@PathVariable long id,@Valid @RequestBody TripService.Schedule body){
+        return service.store(user(p),id,body);
+    }
     @PostMapping Object create(Principal p,@Valid @RequestBody TripRequest body){return service.save(user(p),null,body,null);}
     @PutMapping("/{id}") Object update(Principal p,@PathVariable long id,@Valid @RequestBody TripRequest body){return service.save(user(p),id,body,null);}
     @PostMapping("/{id}/duplicate") Object copy(Principal p,@PathVariable long id){return service.duplicate(user(p),id);}

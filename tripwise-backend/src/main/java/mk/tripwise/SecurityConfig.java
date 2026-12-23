@@ -35,8 +35,8 @@ public class SecurityConfig {
     }
     @Bean JwtDecoder decoder(SecretKeySpec key,UserRepository users) {
         var decoder=NimbusJwtDecoder.withSecretKey(key).build();
-        OAuth2TokenValidator<Jwt> session=jwt->users.findByEmail(jwt.getSubject())
-            .filter(u->Objects.equals(u.getSessionVersion(),((Number)jwt.getClaim("ver")).longValue())
+        OAuth2TokenValidator<Jwt> session=jwt->Optional.ofNullable(jwt.getSubject()).flatMap(users::findByEmail)
+            .filter(u->jwt.getClaim("ver") instanceof Number version && Objects.equals(u.getSessionVersion(),version.longValue())
                 && Objects.equals(u.getRole(),jwt.getClaimAsString("role")))
             .map(u->OAuth2TokenValidatorResult.success()).orElseGet(()->OAuth2TokenValidatorResult.failure(
                 new OAuth2Error("invalid_token")));
@@ -60,7 +60,7 @@ public class SecurityConfig {
             .csrf(c->c.disable()).logout(l->l.disable())
             .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a->a
-                .requestMatchers(HttpMethod.POST,"/providers/route","/auth/login","/auth/register","/recommendations").permitAll()
+                .requestMatchers(HttpMethod.POST,"/providers/route","/auth/login","/auth/register","/recommendations","/trips/preview").permitAll()
                 .requestMatchers(HttpMethod.GET,"/providers","/providers/**","/destinations","/destinations/**","/attractions","/attractions/**","/categories").permitAll()
                 .requestMatchers("/admin","/admin/**","/destinations/**","/attractions/**","/categories/**","/destinations","/attractions","/categories").hasRole("ADMIN")
                 .anyRequest().authenticated())

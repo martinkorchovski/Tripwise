@@ -1,6 +1,8 @@
 [CmdletBinding()]
 param(
     [ValidateSet('local','demo','postgres','browser')][string]$ProfileName='local',
+    [ValidateRange(1024,65535)][int]$BackendPort=8080,
+    [ValidateRange(1024,65535)][int]$FrontendPort=5173,
     [switch]$BackendOnly,
     [switch]$FrontendOnly,
     [switch]$CheckOnly
@@ -71,13 +73,18 @@ if (!$FrontendOnly -and $ProfileName -ne 'demo' -and ($env:SPRING_FLYWAY_URL -or
 }
 $listeners=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
 $ports=@()
-if (!$FrontendOnly) { $ports+=8080 }
-if (!$BackendOnly) { $ports+=5173 }
+if (!$FrontendOnly) { $ports+=$BackendPort }
+if (!$BackendOnly) { $ports+=$FrontendPort }
+if ($BackendPort -eq $FrontendPort) {throw 'Choose separate ports for Vite and Spring Boot.'}
 foreach ($port in $ports) {
     if ($listeners.Port -contains $port) {throw "Port $port is occupied. Check for an existing instance."}
 }
 if ($CheckOnly) {return}
 
+$previousApiPort=$env:TW_API_PORT
+$previousWebPort=$env:TW_WEB_PORT
+$env:TW_API_PORT="$BackendPort"
+$env:TW_WEB_PORT="$FrontendPort"
 Push-Location $frontend
 try {
     if (!$BackendOnly -and !$installed) {
@@ -87,7 +94,7 @@ try {
         }
     }
     if ($FrontendOnly) {
-        Write-Host 'Starting Vite at http://localhost:5173. API requests use 127.0.0.1:8080.'
+        Write-Host "Starting Vite at http://localhost:$FrontendPort. API requests use 127.0.0.1:$BackendPort."
         npm.cmd run dev
         if ($LASTEXITCODE) {throw "Vite exited with code $LASTEXITCODE."}
         return
@@ -108,11 +115,12 @@ try {
             $env:TW_DEV_BOOTSTRAP=$previousBootstrap
         }
     }
-    $job=Start-Job -ArgumentList $backend,$ProfileName,$javaHome,$dbPassword -ScriptBlock {
-        param($root,$selected,$jdk,$password)
+    $job=Start-Job -ArgumentList $backend,$ProfileName,$javaHome,$dbPassword,$BackendPort,$FrontendPort -ScriptBlock {
+        param($root,$selected,$jdk,$password,$apiPort,$webPort)
         Set-Location $root
         $env:JAVA_HOME=$jdk
-        $env:SERVER_PORT='8080'
+        $env:SERVER_PORT="$apiPort"
+        if ($webPort -ne 5173) { $env:APP_ORIGIN="http://localhost:$webPort" }
         $env:SERVER_ADDRESS='127.0.0.1'
         if ($selected -eq 'postgres') {
             $env:DB_URL='jdbc:postgresql://127.0.0.1:55432/tripwise_dev'
@@ -143,12 +151,12 @@ try {
         }
         try {
             $lastProbe='/providers'
-            $result=Invoke-RestMethod -Uri http://127.0.0.1:8080/providers -TimeoutSec 2
+            $result=Invoke-RestMethod -Uri http://127.0.0.1:$BackendPort/providers -TimeoutSec 2
             if ($result.rates.EUR.value -eq 1) {
                 $lastProbe='/destinations'
-                $places=Invoke-RestMethod -Uri http://127.0.0.1:8080/destinations -TimeoutSec 5
+                $places=Invoke-RestMethod -Uri http://127.0.0.1:$BackendPort/destinations -TimeoutSec 5
                 $lastProbe='/categories'
-                $options=Invoke-RestMethod -Uri http://127.0.0.1:8080/categories -TimeoutSec 5
+                $options=Invoke-RestMethod -Uri http://127.0.0.1:$BackendPort/categories -TimeoutSec 5
                 if (!$places -or !$options.interests -or !$options.styles) {
                     Write-Warning 'Empty destinations or planner preferences. Inspect the demo migrations and active database profile.'
                 } else {
@@ -160,9 +168,9 @@ try {
         }
         Start-Sleep -Seconds 2
     }
-    if ($i -ge 240) {Receive-Job $job -ErrorAction Continue | Select-Object -Last 35; throw "Backend startup timed out checking $lastProbe on port 8080."}
-    Write-Host 'Backend responded on http://127.0.0.1:8080. Open http://localhost:5173 once Vite is ready.'
-    if ($BackendOnly -and $listeners.Port -contains 5173) {
+    if ($i -ge 240) {Receive-Job $job -ErrorAction Continue | Select-Object -Last 35; throw "Backend startup timed out checking $lastProbe on port $BackendPort."}
+    Write-Host "Backend responded on http://127.0.0.1:$BackendPort. Open http://localhost:$FrontendPort once Vite is ready."
+    if ($BackendOnly -and $listeners.Port -contains $FrontendPort) {
         Write-Host 'Vite port is occupied. Use Retry connection in the existing TripWise tab.'
     }
     if ($BackendOnly) {
@@ -174,5 +182,7 @@ try {
     if ($LASTEXITCODE) {throw 'Frontend stopped with an error.'}
 } finally {
     if ($job) {Stop-Job $job; Remove-Job $job}
+    $env:TW_API_PORT=$previousApiPort
+    $env:TW_WEB_PORT=$previousWebPort
     Pop-Location
 }

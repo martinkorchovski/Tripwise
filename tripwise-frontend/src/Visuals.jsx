@@ -15,6 +15,8 @@ const paths={
   calendar:'M3 5h18v16H3zM7 2v6m10-6v6M3 11h18M7 15h2m4 0h3',
   people:'M9 3a4 4 0 1 0 .1 0ZM2 21v-2a7 5 0 0 1 14 0v2M16 4q6 3 0 7m2 4q4 1 4 6',
   wallet:'M20 8V4L5 5Q2 5 2 8v10q0 2 3 2h16V8H2m19 5h-5v3h5',
+  eye:'M2 12Q12-4 22 12Q12 28 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+  close:'M6 6l12 12M6 18 18 6',
   heart:'M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z',
   filters:'M3 6h6m4 0h8M3 18h10m4 0h4M9 3v6m6 6v6',
   sun:'M12 7a5 5 0 1 0 .1 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',

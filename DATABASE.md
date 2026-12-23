@@ -60,3 +60,7 @@ For a compatible copy only, explicitly baseline at version 0 using Flyway after 
 V3 stores hidden attraction categories without changing existing assignments. V4 adds saved_city and saved_sight keyed by owner and place, preparation keyed by trip with unique labels and indices for referenced data. Foreign keys cascade deletion only to the related private bookmarks and checklist entries. The demo-only V5 adds Lisbon, Kyoto, Nice and Cape Town. Demo-only V6 adds Sofia, Ohrid and Athens with five sample sights each. A freshly seeded database should have 16 cities and 80 sights. The inserts check city and country, then destination and attraction name. Existing rows and earlier migrations are unchanged. A production schema without demo data intentionally skips V2, V5 and V6. Do not switch migration locations to retrofit the sample dataset onto a production schema.
 
 Tested migration path for this revision was an isolated empty H2 database in PostgreSQL compatibility mode. Native PostgreSQL and upgrade from existing local file data remain separate verification steps. Back up persistent data before migration. Do not edit historical migration files or reset Flyway history.
+
+### Trip titles and corrected photographs
+
+V7 adds a nullable 80-character title to trip. V8 runs only where demo migrations are enabled and replaces the two known legacy Unsplash image IDs for Lisbon and Ubud. It leaves customised URLs with other image IDs unchanged. Existing migrations keep their original checksums. Back up a persistent database before deploying migrations.

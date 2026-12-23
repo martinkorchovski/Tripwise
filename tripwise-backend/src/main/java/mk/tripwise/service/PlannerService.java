@@ -54,32 +54,62 @@ public class PlannerService {
             -(list.stream().anyMatch(b->b.getCategory()==a.getCategory())?8:0);
     }
 
+    // Leave a twelve-hour waking window for travel and sightseeing on transfer days.
+    public int allowance(TripRequest p,CostService.Summary summary,int index){
+        var journey=summary.journey();
+        var road=summary.offers().road();
+        int inbound=journey.name().equals("Car")&&road!=null?road.returnMinutes():journey.minutes();
+        // Carry journeys longer than one waking day into the next day's allowance.
+        int outward=Math.max(0,journey.minutes()-720*index);
+        int homeward=Math.max(0,inbound-720*(p.days()-1-index));
+        int settle=outward>=360?60:0;
+        return Math.max(0,Math.min(p.limit(),720-outward-homeward-settle));
+    }
+
     public List<Attraction> alternatives(TripRequest p,Destination d,List<List<Attraction>> days,
                                          int index,List<Attraction> pool,Long exclude) {
+        var summary=describe(p,d,days).summary();
+        return candidates(p,d,days,index,pool,exclude,summary,0);
+    }
+
+    private List<Attraction> candidates(TripRequest p,Destination d,List<List<Attraction>> days,
+            int index,List<Attraction> pool,Long exclude,CostService.Summary base,double added){
         var list=days.get(index);
+        int available=allowance(p,base,index);
+        if(available<=day(p,d,list).minutes)return List.of();
         var used=days.stream().flatMap(Collection::stream).map(Attraction::getId).collect(Collectors.toSet());
-        var plan=describe(p,d,days);
 
         return pool.stream().filter(a->!used.contains(a.getId())&&!a.getId().equals(exclude)
             && a.getPrice()!=null && a.getPrice().signum()>=0 && a.getDurationMinutes()>0 && a.getDurationMinutes()<=480)
-            .filter(a->costs.fits(p,plan.summary,costs.tickets(p,a)))
+            .filter(a->costs.fits(p,base,added+costs.tickets(p,a)))
             .filter(a->{
                 var candidate=new ArrayList<>(list);
                 candidate.add(a);
-                return day(p,d,candidate).minutes<=p.limit();
+                return day(p,d,candidate).minutes<=available;
             }).sorted(Comparator.comparingDouble((Attraction a)->score(p,a,list)).reversed()).toList();
     }
 
     public void fill(TripRequest p,Destination d,List<List<Attraction>> days,List<Attraction> pool,int only) {
+        if(pool.isEmpty())return;
+        // Reuse the same offer and rate snapshot throughout a single fill operation.
+        var base=describe(p,d,days).summary();
+        double added=0;
+        int remaining=pool.size()-days.stream().mapToInt(List::size).sum();
+        var order=new ArrayList<Integer>();
+        for(int i=0;i<days.size();i++)if(only<0||i==only)order.add(i);
+        order.sort(Comparator.comparingInt((Integer i)->i==0||i==days.size()-1?1:0)
+            .thenComparingInt(i->-allowance(p,base,i)));
         boolean changed;
         do {
             changed=false;
-            for(int i=0;i<days.size();i++) {
-                if(only>=0 && only!=i) continue;
-                var options=alternatives(p,d,days,i,pool,null);
+            for(int i:order) {
+                if(remaining<=0)return;
+                var options=candidates(p,d,days,i,pool,null,base,added);
                 if(options.isEmpty()) continue;
                 var list=days.get(i);
                 list.add(options.getFirst());
+                remaining--;
+                added=round(added+costs.tickets(p,options.getFirst()));
                 var better=routes.optimize(list);
                 if(day(p,d,better).minutes<=day(p,d,list).minutes) days.set(i,better);
                 changed=true;

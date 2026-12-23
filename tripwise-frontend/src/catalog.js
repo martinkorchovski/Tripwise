@@ -1,8 +1,8 @@
 import editorial from './editorial.json' with {type:'json'}
 
 export {editorial}
-export const modes=['Any','Flight','Train','Car','Bus','Combined']
-export const lodging=['Any','Hotel','Hostel','Apartment','Guesthouse','Budget','Resort','Luxury']
+export const modes=['Any','Flight','Train','Car','Bus' ]
+export const lodging=['Any','Hotel','Hostel','Apartment','Guesthouse','Resort']
 export const styles={
   Any:'Any style',Beach:'Beach holiday',Exotic:'Exotic destination','Tropical islands':'Tropical island',
   'City breaks':'City break',Skiing:'Skiing',Mountain:'Mountain holiday',Adventure:'Adventure',Nature:'Nature',Hiking:'Hiking',
@@ -17,13 +17,17 @@ export const interestMap={
 }
 export const localOptions={styles:Object.keys(styles).filter(s=>s!=='Any'),interests:[...new Set(Object.values(interestMap))]}
 export function labelsFor(p){
-  return p.interestLabels??p.interests.map(code=>Object.keys(interestMap).find(label=>interestMap[label]===code)||code)
+  const interests=p.interests??[]
+  const labels=(p.interestLabels??[]).filter(label=>interests.includes(interestMap[label]||label))
+  for(const code of interests)if(!labels.some(label=>(interestMap[label]||label)===code))
+    labels.push(Object.keys(interestMap).find(label=>interestMap[label]===code)||code)
+  return labels
 }
 export function withInterests(p,labels){
   return {...p,interestLabels:labels,interests:[...new Set(labels.map(label=>interestMap[label]||label))]}
 }
 export function payload(p){
-  const data={...p}
+  const data={...p,interests:p.interests??[]}
   delete data.interestLabels
   if(data.destinationId!=null&&data.destinationId<=0)throw Error('Reconnect the destination catalogue before saving.')
   return data
@@ -41,10 +45,10 @@ export function cleanOptions(data){
 }
 export function availablePreferences(p,options){
   const labels=labelsFor(p).filter(label=>options.interests.includes(interestMap[label]||label))
-  if(!p.interests.length)return p
-  return withInterests(p,labels.length?labels:labelsFor({interests:options.interests.slice(0,1)}))
+  if(!p.interests?.length)return {...p,interests:[],interestLabels:[]}
+  return withInterests(p,labels)
 }
-const rates={EUR:1,USD:1.08,GBP:.85,MKD:61.5,CHF:.95,RSD:117,TRY:40,JPY:160,AUD:1.65,CAD:1.48}
+import {sampleRates as rates} from './planning.js'
 const origins={skopje:[41.998,21.425],london:[51.51,-.13],paris:[48.86,2.35],berlin:[52.52,13.4],madrid:[40.42,-3.7],vienna:[48.21,16.37]}
 const round=n=>Math.round(n*100)/100
 function distance(p,d){
@@ -66,17 +70,26 @@ export function preview(destination,p){
     return {name,unit,total:round(unit*n),minutes:Math.ceil(time),source:'Local model',fuel:0}
   }
   const journeys=[fare('Flight',(45+km*.052)*({Business:2.5,Premium:1.45}[p.journey?.cabin]||1),120+km/12)]
+  if(km*1.3<=2800){
+    journeys.push(fare('Train',18+km*1.3*.065,30+km*1.3*.65),fare('Bus',12+km*1.3*.038,25+km*1.3*.95))
+  }
   if(road<=2800||p.roadKm){
-    journeys.push(fare('Train',18+road*.065,30+road*.65),fare('Bus',12+road*.038,25+road*.95),fare('Combined',28+km*.06,95+km*.4))
     const fuel=round(2*road*p.consumption*p.fuelPrice/100),total=round(fuel+p.tolls+p.parking)
     if(n<=5)journeys.push({name:'Car',total,unit:round(total/n),fuel,minutes:Math.ceil(road*.8),source:'Local model'})
   }
+  if(km<5&&!p.roadKm)journeys.splice(0,journeys.length,{name:'Local',total:0,unit:0,minutes:0,fuel:0,source:'Local travel only'})
   journeys.sort((a,b)=>a.total-b.total)
-  const stays=Object.entries({Hotel:1,Hostel:.42,Apartment:.85,Resort:1.6,Guesthouse:.67,Budget:.55,Luxury:2.4}).map(([name,factor])=>{
-    const unit=round(rate*destination.nightly*factor*(name==='Hostel'?n:Math.ceil(n/2)))
+  const stays=Object.entries({Hotel:1,Hostel:.42,Apartment:.85,Resort:1.6,Guesthouse:.67}).map(([name,factor])=>{
+    const unit=round(rate*destination.nightly*({Budget:.55,Premium:2.4}[p.stayLevel]||1)*factor*(name==='Hostel'?n:Math.ceil(n/2)))
     return {name,unit,total:round(unit*(p.days-1)),source:'Local model'}
   }).sort((a,b)=>a.unit-b.unit)
-  const journey=journeys.find(o=>o.name===p.transport)||journeys[0], stay=stays.find(o=>o.name===p.stay)||stays[0]
+  const flexible=journeys.find(o=>o.minutes<=Math.min(720,240*p.days))||journeys.reduce((a,b)=>a.minutes<=b.minutes?a:b)
+  let journey=p.transport==='Any'?flexible:journeys.find(o=>o.name===p.transport)||journeys[0], stay=stays.find(o=>o.name===p.stay)||stays[0]
+  if(p.prices?.destinationId===destination.id){
+    const {transport,travelTotal,stay:type,stayTotal}=p.prices
+    if(transport===journey.name&&travelTotal!=null)journey={...journey,total:travelTotal,unit:round(travelTotal/n),fuel:0,source:'User entered'}
+    if(type===stay.name&&stayTotal!=null&&p.days>1)stay={...stay,total:stayTotal,unit:round(stayTotal/(p.days-1)),source:'User entered'}
+  }
   const costs={'Return travel excluding fuel':round(journey.total-journey.fuel),Fuel:journey.fuel,Accommodation:stay.total,
     Food:round(destination.food*rate*n*p.days),'Local travel':round(destination.localCost*rate*n*p.days),Extras:p.extras}
   const subtotal=Object.values(costs).reduce((a,b)=>a+b,0)
@@ -85,7 +98,8 @@ export function preview(destination,p){
   const reasons=[remaining>=0?'Within budget before tickets':'Over budget']
   const style=destination.styles.split(', ').includes(p.style)
   if(style)reasons.push(styles[p.style]||p.style)
-  const matches=p.interests.filter(code=>destination.sights.some(a=>a.category===code)).length
+  const interests=p.interests??[]
+  const matches=interests.filter(code=>destination.sights.some(a=>a.category===code)).length
   if(matches)reasons.push(matches+' interest matches')
   if(destination.season.split(',').includes(String(Number(p.startDate.slice(5,7)))))reasons.push('Suggested month')
   if(p.climate===destination.climate)reasons.push(p.climate+' climate')
@@ -93,10 +107,14 @@ export function preview(destination,p){
     remaining<0?'Try a shorter stay, another journey or a cheaper room.':''].filter(Boolean).join(' ')
   const summary={costs,total,remaining,daily:round(total/p.days),perPerson:round(total/n),percent:round(total*100/p.budget),exchange:{source:'Demo rate',value:rate},
     warning,journey,stay,offers:{journeys,stays,source:'Local estimates · '+(direct==null?'Unknown origin, assuming 1,800 km':Math.round(km)+' km straight line')}}
-  const rank=(remaining>=0?35:0)+(style?25:0)+15*matches/Math.max(1,p.interests.length)+(reasons.includes('Suggested month')?10:0)+(p.climate===destination.climate?10:0)+(journey.minutes<360?5:0)
-  return {destination,local:true,score:Math.round(100*rank/(65+(p.style==='Any'?0:25)+(p.climate==='Any'?0:10))),reasons,plan:{summary,days:[]}}
+  const rank=(remaining>=0?35:0)+(style?25:0)+(interests.length?15*matches/interests.length:0)+(reasons.includes('Suggested month')?10:0)+(p.climate===destination.climate?10:0)+(journey.minutes<360?5:0)
+  return {destination,local:true,score:Math.round(100*rank/(50+(interests.length?15:0)+(p.style==='Any'?0:25)+(p.climate==='Any'?0:10))),reasons,plan:{summary,days:[]}}
 }
 export function previews(p,city){
   const list=city?editorial.filter(c=>c.name===city.name&&c.country===city.country):editorial
   return list.map(d=>preview(d,p)).sort((a,b)=>b.score-a.score)
+}
+
+export function scheduleRequest(p,plan){
+  return {preferences:payload(p),days:plan.days.map(day=>day.activities.map(a=>a.id))}
 }

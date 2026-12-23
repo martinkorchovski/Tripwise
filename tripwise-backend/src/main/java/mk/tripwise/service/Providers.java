@@ -16,7 +16,7 @@ public final class Providers {
     public interface RoutingProvider {Optional<ProviderHttp.Result> route(List<Point> points);}
     public record Search(String departure,String destination,String country,java.time.LocalDate departureDate,
         java.time.LocalDate returnDate,int travellers,String currency,TripRequest.Journey journey,
-        String accommodation,double km,double rate){}
+        String accommodation,String stayLevel,double km,double rate){}
     public interface ScheduledFlightProvider {DuffelSearch.Results search(DuffelSearch.Query query);}
     public interface FlightProvider {List<Option> flights(Search search);}
     public interface BusProvider {Option bus(double roadKm,int passengers,double rate);}

@@ -21,6 +21,7 @@ public class Trip {
     @ManyToOne(optional = false)
     private Destination destination;
 
+    @Column(length=80) private String title;
     private LocalDate startDate;
     private int numberOfDays;
     private BigDecimal budget;

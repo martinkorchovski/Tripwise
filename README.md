@@ -16,6 +16,12 @@ try { npm.cmd ci } finally { Pop-Location }
 
 After the change has merged, use master in the clone command. If using a local development clone from the original workspace, the GitHub remote is named github. A fresh GitHub clone normally names it origin.
 
+## Start another development instance
+
+From the repository root run `.\start-dev.ps1 -ProfileName browser -BackendPort 18080 -FrontendPort 15173` and open http://localhost:15173. The browser profile uses disposable in-memory H2. The alternate port also selects a separate Vite cache. Use different free ports if needed. The normal local profile retains saved data. Avoid running two local profiles against the same H2 file.
+
+For the optional test runners set `$env:TW_WEB_PORT='15173'` in the test terminal when using those alternate ports. Set `$env:TW_CHROME='1'` to run Playwright with installed Chrome. Only enable `TRIPWISE_TEST_DISPOSABLE=yes` when the server is using a disposable database.
+
 ## Run on Windows
 
 Open **this directory**, containing both modules and start-dev.ps1, in IntelliJ. The protected original Git metadata required a separate local clone in development. Check `git branch --show-current` here for feature/tripwise-development. No push is required.
@@ -42,9 +48,9 @@ try {
 .\start-dev.ps1 -BackendOnly
 ```
 
-Open http://127.0.0.1:8080/destinations and http://127.0.0.1:8080/categories to verify the local seed. Use **Retry connection** on the website. When disconnected, the local collection supports editorial browsing and provisional trip estimates without attraction tickets. It has separate negative place IDs. Saving, authentication and generated itineraries require the server. Travel styles and interest aliases are defined in tripwise-frontend/src/catalog.js. The five-step planner displays the scoring categories before submission. Several interests can share one scoring category.
+Open http://127.0.0.1:8080/destinations and http://127.0.0.1:8080/categories to verify the local seed. Use **Retry connection** on the website. When disconnected, the local collection supports editorial browsing and provisional trip estimates without attraction tickets. It has separate negative place IDs. Saving, authentication and generated itineraries require the server. Travel styles and interest aliases are defined in tripwise-frontend/src/catalog.js. Trip details collects cities, dates, group costs and preferences. A specific destination opens Transport directly. Anywhere opens a shortlist before generation. Your trip opens Transport, Stay, Itinerary and Budget. Guests can edit activities before signing in. The server validates the order again when saving. Several interests can share one scoring category.
 
-Choose `.\start-dev.ps1 -FrontendOnly` if Spring Boot is already running, or `.\start-dev.ps1 -BackendOnly` if Vite is running. The launcher checks only the requested ports. If both are already running, restart your own processes after saving work to load Java code and V6. The backend job preserves Java warnings as text and checks the native exit code. An occupied port is reported without terminating its owner.
+Choose `.\start-dev.ps1 -FrontendOnly` if Spring Boot is already running, or `.\start-dev.ps1 -BackendOnly` if Vite is running. The launcher checks only the requested ports. If both are already running, restart your own processes after saving work to load Java code and migrations through V8. The backend job preserves Java warnings as text and checks the native exit code. An occupied port is reported without terminating its owner.
 
 Use `.\start-dev.ps1 -CheckOnly` to inspect the selected JDK, Node, occupied ports and frontend packages without downloading anything. A report of `Frontend packages complete: False` requires npm installation. The launcher checks the lockfile manifests and Vite and Oxlint executables. It stops when installation is incomplete. It uses a compatible JAVA_HOME or an installed JDK under ~/.jdks and only sets JAVA_HOME inside the backend job.
 
@@ -77,7 +83,7 @@ $env:TRIPWISE_METEO='true'
 $env:TRIPWISE_RATES='true'
 ```
 
-The planner now supports ten currencies, an advanced ten-step workflow, and tab-scoped drafts. Rates are in units per EUR and labelled by source. Currency changes change units on manually entered numbers. Review the budget, fuel and extras before applying. Click a destination heart to save it. A personal trip includes a checklist, calendar download and a printable all-days summary. Browser print can create a PDF. Calendar times are floating local time. Empty days have no calendar events. The browser does not retain JWTs between reloads.
+The planner now supports ten currencies, a three-step workflow, and tab-scoped drafts. Rates are in units per EUR and labelled by source. Changing the planning currency converts the group budget, fuel price, parking, tolls and extras at the available rates. Saved trips retain their own currency. Offline rates are illustrative. Click a destination heart to save it. A personal trip includes a checklist, calendar download and a printable all-days summary. Browser print can create a PDF. Calendar times are floating local time. Empty days have no calendar events. The browser does not retain JWTs between reloads. Signing in returns you to a requested saved trip. Leaflet loads from a local code chunk only on map views. OpenStreetMap tiles and Unsplash photographs still need connectivity.
 
 ## Demonstrate the application
 
@@ -114,7 +120,7 @@ React 19 and Vite 8 use hash navigation, a single API client, and forms backed b
 - The greedy planner cycles through days adding one unused feasible sight per turn. Score = 10 for matching interest + twice rating − EUR price / 10 − visit minutes / 90 − distance from the last stop times 1 walking or 0.3 driving − 8 for repeating a category. Free time is preferable to a duplicate or an impossible visit. Replacing a stop removes it from consideration and scores the remaining unused options.
 - Haversine estimates great-circle distances. Nearest neighbor repeatedly visits the closest unused stop. 2-opt reverses segments while distance falls. The planner keeps the optimized order only if its day including the return to the assumed city-centre stay takes no longer. Walking uses 4.5 km/h and driving 28 km/h. Relaxed, balanced and intensive limits are 240, 360 and 480 minutes. Manual moves preserve the chosen order. The optional OSRM driving preview is independent of schedule generation. Opening hours, flight schedules and traffic are unavailable.
 - CostService is shared by discovery, generation and edits. Round-trip fares are per traveller. A car shares fuel (outbound plus return road km, × litres per 100 km × fuel price / 100), tolls and parking. Hostel beds scale per traveller and other rooms per pair for days minus one nights. Food and local transit scale by days and people. Group tickets, extras and percentage reserve complete the estimate. The daily ledger spreads recurring costs and reserve, puts half the journey on departure, and assigns the balance including rounding to the final day. Amounts are rounded to cents for estimates, unsuitable for payments.
-- Catalogue prices use EUR. RATES_USD, RATES_GBP and RATES_MKD are configurable demonstration units per euro. Enter fuel price, tolls, parking and extras in the chosen currency. Re-enter these amounts if changing currencies.
+- Catalogue prices use EUR. RATES_USD, RATES_GBP and RATES_MKD are configurable demonstration units per euro. Enter fuel price, tolls, parking and extras in the chosen currency. Changing currency rounds each converted input to two decimals.
 
 ## Data and external access
 
@@ -194,3 +200,5 @@ See [external providers](EXTERNAL_APIS.md). Intercity routing is opt-in. For a s
 External links open independent searches. Google Maps receives the selected origin and destination only when opened. Stay estimates assume a central location and two travellers per room, except hostel beds. No properties, schedules or tickets are reserved. The optional signed-in Duffel test search is isolated from saved budgets.
 
 For a restricted test machine with the Maven dependencies installed but no loopback client access, run `.\mvnw.cmd "-Dtripwise.test.inProcess=true" test` in tripwise-backend. This uses the same AccessTest assertions through MockMvc with the Spring Security filter chain. Default tests retain random-port HTTP verification.
+
+Interests are optional under Advanced preferences. In Transport and Stay, use Enter actual cost to replace a group estimate. Restore original estimate reverses the change. External links open separately and do not book anything. Restart Spring Boot after backend changes. An older process may reject public previews even while Vite shows the updated interface.

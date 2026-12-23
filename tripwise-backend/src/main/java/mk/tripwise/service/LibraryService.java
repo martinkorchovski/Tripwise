@@ -33,6 +33,8 @@ public class LibraryService {
         long user=owner(email);
         if(city?!cities.existsById(id):!attractions.existsById(id))
             throw new ResponseStatusException(NOT_FOUND,"Place not found");
+        // Serialize competing saves for one owner before checking membership.
+        db.queryForObject("select id from users where id=? for update",Long.class,user);
         if(add) {
             db.update(city?
                 "insert into saved_city select ?,? where not exists (select 1 from saved_city where owner_id=? and city_id=?)":

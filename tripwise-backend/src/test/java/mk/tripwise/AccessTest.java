@@ -27,9 +27,20 @@ class AccessTest {
     @Test void flywayCreatedSeededTestSchema(){
         var versions=database.queryForList(
             "select version from flyway_schema_history where success = true and version is not null",String.class);
-        assertTrue(versions.containsAll(List.of("1","2","3","4","5","6")));
+        assertTrue(versions.containsAll(List.of("1","2","3","4","5","6","7","8")));
         assertTrue(database.queryForObject("select count(*) from destination",Integer.class)>=16);
         assertTrue(database.queryForObject("select count(*) from attraction",Integer.class)>=80);
+    }
+    @Test void catalogueIntegrity(){
+        for(String query:List.of(
+                "select name,country from destination group by name,country having count(*)>1",
+                "select name,destination_id from attraction group by name,destination_id having count(*)>1",
+                "select id from destination d where not exists (select 1 from attraction a where a.destination_id=d.id)",
+                "select id from attraction where price<0 or duration_minutes<=0 or abs(latitude)>90 or abs(longitude)>180",
+                "select id from destination where abs(latitude)>90 or abs(longitude)>180 or nightly<=0 or food<=0 or local_cost<0"))
+            assertTrue(database.queryForList(query).isEmpty(),query);
+        assertTrue(database.queryForObject("select image from destination where name='Lisbon'",String.class)
+            .contains("1585208798174-6cedd86e019a"));
     }
     @Autowired ObjectMapper mapper;
     @Autowired org.springframework.web.context.WebApplicationContext context;
@@ -64,6 +75,48 @@ class AccessTest {
         return mapper.readTree(call("POST","/auth/login",null,Map.of("email",email,"password",password),200))
             .get("token").asString();
     }
+    @Test void anywhereWithNoInterests() throws Exception {
+        var p=(tools.jackson.databind.node.ObjectNode)mapper.valueToTree(new mk.tripwise.model.dto.TripRequest(
+            null,"Skopje",java.time.LocalDate.now().plusDays(7),5,2,2000,"EUR",Set.of(),
+            "Any","Any","Balanced","Any","Any",false,0,7,1.7,0,0,0,5,null));
+        var matches=mapper.readTree(call("POST","/recommendations",null,p,200));
+        assertTrue(matches.size()>=16);
+        for(var match:matches){
+            assertFalse(match.path("reasons").toString().contains("shared interest"));
+            assertEquals(5,match.at("/plan/days").size());
+            assertTrue(match.path("score").asInt()<=100);
+        }
+        p.remove("interests");
+        var omitted=mapper.readTree(call("POST","/recommendations",null,p,200));
+        assertEquals(matches.size(),omitted.size());
+        for(int i=0;i<matches.size();i++)
+            assertEquals(matches.get(i).path("score"),omitted.get(i).path("score"));
+        p.put("budget",-1);
+        call("POST","/recommendations",null,p,400);
+    }
+    @Test void guestPricingWithoutInterests() throws Exception {
+        var p=mapper.valueToTree(new mk.tripwise.model.dto.TripRequest(1L,"Skopje",java.time.LocalDate.now().plusDays(7),
+            4,2,2000,"EUR",Set.of(),"Any","Any","Balanced","Car","Apartment",false,0,7,1.7,0,0,0,5,null));
+        var body=mapper.createObjectNode();
+        body.set("preferences",p);
+        var days=body.putArray("days");
+        for(int i=0;i<4;i++)days.addArray();
+        var base=mapper.readTree(call("POST","/trips/preview",null,body,200));
+        assertEquals("Car",base.at("/summary/journey/name").asString());
+        call("POST","/recommendations",null,p,200);
+        call("POST","/trips/schedule",null,body,401);
+        var prices=((tools.jackson.databind.node.ObjectNode)p).putObject("prices");
+        prices.put("destinationId",1).put("transport","Car").put("travelTotal",95).put("stay","Apartment").put("stayTotal",160);
+        var result=mapper.readTree(call("POST","/trips/preview",null,body,200));
+        assertEquals(95,result.at("/summary/journey/total").asDouble());
+        assertEquals(160,result.at("/summary/stay/total").asDouble());
+        assertEquals(0,result.at("/summary/costs/Fuel").asDouble());
+        double sum=0;
+        for(var day:result.path("dailyCosts"))sum+=day.asDouble();
+        assertEquals(sum,result.at("/summary/total").asDouble(),.001);
+        prices.put("stayTotal",-1);
+        call("POST","/trips/preview",null,body,400);
+    }
     @Test void securityAndAdmin() throws Exception {
         var email="traveller@example.org";
         var account=Map.of("email",email,"password",password,"firstName","Test","lastName","Member");
@@ -87,7 +140,7 @@ class AccessTest {
         var admin=login("admin@example.org");
         call("GET","/admin",admin,null,200);
         assertTrue(mapper.readTree(call("GET","/saved",admin,null,200)).path("cities").isEmpty());
-        var prefs=new mk.tripwise.model.dto.TripRequest(1L,"Skopje",java.time.LocalDate.of(2027,4,12),
+        var prefs=new mk.tripwise.model.dto.TripRequest(1L,"Skopje",java.time.LocalDate.now().plusDays(30),
             2,2,2000,"EUR",Set.of(mk.tripwise.model.domain.Category.HISTORY),"History","Any","Relaxed",
             "Flight","Hotel",true,0,7,1.7,0,0,0,5,null);
         var trip=mapper.readTree(call("POST","/trips",token,prefs,200));
@@ -95,6 +148,13 @@ class AccessTest {
         call("GET",path,admin,null,404);
         call("DELETE",path,admin,null,404);
         call("GET",path+"/summary",token,null,200);
+        call("PUT",path+"/title",admin,Map.of("title","Unowned"),404);
+        call("PUT",path+"/title",token,Map.of("title","   "),400);
+        call("PUT",path+"/title",token,Map.of("title","Weekend"),200);
+        assertEquals("Weekend",mapper.readTree(call("GET",path,token,null,200)).path("title").asString());
+        for(int i=0;i<2;i++)call("PUT","/saved/cities/1?add=true",token,null,200);
+        assertEquals(1,mapper.readTree(call("GET","/saved",token,null,200)).path("cities").size());
+        assertTrue(mapper.readTree(call("GET","/saved",admin,null,200)).path("cities").isEmpty());
         call("DELETE",path,token,null,200);
         var city=new mk.tripwise.model.dto.Catalog.City(null,"Test city","Country","Region","Europe","Art",
             "Mild","6","A sample",null,21,33,20,5,3);
@@ -108,7 +168,7 @@ class AccessTest {
         call("DELETE","/attractions/"+sid,admin,null,200);
         call("DELETE","/destinations/"+id,admin,null,200);
         call("POST","/providers/flight-search",null,Map.of(),401);
-        var prague=new mk.tripwise.model.dto.TripRequest(3L,"Skopje, North Macedonia",java.time.LocalDate.of(2027,5,10),
+        var prague=new mk.tripwise.model.dto.TripRequest(3L,"Skopje, North Macedonia",java.time.LocalDate.now().plusDays(45),
             5,2,1500,"EUR",Set.of(mk.tripwise.model.domain.Category.ART,mk.tripwise.model.domain.Category.FOOD,
             mk.tripwise.model.domain.Category.LANDMARK),"City breaks","Any","Balanced","Any","Apartment",false,0,7,1.7,0,0,0,5,null);
         var preview=mapper.readTree(call("POST","/recommendations",null,prague,200)).get(0);
@@ -117,8 +177,12 @@ class AccessTest {
         assertEquals(5,plan.path("plan").path("days").size());
         var planned=plan.path("plan").path("summary");
         assertEquals("Apartment",planned.path("stay").path("name").asString());
-        assertEquals(5,planned.path("offers").path("journeys").size());
-        assertEquals(7,planned.path("offers").path("stays").size());
+        var modes=new HashSet<String>();
+        for(var option:planned.at("/offers/journeys"))modes.add(option.path("name").asString());
+        assertEquals(Set.of("Car","Flight","Bus","Train"),modes);
+        var types=new HashSet<String>();
+        for(var option:planned.at("/offers/stays"))types.add(option.path("name").asString());
+        assertEquals(Set.of("Hotel","Apartment","Hostel","Guesthouse","Resort"),types);
         assertEquals(preview.path("plan").path("summary").path("total"),planned.path("total"));
         var savedPath="/trips/"+plan.path("id").asLong();
         tools.jackson.databind.JsonNode first=null;

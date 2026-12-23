@@ -40,7 +40,7 @@ public class TripFlowTest {
         for(String code:List.of("FOOD","NATURE","ART"))
             assertTrue(categories.path("interests").toString().contains(code));
         var search=json.createObjectNode();
-        search.put("departure","Skopje").put("startDate","2027-05-10").put("days",5)
+        search.put("departure","Skopje").put("startDate",LocalDate.now().plusMonths(1).toString()).put("days",5)
             .put("travellers",2).put("budget",1500).put("currency","EUR").put("style","City breaks")
             .put("climate","Any").put("pace","Balanced").put("transport","Any").put("stay","Any")
             .putNull("destinationId").put("driving",false).put("roadKm",0).put("extras",0).put("tolls",0).put("parking",0)
@@ -112,7 +112,10 @@ public class TripFlowTest {
             "travellers":2,"budget":2000,"currency":"EUR","style":"Any","interests":["HISTORY","NATURE"],
             "climate":"Any","pace":"Relaxed","transport":"Flight","stay":"Hotel","driving":true,
             "roadKm":0,"consumption":7,"fuelPrice":1.7,"tolls":0,"parking":0,"extras":0,"contingency":5}
-            """;
+            """.replace("2027-05-10",LocalDate.now().plusMonths(1).toString());
+        mvc.perform(post("/recommendations").contentType("application/json").content(
+            payload.replace(LocalDate.now().plusMonths(1).toString(),LocalDate.now().minusDays(1).toString())))
+            .andExpect(status().isBadRequest());
         var matches=mvc.perform(post("/recommendations").contentType("application/json").content(payload))
             .andExpect(status().isOk()).andReturn().getResponse();
         var preview=json.readTree(matches.getContentAsByteArray()).get(0).path("plan");
@@ -214,6 +217,43 @@ public class TripFlowTest {
         return new TripRequest(1L,"Skopje",LocalDate.now(),days,2,3500,"EUR",Set.of(Category.HISTORY),
             "History","Any","Relaxed","Flight","Hotel",true,0,7,1.7,0,0,0,5,null);
     }
+    @Test void previewEditsAreValidatedAndSavedInOrder(){
+        var p=request(2);
+        var original=discover.recommend(p).getFirst().plan();
+        var ids=original.days().stream().map(day->day.activities().stream().map(PlannerService.Stop::id).toList()).toList();
+        var first=ids.getFirst().getFirst();
+        var edited=(PlannerService.Plan)service.preview(new TripService.Schedule(p,ids,"remove",first,null));
+        assertEquals(original.summary().costs().get("Tickets")-original.days().getFirst().activities().getFirst().tickets(),
+            edited.summary().costs().get("Tickets"),.01);
+        var order=edited.days().stream().map(day->day.activities().stream().map(PlannerService.Stop::id).toList()).toList();
+        var body=new TripService.Schedule(p,order,null,null,null);
+        var owner=account("preview");
+        var saved=service.store(owner,null,body);
+        assertEquals(edited.days(),service.get(owner,saved.id()).plan().days());
+        assertThrows(ResponseStatusException.class,()->service.store(account("intruder"),saved.id(),body));
+        assertThrows(ResponseStatusException.class,()->service.preview(
+            new TripService.Schedule(p,List.of(List.of(first),List.of(first)),null,null,null)));
+    }
+    @Test void catalogueEstimatesAndDailySchedules(){
+        for(var d:destinations.findAll()){
+            for(int length:List.of(1,3,7,14)){
+                var p=new TripRequest(d.getId(),"London",LocalDate.now().plusDays(30),length,length==3?1:4,50000,
+                    length==7?"USD":"EUR",Set.of(),"Any","Any","Balanced","Any","Any",false,0,7,1.7,0,0,0,5,null);
+                var plan=discover.recommend(p).getFirst().plan();
+                assertEquals(length,plan.days().size());
+                assertEquals(plan.summary().total(),plan.dailyCosts().stream().mapToDouble(Double::doubleValue).sum(),.01);
+                assertEquals(p.budget(),plan.summary().total()+plan.summary().remaining(),.01);
+                assertEquals((length-1)*plan.summary().stay().unit(),plan.summary().stay().total(),.01);
+                assertNotEquals("Combined",plan.summary().journey().name());
+                var ids=new HashSet<Long>();
+                for(var day:plan.days()){
+                    assertTrue(day.minutes()<=p.limit());
+                    for(var a:day.activities())assertTrue(ids.add(a.id()));
+                }
+                if(length>=7)assertTrue(plan.days().subList(1,length-1).stream().anyMatch(day->!day.activities().isEmpty()),d.getName());
+            }
+        }
+    }
     @Test void journey(){
         var owner=account("owner");
         var stranger=account("other");
@@ -227,6 +267,9 @@ public class TripFlowTest {
         assertEquals(trip.plan().summary().total(),trip.plan().dailyCosts().stream().mapToDouble(Double::doubleValue).sum(),.001);
         assertThrows(ResponseStatusException.class,()->service.get(stranger,id));
         assertThrows(ResponseStatusException.class,()->service.delete(stranger,id));
+        assertThrows(ResponseStatusException.class,()->service.rename(stranger,id,"Wrong owner"));
+        service.rename(owner,id,"  Spring getaway ");
+        assertEquals("Spring getaway",service.get(owner,id).title());
         var first=trip.plan().days().getFirst().activities().getFirst();
         service.edit(owner,id,"replace",first.id(),new TripService.Edit(0,null,0));
         var changed=service.get(owner,id);
@@ -241,7 +284,9 @@ public class TripFlowTest {
         var copy=service.duplicate(owner,id);
         assertEquals(service.get(owner,id).plan(),copy.plan());
         service.save(owner,id,request(10),null);
-        var activity=service.get(owner,id).plan().days().getFirst().activities().getFirst();
+        var longer=service.get(owner,id).plan().days();
+        assertFalse(longer.get(1).activities().isEmpty(),"Prioritise a full sightseeing day");
+        var activity=longer.get(1).activities().getFirst();
         service.edit(owner,id,"move",activity.id(),new TripService.Edit(10,null,0));
         assertEquals(activity.id(),service.get(owner,id).plan().days().getLast().activities().getFirst().id());
         service.delete(owner,id);

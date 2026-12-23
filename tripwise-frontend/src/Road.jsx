@@ -1,20 +1,16 @@
+import {useMapLibrary} from './mapLibrary'
 import {useEffect,useRef,useState} from 'react'
 
 export default function Road({road,from,to}){
   const box=useRef(null),fit=useRef(null)
-  const [ready,load]=useState(Boolean(globalThis.window?.L)),[large,expand]=useState(false)
-  useEffect(()=>{
-    const check=()=>load(Boolean(window.L))
-    window.addEventListener('load',check)
-    if(!ready&&window.L)queueMicrotask(check)
-    return ()=>window.removeEventListener('load',check)
-  },[ready])
+  const ready=useMapLibrary()
+  const [large,expand]=useState(false)
   useEffect(()=>{
     if(!ready)return
-    const L=window.L
+    const L=ready
     const map=L.map(box.current,{scrollWheelZoom:false})
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-      attribution:'&copy; OpenStreetMap contributors',maxZoom:19
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19
     }).addTo(map)
     const line=L.geoJSON(road.geometry,{style:{color:'#006b67',weight:4}}).addTo(map)
     const points=road.geometry.coordinates
@@ -32,6 +28,7 @@ export default function Road({road,from,to}){
     reset()
     return ()=>{observer.disconnect();map.remove();fit.current=null}
   },[road,ready,from,to])
+  if(ready===null)return <p>Loading map…</p>
   if(!ready)return <p>Map library unavailable. See distances above or open Google Maps.</p>
   return <figure className={large?'expanded':''} onKeyDown={e=>{if(e.key==='Escape')expand(false)}}>
     <button className="chip" onClick={()=>fit.current?.()}>Fit route</button>

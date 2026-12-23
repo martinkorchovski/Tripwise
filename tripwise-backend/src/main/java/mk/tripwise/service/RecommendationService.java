@@ -37,8 +37,9 @@ public class RecommendationService {
         }
         long matches=plan.days().stream().flatMap(day->day.activities().stream()).map(PlannerService.Stop::category)
             .distinct().filter(p.interests()::contains).count();
-        score+=15*matches/p.interests().size();
-        if(matches>0) reasons.add(matches+" shared interests");
+        if(p.interests().isEmpty())possible-=15;
+        else score+=15*matches/p.interests().size();
+        if(matches>0) reasons.add(matches+(matches==1?" shared interest":" shared interests"));
         if(Arrays.asList(d.getSeason().split(", *")).contains(""+p.startDate().getMonthValue())) {
             score+=10; reasons.add("Suggested month");
         }
@@ -58,6 +59,20 @@ public class RecommendationService {
         if(p.days()<=3&&journey<=180) reasons.add("Short journey for a weekend");
         if(summary.stay().total()>summary.offers().stays().getFirst().total()) reasons.add("Cheaper stay available");
         score=(int)Math.round(100d*score/possible);
+        if(summary.offers().source().contains("unknown origin")){
+            score=Math.min(score,55);
+            reasons.removeIf(reason->reason.contains("journey")||reason.contains("each way"));
+            reasons.add(0,"Choose a known origin to refine travel costs");
+        }
+        if(journey*2>600*p.days()||active==0){
+            score=Math.min(score,25);
+            reasons.add(0,active==0?"No sights fit this time and budget":"Long journey for this trip");
+        }
+        if(!p.transport().equals("Any")&&!summary.journey().name().equals(p.transport())){
+            score=Math.min(score,45);
+            reasons.add(0,"Travel mode unavailable. Uses "+summary.journey().name().toLowerCase(Locale.ROOT));
+        }
+        if(summary.remaining()<0)score=Math.min(40,score);
         return new Match(Catalog.City.of(d),score,reasons,pool.stream().mapToDouble(Attraction::getRating).average().orElse(0),plan);
     }
 }

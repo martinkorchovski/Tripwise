@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {airport,directions,searches} from '../src/connections.js'
 import {initial} from '../src/api.js'
-import {editorial,preview,previews,localOptions,cleanOptions,payload,resolveCity,withInterests} from '../src/catalog.js'
+import {availablePreferences,labelsFor,editorial,preview,previews,localOptions,cleanOptions,payload,resolveCity,withInterests} from '../src/catalog.js'
 import {createServer} from 'vite'
 import {createElement as h} from 'react'
 import {renderToStaticMarkup as render} from 'react-dom/server'
@@ -74,7 +74,7 @@ test('React renders public routes, planner steps and local estimates',async()=>{
   try{
     const load=name=>server.ssrLoadModule('/src/'+name)
     const {default:App}=await load('App.jsx')
-    for(const [page,label] of Object.entries({home:'Find trips',how:'Make it your adventure',privacy:'session storage',sources:'Data sources',about:'About TripWise','inspiration/beach':'Mediterranean beaches',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Where &amp; when'})){
+    for(const [page,label] of Object.entries({home:'Find my trip',how:'Make it your adventure',privacy:'session storage',sources:'Data sources',about:'About TripWise','inspiration/beach':'Mediterranean beaches',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Trip details'})){
       globalThis.location={hash:'#'+page}
       assert.ok(render(h(App)).includes(label),page)
     }
@@ -85,25 +85,37 @@ test('React renders public routes, planner steps and local estimates',async()=>{
     assert.match(estimate,/Train/)
     assert.match(estimate,/Hotel/)
     assert.match(estimate,/left|over budget/)
-    for(const partial of [{budget:NaN},{interests:[]},{startDate:''},{days:0},{departure:''}]){
+    for(const partial of [{budget:NaN},{startDate:''},{days:0},{departure:''}]){
       assert.match(render(h(JourneyBar,{p:{...initial,...partial},city:editorial[0]})),/Complete preferences/)
     }
-    const {Form}=await load('Controls.jsx')
+    const {Form,Progress}=await load('Controls.jsx')
     const {default:Explore,Details,Budget}=await load('Explore.jsx')
     const {default:Comparison}=await load('Comparison.jsx')
     const value={preferences:initial,cities:editorial,saved:{cities:[],sights:[]}}
     const display=(component,props)=>render(h(Workspace.Provider,{value},h(component,{p:initial,...props})))
-    for(const [i,label] of ['Leaving from','Travellers','Photography','Flight','Explore matches'].entries()){
-      assert.ok(display(Form,{startStep:i+1,cities:editorial,categories:localOptions}).includes(label),label)
+    for(const [i,labels] of [['From','Return'],['Travellers','Total trip budget','Architecture','Flight','Reserve %','Continue']].entries()){
+      const html=display(Form,{startStep:i+1,cities:editorial,categories:localOptions})
+      const steps=display(Progress,{step:i+1})
+      assert.equal(steps.match(/<li /g)?.length,3)
+      assert.equal(steps.match(/class="done"/g)?.length||0,i)
+      assert.match(steps,/Back/)
+      for(const label of labels)assert.ok(html.includes(label),label)
     }
     const d=editorial[0],match=preview(d,initial),s=match.plan.summary
-    assert.match(display(Explore,{matches:previews(initial)}),/Offline estimates/)
-    assert.match(display(Details,{match,sights:d.sights}),/Select Train/)
+    const results=display(Explore,{matches:previews(initial)})
+    assert.match(results,/Offline estimates/)
+    assert.match(results,/estimated for/)
+    assert.doesNotMatch(results,/% match/)
+    const review=display(Form,{startStep:2,p:{...initial,destinationId:d.id},cities:editorial,categories:localOptions})
+    assert.match(review,/Rome, Italy/)
+    assert.match(review,/Advanced preferences/)
+    assert.doesNotMatch(review,/Any stay/)
+    assert.match(display(Details,{match,sights:d.sights}),/Choose train/)
     const hotels=display(Comparison,{d,s,stay:true})
-    assert.match(hotels,/Select Hotel/)
+    assert.match(hotels,/Choose hotel/)
     assert.match(hotels,/Booking.com/)
     const transport=display(Comparison,{d,s,stay:false})
-    for(const text of ['Open in Google Maps','FlixBus','Deutsche Bahn','Google Flights','Demo fare'])assert.ok(transport.includes(text),text)
+    for(const text of ['Open driving route in Google Maps','FlixBus','Deutsche Bahn','Google Flights','Demo fare'])assert.ok(transport.includes(text),text)
     assert.ok(!transport.includes('Verified routing data'))
     const routed={...s,offers:{...s.offers,road:{outboundKm:900,returnKm:910,outboundMinutes:620,returnMinutes:630,fetched:'2026-12-01T00:00:00Z'}}}
     assert.match(display(Comparison,{d,s:routed,stay:false}),/1810.0 km/)
@@ -111,11 +123,34 @@ test('React renders public routes, planner steps and local estimates',async()=>{
     assert.match(display(Budget,{summary:s}),/Budget used/)
     const {default:Itinerary}=await load('Itinerary.jsx')
     const trip={id:1,destination:{...d,id:1},preferences:{...initial,days:1},plan:{
-      summary:s,dailyCosts:[s.total],days:[{distanceKm:2,minutes:120,travelMinutes:30,tickets:36,
+      summary:{...s,journey:{...s.journey,minutes:180}},dailyCosts:[s.total],days:[{distanceKm:2,minutes:120,travelMinutes:30,tickets:36,
         activities:[{...d.sights[0],id:1,tickets:36,travelMinutes:15}]}]
     }}
+    const previewHtml=display(Itinerary,{trip,save:()=>{}})
+    assert.match(previewHtml,/Save trip/)
+    assert.match(previewHtml,/aria-current="step"[^>]*><b>3/)
+    assert.doesNotMatch(previewHtml,/Replace/)
+    assert.match(previewHtml,/Search flights on Skyscanner/)
+    assert.match(previewHtml,/Check Wizz Air/)
+    globalThis.sessionStorage={getItem:()=>JSON.stringify('Itinerary')}
+    assert.match(display(Itinerary,{trip,save:()=>{}}),/Replace/)
     const html=display(Itinerary,{trip})
-    for(const label of ['Colosseum','09:15','Replace','Remove','Add activity','Map of Rome','Download calendar'])
+    delete globalThis.sessionStorage
+    for(const label of ['Colosseum','12:15','Replace','Remove','Add activity','Map of Rome','Download calendar'])
       assert.ok(html.includes(label),label)
   }finally{delete globalThis.location;await server.close()}
+})
+
+test('Anywhere accepts absent and empty interests without inventing preferences',()=>{
+  for(const interests of [undefined,[]]){
+    const plan={...initial,interests,interestLabels:['History']}
+    assert.deepEqual(payload(plan).interests,[])
+    assert.deepEqual(labelsFor(plan),[])
+    assert.deepEqual(availablePreferences(plan,localOptions).interests,[])
+    for(const result of previews(plan)){
+      assert.ok(Number.isFinite(result.score)&&result.score<=100)
+      assert.ok(!result.reasons.some(r=>r.includes('interest')))
+    }
+  }
+  assert.deepEqual(availablePreferences({...initial,interests:['HISTORY'],interestLabels:[]},localOptions).interests,['HISTORY'])
 })
