@@ -25,7 +25,7 @@ public record TripRequest(
 ) {
     public record Prices(@NotNull @Positive Long destinationId,
         @Size(max=40) String transport, @PositiveOrZero @Max(1000000000) @Digits(integer=10,fraction=2) Double travelTotal,
-        @Size(max=40) String stay, @PositiveOrZero @Max(1000000000) @Digits(integer=10,fraction=2) Double stayTotal) {}
+        @Size(max=40) String stay, @PositiveOrZero @Max(1000000000) @Digits(integer=10,fraction=2) Double stayTotal, Boolean lowDorm) {}
 
     public TripRequest {
         if(interests==null)interests=Set.of();

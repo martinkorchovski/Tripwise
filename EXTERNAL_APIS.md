@@ -107,4 +107,38 @@ The demo and offline catalogues use [Aayush Gupta’s Lisbon tram](https://unspl
 
 ## Accommodation photography
 
-Category illustrations are distributed under the [Pexels licence](https://www.pexels.com/license/). These are generic examples, independent of destination or provider listings. Sources include [hotel](https://www.pexels.com/photo/164595/), [apartment](https://www.pexels.com/photo/1571460/), [hostel](https://www.pexels.com/photo/5137980/), [guesthouse](https://www.pexels.com/photo/106399/) and [resort](https://www.pexels.com/photo/261102/).
+The Stay gallery uses local destination photographs from the [free Unsplash collection](https://unsplash.com/license). [Photo sources by city](tripwise-frontend/src/stayViews.json) link each file to the photographer’s page. Views are location examples and do not represent inventory, a specific room or a guaranteed view.
+
+Legacy category illustrations are distributed under the [Pexels licence](https://www.pexels.com/license/). These are generic examples, independent of destination or provider listings. Sources include [hotel](https://www.pexels.com/photo/164595/), [apartment](https://www.pexels.com/photo/1571460/), [hostel](https://www.pexels.com/photo/5137980/), [guesthouse](https://www.pexels.com/photo/106399/) and [resort](https://www.pexels.com/photo/261102/).
+
+## Dorm rates
+
+Hostel estimates use a static snapshot of published Hostelz dorm price guides. These are reference amounts per bed per night, independent of room tiers. They do not reflect specific dates or availability. Update the currency, amount and source URL together in `tripwise-backend/src/main/resources/dorm-rates.json`. Both Spring and the offline frontend read this file. A user-entered total takes priority.
+
+- [Rome, Italy](https://www.hostelz.com/hostels/Italy/Rome)
+- [Barcelona, Spain](https://www.hostelz.com/hostels/Spain/Barcelona)
+- [Prague, Czechia](https://www.hostelz.com/hostels/Czech-Republic/Prague)
+- [Innsbruck, Austria](https://www.hostelz.com/hostels/Austria/Innsbruck)
+- [Ubud, Indonesia](https://www.hostelz.com/hostels/Indonesia/Ubud)
+- [Hurghada, Egypt](https://www.hostelz.com/hostels-in-hurghada-with-private-rooms)
+- [New York, United States](https://www.hostelz.com/hostels/USA/New-York/New-York-City)
+- [Rio de Janeiro, Brazil](https://www.hostelz.com/hostels-in-rio-de-janeiro-with-private-rooms)
+- [Sydney, Australia](https://www.hostelz.com/cheapest-hostels-in-sydney)
+- [Kyoto, Japan](https://www.hostelz.com/cheapest-hostels-in-kyoto)
+- [Lisbon, Portugal](https://www.hostelz.com/hostels/Portugal/Lisbon)
+- [Cape Town, South Africa](https://www.hostelz.com/hostels/South-Africa/Cape-Town)
+- [Nice, France](https://www.hostelz.com/best-hostels-nice)
+- [Sofia, Bulgaria](https://www.hostelz.com/best-hostels-sofia)
+- [Ohrid, North Macedonia](https://www.hostelz.com/hostels-in-ohrid-with-private-rooms)
+- [Athens, Greece](https://www.hostelz.com/hostels/Greece/Athens)
+
+## Price guides and expanded catalogue
+
+The shared `price-guides.json` resource records the collection date, currency and public source URL for each published reference. These are snapshots, independent of the chosen dates. No booking or inventory is implied.
+
+- Hostelz dorm starting rates are optional. Typical rates remain the default. User-entered totals take precedence.
+- Booking.com city guides supply three-star hotel references and selected four-star, guesthouse, apartment and resort references. Serviced apartments and weekend samples are identified in the interface. Other estimates use the existing model. Room estimates assume two guests per unit, rounded up.
+- Skyscanner examples cover selected economy returns. Trainline and FlixBus one-way fares are doubled as a round-trip estimate, with route-specific travel times. Unmatched routes use the distance model. Prices exclude unlisted fees and equipment.
+- V9 introduces public outdoor stops and exterior views. Free walks exclude admission, purchases and transfers. Map points, visit lengths, food allowances, local transport and ranking weights are illustrative.
+
+Destination photography comes from the free [Unsplash](https://unsplash.com/license) collection. Image IDs are embedded in the corresponding V9 migration and offline catalogue.

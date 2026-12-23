@@ -11,7 +11,7 @@ export const travellers=n=>n+' traveller'+(n===1?'':'s')
 export function fold(text){
   return text.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase()
 }
-const aliases={rome:'roma',lisbon:'lisboa',prague:'praha',athens:'athina athína', 'new york':'nyc new york city', 'rio de janeiro':'rio',vienna:'wien',sofia:'sofiya'}
+const aliases={krakow:'kraków cracow',milan:'milano',venice:'venezia',florence:'firenze',copenhagen:'kobenhavn københavn',rome:'roma',lisbon:'lisboa',prague:'praha',athens:'athina athína', 'new york':'nyc new york city', 'rio de janeiro':'rio',vienna:'wien',sofia:'sofiya'}
 export function matchesCity(city,query){
   const q=fold(query),name=fold(city.name)
   return fold(city.name+', '+city.country).includes(q)||fold(aliases[name]||'').startsWith(q)
@@ -54,4 +54,12 @@ export function hasChanges(p,defaults,rates){
   if(p.currency!==defaults.currency)defaults=convert(defaults,p.currency,rates)
   return Object.keys(defaults).some(key=>JSON.stringify(p[key])!==JSON.stringify(defaults[key]))
     ||Boolean(p.journey?.fromAirport||p.journey?.toAirport||p.journey?.latitude!=null||p.journey?.cabin&&p.journey.cabin!=='Economy')
+}
+
+export function quoteTotal(amount,basis,p){
+  const nights=p.days-1
+  const units={total:1,person:p.travellers,night:nights,bed:nights*p.travellers}[basis]
+  if(!Number.isSafeInteger(units)||units<1||!Number.isFinite(amount)||amount<0)return null
+  const total=Math.round(amount*100)*units/100
+  return total<=1e9?total:null
 }

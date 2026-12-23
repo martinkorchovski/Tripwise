@@ -1,8 +1,8 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {initial,filterMatches} from '../src/api.js'
-import {convert,hasChanges,localDate,matchesCity,validPlan,dateRange} from '../src/planning.js'
-import {preview,editorial} from '../src/catalog.js'
+import {quoteTotal,convert,hasChanges,localDate,matchesCity,validPlan,dateRange} from '../src/planning.js'
+import {preview,editorial,dormRate,stayGuide} from '../src/catalog.js'
 import {searches} from '../src/connections.js'
 
 test('new drafts require meaningful changes and valid fields',()=>{
@@ -75,4 +75,57 @@ test('accommodation searches match the chosen property type and dates',()=>{
       assert.deepEqual(Object.fromEntries(air.searchParams),{checkin:'2027-04-07',checkout:'2027-04-11',adults:'2'})
     }
   }
+})
+
+test('Booking searches carry property types, dates and group size',()=>{
+  for(const [stay,id] of Object.entries({Hostel:203,Hotel:204,Guesthouse:208,Apartment:201,Resort:226})){
+    const p={...initial,stay,travellers:3}
+    const query=new URL(searches('Stay',p.departure,editorial[0],false,p)[0][1]).searchParams
+    assert.equal(query.get('nflt'),'ht_id='+id)
+    assert.equal(query.get('no_rooms'),stay==='Hostel'?'1':'2')
+    assert.equal(query.get('group_adults'),'3')
+    assert.equal(query.get('checkin'),p.startDate)
+  }
+})
+test('provider price units convert to a single group total without double counting',()=>{
+  const p={days:5,travellers:3}
+  assert.equal(quoteTotal(22.45,'bed',p),269.4)
+  assert.equal(quoteTotal(70,'night',p),280)
+  assert.equal(quoteTotal(70,'person',p),210)
+  assert.equal(quoteTotal(70,'total',p),70)
+  assert.equal(quoteTotal(-5,'total',p),null)
+  assert.equal(quoteTotal(1e9,'bed',p),null)
+})
+
+test('dorm rates scale by bed and night independently of private room tiers',()=>{
+  for(const city of editorial){
+    const bed=dormRate(city)
+    assert.ok(bed.amount>0)
+    for(const [travellers,days,stayLevel] of [[1,2,'Budget'],[2,5,'Standard'],[3,8,'Premium']]){
+      const p={...initial,stay:'Hostel',currency:bed.currency,travellers,days,stayLevel}
+      const {stay}=preview({...city,nightly:999},p).plan.summary
+      assert.equal(stay.total,bed.amount*travellers*(days-1),city.name)
+    }
+  }
+})
+
+test('all city starting rates are sourced and independent of custom group prices',()=>{
+  for(const d of editorial){
+    const guide=stayGuide(d)
+    assert.equal(new URL(guide.low.url).hostname,'www.hostelz.com')
+    assert.equal(new URL(guide.Hotel.url).hostname,'www.booking.com')
+    const p={...initial,currency:guide.low.currency,stay:'Hostel',prices:{destinationId:d.id,lowDorm:true}}
+    assert.equal(preview(d,p).plan.summary.stay.total,Number((guide.low.amount*8).toFixed(2)))
+    p.prices.stay='Hostel'
+    p.prices.stayTotal=119
+    assert.equal(preview(d,p).plan.summary.stay.total,119)
+  }
+})
+test('route examples distinguish one-way and return amounts and never cross routes',()=>{
+  const paris=editorial.find(c=>c.name==='Paris')
+  const berlin=editorial.find(c=>c.name==='Berlin')
+  const p={...initial,transport:'Train',departure:'London',currency:'GBP'}
+  assert.equal(preview(paris,p).plan.summary.journey.total,212)
+  assert.equal(preview(berlin,{...p,departure:'Skopje',transport:'Flight'}).plan.summary.journey.total,84)
+  assert.equal(preview(berlin,p).plan.summary.journey.source,'Local model')
 })

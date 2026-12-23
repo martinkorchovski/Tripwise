@@ -31,9 +31,10 @@ export function calendar(trip,now=new Date()) {
   trip.plan.days.forEach((day,i)=>{
     const date=daysFrom(trip.preferences.startDate,i).replaceAll('-','')+'T'
     for(const a of schedule(day,trip.plan.summary,i)){
-      lines.push('BEGIN:VEVENT','UID:trip-'+trip.id+'-'+a.id+'@tripwise.local','DTSTAMP:'+stamp,
+      lines.push('BEGIN:VEVENT','UID:trip-'+(trip.id||trip.destination.id+'-'+trip.preferences.startDate)+'-'+a.id+'@tripwise.local','DTSTAMP:'+stamp,
         'DTSTART:'+date+a.start.replace(':','')+'00','DTEND:'+date+a.end.replace(':','')+'00',
-        'SUMMARY:'+escape(a.name),'LOCATION:'+escape(trip.destination.name),
+        'SUMMARY:'+escape(a.name),'LOCATION:'+escape(a.name+', '+trip.destination.name),
+        ...(Number.isFinite(a.latitude)&&Number.isFinite(a.longitude)?['GEO:'+a.latitude+';'+a.longitude]:[]),
         'DESCRIPTION:Estimated local time. Confirm hours before visiting.','END:VEVENT')
     }
   })

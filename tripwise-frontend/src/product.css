@@ -897,7 +897,16 @@ main:has(.wizard)>h1,main:has(.wizard)>.progressNav{max-width:1100px}
 .tripOptions .providerActions .providerMain,.tripOptions .providerActions a:hover{color:var(--teal);font-weight:700}
 .tripOptions .providerActions a:hover{text-decoration:underline}
 .stays .optionCard{overflow:hidden;gap:10px}
-.roomPhoto{width:calc(100% + 32px);max-width:none;height:145px;margin:-16px -16px 4px;object-fit:cover}
+.tripOptions .stayView{margin:10px 0}
+.stayView .viewFrame{display:block;width:100%;padding:0;border:0;position:relative;overflow:hidden;border-radius:16px;background:#123f47;cursor:zoom-in}
+.stayView .viewFrame img{display:block;width:100%;height:clamp(175px,24vh,270px);object-fit:cover}
+.stayView.showFull .viewFrame{cursor:zoom-out}
+.stayView.showFull img{height:65vh;object-fit:contain}
+.stayView .viewFrame span{position:absolute;bottom:12px;left:12px;color:white;background:#072e39d9;padding:6px 12px;border-radius:12px}
+.stayView figcaption,.viewControls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.stayView figcaption{justify-content:space-between;padding:6px 0}
+.stayView .viewControls .chip{padding:6px 12px;font-size:.85rem}
+.stayView figcaption a{color:var(--teal)}
 .stays .providerActions{margin-top:auto}
 .stays .optionFacts p+p{margin-top:5px;color:var(--muted)}
 .tripOptions .optionCard.chosen{background:#f3fbf8}
@@ -952,3 +961,90 @@ main:has(.wizard)>h1,main:has(.wizard)>.progressNav{max-width:1100px}
 .ideaCards .photo{aspect-ratio:16/9;height:auto}
 .ideaCards .editorCard section p{font-size:.95rem;margin:2px 0 10px}
 .ideaCards .editorCard .line{flex-wrap:wrap;gap:4px}
+
+.priceEntry output,.priceEntry small{display:block;margin-top:6px}
+.priceEntry output{font-weight:600}
+.providerQuote{width:100%;min-width:0;border-top:1px solid var(--stone);padding-top:12px}
+.providerQuote label,.providerQuote select{min-width:0;max-width:100%}
+.transport .providerQuote{grid-column:1/-1}
+
+.collection .priceContext{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;color:var(--muted);font-size:.88rem;margin:8px 0 16px}
+.priceContext b{color:var(--navy)}
+.collection .editorCard section .tripPrice{flex-wrap:wrap;gap:3px 8px;font-size:.86rem;align-items:center}
+.tripPrice b{font-size:1.08rem;color:var(--navy)}
+.tripPrice small{display:block;font-size:.81rem;color:var(--muted)}
+
+/* Compare whole trips and individual travel choices */
+.compareTable{border:1px solid var(--stone);margin-block:16px}
+.compareTable caption{text-align:left;padding:14px;font-weight:600}
+.compareTable th:first-child{position:sticky;left:0;background:#f3f8f6}
+.compareTable thead th:first-child{background:#d5f5ef}
+.compareTable th small{display:block;font-weight:500;color:#16584f}
+.compareTable tbody tr:first-child td{font-size:1.1rem;font-weight:700}
+.compareTable tbody tr:hover{background:#f6fbfa}
+.optionSort{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;font-size:.9rem}
+.optionSort label{display:flex;align-items:center;gap:8px}
+.optionSort select{width:auto;min-height:40px;padding:6px 12px}
+.tradeoff,.dayRoutes a{color:var(--teal);font-size:.92rem}
+.dayRoutes:not(:empty){display:flex;gap:12px;flex-wrap:wrap;margin-block:12px}
+@media(max-width:650px){
+ .compareTable th,.compareTable td{white-space:normal;padding:9px;font-size:.85rem;min-width:108px;overflow-wrap:anywhere}
+ .compareTable th:first-child{min-width:86px}
+}
+
+.costIdeas{display:grid;gap:7px;padding:16px;background:#e5f5f1;border-radius:14px;margin-bottom:14px}
+
+.visitNote p,.visitGuide article p{line-height:1.55;margin:8px 0;color:#304d54}
+.visitNote>div{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px;font-size:.9rem}
+.visitNote a{padding:5px 0;color:#00675e}
+.visitGuide{margin-block:16px;scroll-margin-block:90px}
+.visitGuide article{border-top:1px solid var(--stone);padding:16px 0}
+.visitGuide h4{font-size:1.1rem;margin:6px 0}
+.visitGuide .line{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.visitGuide .line span{font-size:.9rem}
+.visitGuide .option{width:auto;margin:0;background:var(--teal);color:white}
+.visitGuide select{width:auto;padding:8px}
+.visitGuide summary{font-weight:600}
+
+.guideTools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.guideTools select{flex:1 1 175px;min-width:0;max-width:340px;width:100%;padding:10px;font-weight:600}
+.guideTools .mapSwitch{margin:0}
+.timeline .visitGuide article{border:0;border-top:1px solid var(--stone);border-radius:0;box-shadow:none;margin:0;padding:14px 2px}
+.visitGuide article button{white-space:normal;max-width:100%;text-align:left}
+.timeline .dayRail{gap:6px;padding:0}
+.timeline .dayRail button{border-radius:14px}
+@media(max-width:480px){.timeline .dayRail button{flex-basis:125px}}
+
+/* Use the same agenda in discovery and the itinerary workspace. */
+.guideView{display:flex;gap:4px;padding:4px;background:#eaf2ef;border-radius:14px}
+.guideView button{min-height:38px;background:transparent;color:var(--navy);border-radius:11px;padding:6px 14px}
+.guideView button[aria-pressed=true]{background:var(--teal);color:white}
+.tripPreview{width:min(970px,96vw);max-width:96vw;max-height:90dvh;padding:20px 24px 0;border:0;border-radius:22px;color:var(--navy);overscroll-behavior:contain}
+.tripPreview::backdrop{background:#072f38a6}
+.tripPreview h2{margin:0;font-size:1.7rem}
+.tripPreview>p{margin:6px 0 18px;color:var(--muted)}
+.tripOverview{display:grid;gap:22px;align-items:start;min-width:0}
+.tripOverview.mapped{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tripOverview section{min-width:0}
+.overviewDay{padding:12px 0;border-top:1px solid var(--stone)}
+.overviewDay .line{margin-bottom:6px;color:#17675f}
+.overviewDay .link{padding:4px}
+.overviewStop{display:grid;width:100%;grid-template-columns:28px 1fr auto;text-align:left;gap:10px;align-items:center;border-radius:10px;color:var(--navy);background:white;padding:8px 6px;font-weight:500;white-space:normal;overflow-wrap:anywhere}
+.overviewStop span{background:#e5f4f0;color:#056357;border-radius:50%;text-align:center;font-weight:700;line-height:28px}
+.overviewStop:hover,.overviewStop[aria-pressed=true]{background:#eaf7f4;color:#08493f}
+.overviewStop[aria-pressed=true] span{background:var(--teal);color:white}
+.overviewMap{position:sticky;top:12px;min-width:0}
+.overviewMap figure:not(.expanded){margin:0}
+.overviewMap figure:not(.expanded) .map{height:clamp(210px,41vh,435px);margin-top:8px}
+.previewFoot{background:#edf7f4;border-radius:14px;margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 14px}
+.previewFoot small{display:block}
+@media(max-width:760px){
+ .tripPreview{padding:14px 14px 0}
+ .tripPreview h2{font-size:1.25rem}
+ .tripOverview.mapped{grid-template-columns:minmax(0,1fr)}
+ .overviewMap{position:static;grid-row:1}
+ .overviewMap figure:not(.expanded) .map{height:230px}
+ .previewFoot button{width:100%}
+ .guideView{width:100%}
+ .guideView button{flex:1}
+}

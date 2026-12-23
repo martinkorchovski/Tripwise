@@ -1,3 +1,4 @@
+import {visitIdea} from './guide'
 import {Icon} from './Visuals'
 import {useContext,useEffect,useState,Component} from 'react'
 import {api,money} from './api'
@@ -38,29 +39,29 @@ export function Checklist({id,run}){
       <button disabled={!item.trim()}>Add</button></form>
   </section>
 }
-export function Export({trip}){
+export function Export({trip,children}){
   const {plan,preferences:p,destination:d}=trip
   const s=plan.summary
   function download(){
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([calendar(trip)],{type:'text/calendar;charset=utf-8'}))
-    a.download='TripWise-'+trip.id+'.ics'
+    a.download='TripWise-'+(trip.id||d.id+'-'+p.startDate)+'.ics'
     a.click()
     setTimeout(()=>URL.revokeObjectURL(a.href),1000)
   }
   return <>
-    <div className="actions"><button onClick={()=>window.print()}>Print / save PDF</button>
-    <button disabled={!plan.days.some(d=>d.activities.length)} className="chip" onClick={download}>Download calendar</button></div>
+    <div className="actions"><button className="chip" onClick={()=>window.print()}>Print / save PDF</button>
+    <button disabled={!plan.days.some(d=>d.activities.length)} className="chip" onClick={download}>Download calendar</button>{children}</div>
     <section className="paper">
       <h1>TripWise · {d.name}</h1>
       <p>{p.startDate} – {daysFrom(p.startDate,p.days-1)} · {p.travellers} travellers · {p.departure} by {s.journey.name} · {s.stay.name}</p>
       <p>All prices, times and straight-line distances are estimates. Nothing has been booked. Confirm hours before visiting.</p>
       {plan.days.map((day,i)=><section key={i}><h3>{daysFrom(p.startDate,i)} · {money(plan.dailyCosts[i],p.currency)}</h3>
         <p>{day.distanceKm} km · {day.travelMinutes} min travel including return</p>
-        {schedule(day,s,i).map(a=><div key={a.id}>{a.start}–{a.end} · {a.name} · {money(a.tickets,p.currency)}</div>)}
+        {schedule(day,s,i).map(a=><div key={a.id}>{a.start}–{a.end} · {a.name} · {money(a.tickets,p.currency)}<p>{visitIdea(d,a)}</p></div>)}
         {!day.activities.length&&'Free time'}</section>)}
       <h2>Budget</h2>{Object.entries(s.costs).map(([k,v])=><div key={k}>{k} · {money(v,p.currency)}</div>)}
-      <b>{money(s.total,p.currency)} of {money(p.budget,p.currency)} · {money(s.remaining,p.currency)} remaining</b>
+      <b>{money(s.total,p.currency)} of {money(p.budget,p.currency)} · {money(Math.abs(s.remaining),p.currency)} {s.remaining<0?'over budget':'remaining'}</b>
     </section>
   </>
 }

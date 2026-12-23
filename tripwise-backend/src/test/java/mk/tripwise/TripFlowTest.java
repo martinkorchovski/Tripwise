@@ -244,6 +244,10 @@ public class TripFlowTest {
                 assertEquals(plan.summary().total(),plan.dailyCosts().stream().mapToDouble(Double::doubleValue).sum(),.01);
                 assertEquals(p.budget(),plan.summary().total()+plan.summary().remaining(),.01);
                 assertEquals((length-1)*plan.summary().stay().unit(),plan.summary().stay().total(),.01);
+                var dorm=plan.summary().offers().stays().stream().filter(o->o.name().equals("Hostel")).findFirst().orElseThrow();
+                assertEquals("Hostelz dorm benchmark",dorm.source());
+                assertTrue(dorm.unit()>0);
+                assertEquals(dorm.unit()*(length-1),dorm.total(),.01);
                 assertNotEquals("Combined",plan.summary().journey().name());
                 var ids=new HashSet<Long>();
                 for(var day:plan.days()){

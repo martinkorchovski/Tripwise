@@ -1102,5 +1102,1040 @@
         "id": -80
       }
     ]
+  },
+  {
+    "name": "Paris",
+    "country": "France",
+    "region": "Île-de-France",
+    "continent": "Europe",
+    "styles": "Culture, Romantic, City breaks, Food",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Walk the Seine between Notre-Dame and the gardens of the Louvre.",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "nightly": 172,
+    "food": 45,
+    "localCost": 9,
+    "image": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1100&q=82",
+    "id": -17,
+    "sights": [
+      {
+        "name": "Notre-Dame riverside walk",
+        "category": "HISTORY",
+        "latitude": 48.853,
+        "longitude": 2.3499,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -81
+      },
+      {
+        "name": "Place des Vosges",
+        "category": "LANDMARK",
+        "latitude": 48.8555,
+        "longitude": 2.3655,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -82
+      },
+      {
+        "name": "Louvre pyramid courtyard",
+        "category": "ART",
+        "latitude": 48.8606,
+        "longitude": 2.3376,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -83
+      },
+      {
+        "name": "Tuileries Garden",
+        "category": "NATURE",
+        "latitude": 48.8635,
+        "longitude": 2.3275,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -84
+      },
+      {
+        "name": "Eiffel Tower views from Trocadéro",
+        "category": "LANDMARK",
+        "latitude": 48.8629,
+        "longitude": 2.2881,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -85
+      }
+    ]
+  },
+  {
+    "name": "London",
+    "country": "United Kingdom",
+    "region": "Greater London",
+    "continent": "Europe",
+    "styles": "History, Family, Culture, Shopping",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Follow the Thames past Westminster and discover the West End on foot.",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "nightly": 167,
+    "food": 48,
+    "localCost": 12,
+    "image": "https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=1100&q=82",
+    "id": -18,
+    "sights": [
+      {
+        "name": "Westminster Bridge views",
+        "category": "LANDMARK",
+        "latitude": 51.5009,
+        "longitude": -0.1219,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -86
+      },
+      {
+        "name": "St James's Park",
+        "category": "NATURE",
+        "latitude": 51.5025,
+        "longitude": -0.1348,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -87
+      },
+      {
+        "name": "Trafalgar Square",
+        "category": "HISTORY",
+        "latitude": 51.508,
+        "longitude": -0.1281,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -88
+      },
+      {
+        "name": "Covent Garden piazza",
+        "category": "SHOPPING",
+        "latitude": 51.5117,
+        "longitude": -0.1228,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -89
+      },
+      {
+        "name": "South Bank riverside walk",
+        "category": "ART",
+        "latitude": 51.5068,
+        "longitude": -0.1165,
+        "price": 0,
+        "durationMinutes": 70,
+        "rating": 4,
+        "id": -90
+      }
+    ]
+  },
+  {
+    "name": "Berlin",
+    "country": "Germany",
+    "region": "Berlin",
+    "continent": "Europe",
+    "styles": "History, Culture, Nightlife",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Trace Berlin's history between the Brandenburg Gate and Museum Island.",
+    "latitude": 52.52,
+    "longitude": 13.405,
+    "nightly": 112,
+    "food": 32,
+    "localCost": 10,
+    "image": "https://images.unsplash.com/photo-1587330979470-3595ac045ab0?auto=format&fit=crop&w=1100&q=82",
+    "id": -19,
+    "sights": [
+      {
+        "name": "Brandenburg Gate",
+        "category": "LANDMARK",
+        "latitude": 52.5163,
+        "longitude": 13.3777,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -91
+      },
+      {
+        "name": "Reichstag exterior",
+        "category": "HISTORY",
+        "latitude": 52.5186,
+        "longitude": 13.3762,
+        "price": 0,
+        "durationMinutes": 25,
+        "rating": 4,
+        "id": -92
+      },
+      {
+        "name": "Tiergarten walk",
+        "category": "NATURE",
+        "latitude": 52.5145,
+        "longitude": 13.35,
+        "price": 0,
+        "durationMinutes": 65,
+        "rating": 4,
+        "id": -93
+      },
+      {
+        "name": "Museum Island riverside",
+        "category": "ART",
+        "latitude": 52.521,
+        "longitude": 13.395,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -94
+      },
+      {
+        "name": "Gendarmenmarkt",
+        "category": "HISTORY",
+        "latitude": 52.5138,
+        "longitude": 13.3924,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -95
+      }
+    ]
+  },
+  {
+    "name": "Vienna",
+    "country": "Austria",
+    "region": "Vienna",
+    "continent": "Europe",
+    "styles": "Culture, History, Romantic, Food",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Discover Viennese architecture on a walk through the historic centre.",
+    "latitude": 48.2082,
+    "longitude": 16.3738,
+    "nightly": 123,
+    "food": 36,
+    "localCost": 9,
+    "image": "https://images.unsplash.com/photo-1774213020447-28a07e1c39ee?auto=format&fit=crop&w=1100&q=82",
+    "id": -20,
+    "sights": [
+      {
+        "name": "Stephansplatz",
+        "category": "LANDMARK",
+        "latitude": 48.2083,
+        "longitude": 16.3731,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -96
+      },
+      {
+        "name": "Hofburg exterior at Michaelerplatz",
+        "category": "HISTORY",
+        "latitude": 48.2082,
+        "longitude": 16.3661,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -97
+      },
+      {
+        "name": "Volksgarten",
+        "category": "NATURE",
+        "latitude": 48.208,
+        "longitude": 16.361,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -98
+      },
+      {
+        "name": "MuseumsQuartier courtyard",
+        "category": "ART",
+        "latitude": 48.2034,
+        "longitude": 16.3595,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -99
+      },
+      {
+        "name": "Naschmarkt street walk",
+        "category": "FOOD",
+        "latitude": 48.1985,
+        "longitude": 16.363,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -100
+      }
+    ]
+  },
+  {
+    "name": "Madrid",
+    "country": "Spain",
+    "region": "Community of Madrid",
+    "continent": "Europe",
+    "styles": "Food, Culture, History, Nightlife",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Discover old Madrid and pause in the shaded paths of El Retiro.",
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "nightly": 166,
+    "food": 32,
+    "localCost": 7,
+    "image": "https://images.unsplash.com/photo-1539037116277-4db20889f2d4?auto=format&fit=crop&w=1100&q=82",
+    "id": -21,
+    "sights": [
+      {
+        "name": "Plaza Mayor",
+        "category": "HISTORY",
+        "latitude": 40.4154,
+        "longitude": -3.7074,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -101
+      },
+      {
+        "name": "Puerta del Sol",
+        "category": "LANDMARK",
+        "latitude": 40.4168,
+        "longitude": -3.7038,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -102
+      },
+      {
+        "name": "Retiro Park lake walk",
+        "category": "NATURE",
+        "latitude": 40.417,
+        "longitude": -3.684,
+        "price": 0,
+        "durationMinutes": 70,
+        "rating": 4,
+        "id": -103
+      },
+      {
+        "name": "Palace views from Plaza de Oriente",
+        "category": "LANDMARK",
+        "latitude": 40.4181,
+        "longitude": -3.712,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -104
+      },
+      {
+        "name": "Barrio de las Letras walk",
+        "category": "ART",
+        "latitude": 40.414,
+        "longitude": -3.698,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -105
+      }
+    ]
+  },
+  {
+    "name": "Amsterdam",
+    "country": "Netherlands",
+    "region": "North Holland",
+    "continent": "Europe",
+    "styles": "City breaks, Romantic, Culture",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Explore canal bridges, the Jordaan and the green paths of Vondelpark.",
+    "latitude": 52.373,
+    "longitude": 4.893,
+    "nightly": 200,
+    "food": 42,
+    "localCost": 10,
+    "image": "https://images.unsplash.com/photo-1780303062467-3530a9a52249?auto=format&fit=crop&w=1100&q=82",
+    "id": -22,
+    "sights": [
+      {
+        "name": "Dam Square",
+        "category": "HISTORY",
+        "latitude": 52.3731,
+        "longitude": 4.8926,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -106
+      },
+      {
+        "name": "Jordaan canal walk",
+        "category": "LANDMARK",
+        "latitude": 52.375,
+        "longitude": 4.882,
+        "price": 0,
+        "durationMinutes": 65,
+        "rating": 4,
+        "id": -107
+      },
+      {
+        "name": "Nine Streets window shopping",
+        "category": "SHOPPING",
+        "latitude": 52.37,
+        "longitude": 4.883,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -108
+      },
+      {
+        "name": "Vondelpark",
+        "category": "NATURE",
+        "latitude": 52.358,
+        "longitude": 4.868,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -109
+      },
+      {
+        "name": "Museumplein",
+        "category": "ART",
+        "latitude": 52.3578,
+        "longitude": 4.881,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -110
+      }
+    ]
+  },
+  {
+    "name": "Budapest",
+    "country": "Hungary",
+    "region": "Central Hungary",
+    "continent": "Europe",
+    "styles": "Budget, History, Culture, Nightlife",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Cross the Danube between castle views and the grand streets of Pest.",
+    "latitude": 47.4979,
+    "longitude": 19.0402,
+    "nightly": 100,
+    "food": 23,
+    "localCost": 5,
+    "image": "https://images.unsplash.com/photo-1761157845286-7663794fd91d?auto=format&fit=crop&w=1100&q=82",
+    "id": -23,
+    "sights": [
+      {
+        "name": "Chain Bridge walk",
+        "category": "LANDMARK",
+        "latitude": 47.4989,
+        "longitude": 19.0437,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -111
+      },
+      {
+        "name": "Castle District streets",
+        "category": "HISTORY",
+        "latitude": 47.5019,
+        "longitude": 19.0339,
+        "price": 0,
+        "durationMinutes": 70,
+        "rating": 4,
+        "id": -112
+      },
+      {
+        "name": "Parliament views from Batthyány Square",
+        "category": "LANDMARK",
+        "latitude": 47.5067,
+        "longitude": 19.0393,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -113
+      },
+      {
+        "name": "Margaret Island gardens",
+        "category": "NATURE",
+        "latitude": 47.525,
+        "longitude": 19.047,
+        "price": 0,
+        "durationMinutes": 80,
+        "rating": 4,
+        "id": -114
+      },
+      {
+        "name": "Andrássy Avenue walk",
+        "category": "SHOPPING",
+        "latitude": 47.503,
+        "longitude": 19.058,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -115
+      }
+    ]
+  },
+  {
+    "name": "Istanbul",
+    "country": "Türkiye",
+    "region": "Marmara",
+    "continent": "Europe",
+    "styles": "History, Culture, Food, Shopping",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Walk through Sultanahmet to the waterfront and cross Galata Bridge.",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "nightly": 67,
+    "food": 25,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1527838832700-5059252407fa?auto=format&fit=crop&w=1100&q=82",
+    "id": -24,
+    "sights": [
+      {
+        "name": "Hippodrome of Constantinople",
+        "category": "HISTORY",
+        "latitude": 41.0056,
+        "longitude": 28.9754,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -116
+      },
+      {
+        "name": "Hagia Sophia exterior",
+        "category": "LANDMARK",
+        "latitude": 41.0086,
+        "longitude": 28.9799,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -117
+      },
+      {
+        "name": "Gülhane Park",
+        "category": "NATURE",
+        "latitude": 41.0134,
+        "longitude": 28.98,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -118
+      },
+      {
+        "name": "Galata Bridge walk",
+        "category": "LANDMARK",
+        "latitude": 41.02,
+        "longitude": 28.973,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -119
+      },
+      {
+        "name": "Spice Bazaar lanes",
+        "category": "FOOD",
+        "latitude": 41.0165,
+        "longitude": 28.9706,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -120
+      }
+    ]
+  },
+  {
+    "name": "Porto",
+    "country": "Portugal",
+    "region": "Norte",
+    "continent": "Europe",
+    "styles": "Food, Romantic, History, City breaks",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Follow the tiled streets downhill to the Douro and cross the iron bridge.",
+    "latitude": 41.1496,
+    "longitude": -8.611,
+    "nightly": 105,
+    "food": 26,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1100&q=82",
+    "id": -25,
+    "sights": [
+      {
+        "name": "Ribeira waterfront",
+        "category": "LANDMARK",
+        "latitude": 41.1405,
+        "longitude": -8.611,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -121
+      },
+      {
+        "name": "Dom Luís I Bridge walk",
+        "category": "HISTORY",
+        "latitude": 41.139,
+        "longitude": -8.609,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -122
+      },
+      {
+        "name": "Carmo church tiled facade",
+        "category": "ART",
+        "latitude": 41.1472,
+        "longitude": -8.616,
+        "price": 0,
+        "durationMinutes": 25,
+        "rating": 4,
+        "id": -123
+      },
+      {
+        "name": "Crystal Palace gardens",
+        "category": "NATURE",
+        "latitude": 41.147,
+        "longitude": -8.626,
+        "price": 0,
+        "durationMinutes": 65,
+        "rating": 4,
+        "id": -124
+      },
+      {
+        "name": "Bolhão market district",
+        "category": "FOOD",
+        "latitude": 41.149,
+        "longitude": -8.607,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -125
+      }
+    ]
+  },
+  {
+    "name": "Milan",
+    "country": "Italy",
+    "region": "Lombardy",
+    "continent": "Europe",
+    "styles": "Shopping, Culture, City breaks",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Walk from the Duomo through Brera to the gardens behind Sforza Castle.",
+    "latitude": 45.4642,
+    "longitude": 9.19,
+    "nightly": 164,
+    "food": 36,
+    "localCost": 8,
+    "image": "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?auto=format&fit=crop&w=1100&q=82",
+    "id": -26,
+    "sights": [
+      {
+        "name": "Piazza del Duomo",
+        "category": "LANDMARK",
+        "latitude": 45.4642,
+        "longitude": 9.19,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -126
+      },
+      {
+        "name": "Galleria Vittorio Emanuele II",
+        "category": "SHOPPING",
+        "latitude": 45.4658,
+        "longitude": 9.19,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -127
+      },
+      {
+        "name": "Brera district walk",
+        "category": "ART",
+        "latitude": 45.472,
+        "longitude": 9.188,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -128
+      },
+      {
+        "name": "Sforza Castle exterior",
+        "category": "HISTORY",
+        "latitude": 45.47,
+        "longitude": 9.18,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -129
+      },
+      {
+        "name": "Parco Sempione",
+        "category": "NATURE",
+        "latitude": 45.473,
+        "longitude": 9.176,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -130
+      }
+    ]
+  },
+  {
+    "name": "Venice",
+    "country": "Italy",
+    "region": "Veneto",
+    "continent": "Europe",
+    "styles": "Romantic, Culture, History",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Explore canals and quiet squares from Rialto to Cannaregio.",
+    "latitude": 45.437,
+    "longitude": 12.335,
+    "nightly": 156,
+    "food": 40,
+    "localCost": 12,
+    "image": "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=1100&q=82",
+    "id": -27,
+    "sights": [
+      {
+        "name": "Rialto Bridge",
+        "category": "LANDMARK",
+        "latitude": 45.438,
+        "longitude": 12.3359,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -131
+      },
+      {
+        "name": "St Mark's Square",
+        "category": "HISTORY",
+        "latitude": 45.434,
+        "longitude": 12.338,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -132
+      },
+      {
+        "name": "Fondamenta delle Zattere",
+        "category": "NATURE",
+        "latitude": 45.4297,
+        "longitude": 12.325,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -133
+      },
+      {
+        "name": "Cannaregio canal walk",
+        "category": "HISTORY",
+        "latitude": 45.446,
+        "longitude": 12.327,
+        "price": 0,
+        "durationMinutes": 70,
+        "rating": 4,
+        "id": -134
+      },
+      {
+        "name": "Campo Santa Margherita",
+        "category": "FOOD",
+        "latitude": 45.434,
+        "longitude": 12.323,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -135
+      }
+    ]
+  },
+  {
+    "name": "Florence",
+    "country": "Italy",
+    "region": "Tuscany",
+    "continent": "Europe",
+    "styles": "Culture, Romantic, Food, History",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Discover Renaissance squares and cross the Arno for skyline views.",
+    "latitude": 43.7696,
+    "longitude": 11.2558,
+    "nightly": 172,
+    "food": 32,
+    "localCost": 6,
+    "image": "https://images.unsplash.com/photo-1476362174823-3a23f4aa6d76?auto=format&fit=crop&w=1100&q=82",
+    "id": -28,
+    "sights": [
+      {
+        "name": "Piazza del Duomo",
+        "category": "LANDMARK",
+        "latitude": 43.773,
+        "longitude": 11.256,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -136
+      },
+      {
+        "name": "Piazza della Signoria sculptures",
+        "category": "ART",
+        "latitude": 43.7696,
+        "longitude": 11.2558,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -137
+      },
+      {
+        "name": "Ponte Vecchio",
+        "category": "HISTORY",
+        "latitude": 43.768,
+        "longitude": 11.253,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -138
+      },
+      {
+        "name": "Piazzale Michelangelo viewpoint",
+        "category": "LANDMARK",
+        "latitude": 43.7629,
+        "longitude": 11.265,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -139
+      },
+      {
+        "name": "Oltrarno artisan streets",
+        "category": "SHOPPING",
+        "latitude": 43.767,
+        "longitude": 11.248,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -140
+      }
+    ]
+  },
+  {
+    "name": "Dubrovnik",
+    "country": "Croatia",
+    "region": "Dalmatia",
+    "continent": "Europe",
+    "styles": "Beach, History, Romantic",
+    "climate": "Mild",
+    "season": "4,5,6,9,10",
+    "description": "Explore limestone lanes between the old harbour and the Adriatic.",
+    "latitude": 42.641,
+    "longitude": 18.109,
+    "nightly": 101,
+    "food": 36,
+    "localCost": 7,
+    "image": "https://images.unsplash.com/photo-1759068318353-03e6dbfa6597?auto=format&fit=crop&w=1100&q=82",
+    "id": -29,
+    "sights": [
+      {
+        "name": "Pile Gate",
+        "category": "HISTORY",
+        "latitude": 42.6418,
+        "longitude": 18.107,
+        "price": 0,
+        "durationMinutes": 25,
+        "rating": 4,
+        "id": -141
+      },
+      {
+        "name": "Stradun walk",
+        "category": "LANDMARK",
+        "latitude": 42.6414,
+        "longitude": 18.109,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -142
+      },
+      {
+        "name": "Old Harbour promenade",
+        "category": "NATURE",
+        "latitude": 42.6408,
+        "longitude": 18.112,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -143
+      },
+      {
+        "name": "Banje public beach",
+        "category": "BEACH",
+        "latitude": 42.6417,
+        "longitude": 18.116,
+        "price": 0,
+        "durationMinutes": 75,
+        "rating": 4,
+        "id": -144
+      },
+      {
+        "name": "Jesuit Stairs",
+        "category": "LANDMARK",
+        "latitude": 42.639,
+        "longitude": 18.11,
+        "price": 0,
+        "durationMinutes": 30,
+        "rating": 4,
+        "id": -145
+      }
+    ]
+  },
+  {
+    "name": "Krakow",
+    "country": "Poland",
+    "region": "Lesser Poland",
+    "continent": "Europe",
+    "styles": "Budget, History, Culture, Food",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Circle the old town through Planty Park and explore Kazimierz.",
+    "latitude": 50.0614,
+    "longitude": 19.9366,
+    "nightly": 108,
+    "food": 23,
+    "localCost": 5,
+    "image": "https://images.unsplash.com/photo-1636903364559-0dfc358abd94?auto=format&fit=crop&w=1100&q=82",
+    "id": -30,
+    "sights": [
+      {
+        "name": "Main Market Square",
+        "category": "HISTORY",
+        "latitude": 50.0617,
+        "longitude": 19.937,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -146
+      },
+      {
+        "name": "Planty Park walk",
+        "category": "NATURE",
+        "latitude": 50.059,
+        "longitude": 19.942,
+        "price": 0,
+        "durationMinutes": 55,
+        "rating": 4,
+        "id": -147
+      },
+      {
+        "name": "Wawel riverside walk",
+        "category": "LANDMARK",
+        "latitude": 50.053,
+        "longitude": 19.933,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -148
+      },
+      {
+        "name": "Kazimierz street art walk",
+        "category": "ART",
+        "latitude": 50.051,
+        "longitude": 19.945,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -149
+      },
+      {
+        "name": "Plac Nowy food stalls",
+        "category": "FOOD",
+        "latitude": 50.051,
+        "longitude": 19.944,
+        "price": 0,
+        "durationMinutes": 35,
+        "rating": 4,
+        "id": -150
+      }
+    ]
+  },
+  {
+    "name": "Copenhagen",
+    "country": "Denmark",
+    "region": "Capital Region",
+    "continent": "Europe",
+    "styles": "City breaks, Culture, Family, Food",
+    "climate": "Cool",
+    "season": "5,6,7,8,9",
+    "description": "Explore the colourful harbour and the gardens of the Danish capital.",
+    "latitude": 55.6761,
+    "longitude": 12.5683,
+    "nightly": 177,
+    "food": 48,
+    "localCost": 11,
+    "image": "https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1100&q=82",
+    "id": -31,
+    "sights": [
+      {
+        "name": "Nyhavn waterfront",
+        "category": "LANDMARK",
+        "latitude": 55.6798,
+        "longitude": 12.59,
+        "price": 0,
+        "durationMinutes": 45,
+        "rating": 4,
+        "id": -151
+      },
+      {
+        "name": "King's Garden",
+        "category": "NATURE",
+        "latitude": 55.686,
+        "longitude": 12.579,
+        "price": 0,
+        "durationMinutes": 60,
+        "rating": 4,
+        "id": -152
+      },
+      {
+        "name": "Amalienborg Palace Square",
+        "category": "HISTORY",
+        "latitude": 55.684,
+        "longitude": 12.593,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -153
+      },
+      {
+        "name": "Strøget pedestrian walk",
+        "category": "SHOPPING",
+        "latitude": 55.679,
+        "longitude": 12.576,
+        "price": 0,
+        "durationMinutes": 50,
+        "rating": 4,
+        "id": -154
+      },
+      {
+        "name": "Little Mermaid promenade",
+        "category": "ART",
+        "latitude": 55.6929,
+        "longitude": 12.599,
+        "price": 0,
+        "durationMinutes": 40,
+        "rating": 4,
+        "id": -155
+      }
+    ]
   }
 ]

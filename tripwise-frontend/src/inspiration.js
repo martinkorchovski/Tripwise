@@ -7,7 +7,7 @@ export const themes=[
     ['Athens','See the Acropolis from above the old streets.'],['Prague','Cross Charles Bridge early in the morning.'],
     ['Cape Town','Start at the foot of Table Mountain.'],['New York','Take a Midtown gallery break at MoMA.']
   ]],
-  ['affordable','Affordable getaways','The ten lowest estimated nightly rates in the catalogue',null],
+  ['affordable','Affordable getaways','The lowest trip totals for your travel details',null],
   ['sun','Sun escapes','Warm-weather ideas from tropical forests to island shores',[
     ['Ubud','Follow the green spine of Campuhan Ridge.'],['Hurghada','Spend the morning beside the Red Sea.'],
     ['Rio de Janeiro','Explore Ipanema on foot.'],['Sydney','Pack a picnic for the Royal Botanic Garden.'],
@@ -90,9 +90,9 @@ export const themes=[
   ]]
 ]
 
-export function ideasFor(theme,cities){
-  if(theme[0]==='affordable')return cities.filter(c=>Number.isFinite(c.nightly))
-    .sort((a,b)=>a.nightly-b.nightly).slice(0,10).map(city=>({city,idea:city.description}))
+export function ideasFor(theme,cities,totals){
+  if(theme[0]==='affordable')return cities.filter(c=>Number.isFinite(totals.get(c.id)))
+    .sort((a,b)=>totals.get(a.id)-totals.get(b.id)).slice(0,10).map(city=>({city,idea:city.description}))
   return theme[3].flatMap(([name,idea])=>{
     const city=cities.find(c=>c.name===name)
     return city?[{city,idea}]:[]

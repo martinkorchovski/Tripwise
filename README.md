@@ -1,22 +1,30 @@
 # TripWise
 
-TripWise helps you choose a destination, plan each day and see how much the trip could cost for your whole group. You can try it without an account.
+TripWise helps you choose a destination, plan each day and see how much the trip could cost for your whole group. Explore 31 destinations and 155 activities without an account.
+
+[Travel planner and city guide research](COMPETITOR_RESEARCH.md)
 
 ## Plan your first trip
 
+Choose **Explore all destinations** on Home or Inspiration to see the whole catalogue without applying a previous search. Back and Forward restore filters for that visit.
+
+Use **Preview** on a destination card to see suggested days and the group estimate. In **Itinerary**, switch to **Whole trip** for all stops on one map, then open a day to edit it.
+
 1. Enter your departure city, dates, travellers and **total group budget**.
 2. Pick a destination and click **Generate trip**. If you’re undecided, leave **Anywhere** selected and click **Find my trip** to compare destinations.
-3. Work through the four sections below. You can switch between them at any time.
+   Select **Compare** on two or more cards to see full costs and journey times side by side.
+3. Work through the four sections below. You can switch between them at any time. In **Itinerary**, guests can download a calendar, print a PDF or open the day’s stops in Google Maps.
+   Use **Replace** to compare visits by interest, cost or duration. **Swap with another day** keeps both stops and checks that both days still fit. The links for hours and nearby food open Google Maps. Confirm current access and prices before travelling.
 4. Click **Save trip** and sign in or register. Reopen saved plans in **My trips**.
 
 | Section | What you can do |
 | --- | --- |
 | Transport | Compare return journeys and open provider searches. |
 | Stay | Compare nightly prices and the total for your stay. |
-| Itinerary | Explore each day on the map. Add, replace, move or remove activities. |
+| Itinerary | Find a stop, see what to do there and check nearby food options. Add, replace, swap, move or remove visits. |
 | Budget | See the group total, cost per person and remaining budget. Adjust extras and reserve. |
 
-**Prices are estimates.** Use **Update with actual price** in Transport or Stay to enter a quote you found. TripWise updates the budget. Check availability and book directly with the provider.
+**Prices are estimates.** Hostel cards show a typical rate and an optional advertised starting rate. The lower price may be unavailable for your dates or group. Use **Update with actual price** in Transport or Stay to enter a quote you found. TripWise updates the budget. Check availability and book directly with the provider.
 
 ## Run locally on Windows
 

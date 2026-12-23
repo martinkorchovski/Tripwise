@@ -26,7 +26,7 @@ export default function MapView({city,stops,locations,route=false,driving=false,
     const coords=items.map((item,i)=>{
       const point=[item.latitude,item.longitude],base=!locations&&!i
       const popup=document.createElement('div')
-      popup.textContent=locations?item.name+', '+item.country:base?city.name+(route?' · assumed stay':''):item.name+' · '+item.durationMinutes+' min'
+      popup.textContent=locations?item.name+', '+item.country:base?city.name+(route?' · assumed stay':' · city centre'):(item.day?'Day '+item.day+' · ':'')+item.name+' · '+item.durationMinutes+' min'
       if(locations){
         const link=document.createElement('a')
         link.href='#city/'+item.id

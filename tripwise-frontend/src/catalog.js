@@ -1,6 +1,19 @@
+import guides from '../../tripwise-backend/src/main/resources/price-guides.json' with {type:'json'}
+import dormRates from '../../tripwise-backend/src/main/resources/dorm-rates.json' with {type:'json'}
 import editorial from './editorial.json' with {type:'json'}
 
 export {editorial}
+export const dormRate=city=>dormRates[city.name+', '+city.country]
+export const stayGuide=city=>guides.stays[city.name+', '+city.country]
+export const roomRate=(city,name,level)=>{
+  const guide=stayGuide(city)
+  return name==='Hotel'&&level==='Premium'&&guide?.Premium?guide.Premium:guide?.[name]
+}
+export const routeGuide=(p,city)=>guides.routes[p.departure.split(',')[0].trim().toLowerCase()+'|'+city.name+', '+city.country]
+export function guideAmount(item,currency,quotes){
+  const factor=code=>quotes?.[code]?.value??rates[code]
+  return item.amount*factor(currency)/factor(item.currency)
+}
 export const modes=['Any','Flight','Train','Car','Bus' ]
 export const lodging=['Any','Hotel','Hostel','Apartment','Guesthouse','Resort']
 export const styles={
@@ -66,6 +79,12 @@ export function preview(destination,p){
   const n=p.travellers,rate=rates[p.currency],direct=distance(p,destination),km=direct??1800
   const road=p.roadKm||1.3*km
   function fare(name,price,time){
+    const guide=routeGuide(p,destination)?.[name]
+    if(guide&&(name!=='Flight'||(!p.journey?.fromAirport&&!p.journey?.toAirport&&(!p.journey?.cabin||p.journey.cabin==='Economy')))){
+      const flight=name==='Flight'
+      const unit=round(guideAmount(guide,p.currency)*(flight?1:2))
+      return {name,unit,total:round(unit*n),minutes:guide.minutes??Math.ceil(time),source:flight?'Published return example':'Published one-way example × 2',fuel:0}
+    }
     const unit=round(price*2*rate)
     return {name,unit,total:round(unit*n),minutes:Math.ceil(time),source:'Local model',fuel:0}
   }
@@ -79,10 +98,20 @@ export function preview(destination,p){
   }
   if(km<5&&!p.roadKm)journeys.splice(0,journeys.length,{name:'Local',total:0,unit:0,minutes:0,fuel:0,source:'Local travel only'})
   journeys.sort((a,b)=>a.total-b.total)
-  const stays=Object.entries({Hotel:1,Hostel:.42,Apartment:.85,Resort:1.6,Guesthouse:.67}).map(([name,factor])=>{
-    const unit=round(rate*destination.nightly*({Budget:.55,Premium:2.4}[p.stayLevel]||1)*factor*(name==='Hostel'?n:Math.ceil(n/2)))
-    return {name,unit,total:round(unit*(p.days-1)),source:'Local model'}
-  }).sort((a,b)=>a.unit-b.unit)
+  const stays=Object.entries({Hotel:1,Apartment:.85,Resort:1.6,Guesthouse:.67}).map(([name,factor])=>{
+    const guide=roomRate(destination,name,p.stayLevel)
+    const band=guide&&guide===stayGuide(destination).Premium?1:{Budget:.55,Premium:2.4}[p.stayLevel]||1
+    const base=guide?guideAmount(guide,p.currency):rate*destination.nightly*factor
+    const unit=round(round(base*band)*Math.ceil(n/2))
+    return {name,unit,total:round(unit*(p.days-1)),source:guide?(band===1?'Booking.com reference':'Adjusted reference'):'Model estimate'}
+  })
+  const low=p.prices?.destinationId===destination.id&&p.prices.lowDorm
+  const bed=low?stayGuide(destination)?.low:dormRate(destination)
+  if(bed){
+    const unit=round(round(bed.amount*rate/rates[bed.currency])*n)
+    stays.push({name:'Hostel',unit,total:round(unit*(p.days-1)),source:low?'Hostelz starting rate':'Hostelz dorm benchmark'})
+  }
+  stays.sort((a,b)=>a.unit-b.unit)
   const flexible=journeys.find(o=>o.minutes<=Math.min(720,240*p.days))||journeys.reduce((a,b)=>a.minutes<=b.minutes?a:b)
   let journey=p.transport==='Any'?flexible:journeys.find(o=>o.name===p.transport)||journeys[0], stay=stays.find(o=>o.name===p.stay)||stays[0]
   if(p.prices?.destinationId===destination.id){

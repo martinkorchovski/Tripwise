@@ -1,0 +1,1202 @@
+{
+  "snapshot": "2026-12-23",
+  "stays": {
+    "Rome, Italy": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 196,
+        "url": "https://www.booking.com/city/it/rome.en.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 159,
+        "url": "https://www.booking.com/apartments/city/it/rome.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 192,
+        "url": "https://www.booking.com/guest-house/city/it/rome.html"
+      },
+      "low": {
+        "amount": 22,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Italy/Rome"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 272,
+        "url": "https://www.booking.com/city/it/rome.en.html"
+      }
+    },
+    "Barcelona, Spain": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 178,
+        "url": "https://www.booking.com/city/es/barcelona.html"
+      },
+      "Apartment": {
+        "amount": 314,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/es/barcelona.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 126,
+        "url": "https://www.booking.com/guest-house/city/es/barcelona.html"
+      },
+      "low": {
+        "amount": 21.64,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-barcelona"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 239,
+        "url": "https://www.booking.com/city/es/barcelona.html"
+      }
+    },
+    "Prague, Czechia": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 102,
+        "url": "https://www.booking.com/city/cz/prague.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 166,
+        "url": "https://www.booking.com/apartments/city/cz/prague.html"
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 74,
+        "url": "https://www.booking.com/guest-house/city/cz/prague.en-gb.html"
+      },
+      "low": {
+        "amount": 14.78,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-prague"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 140,
+        "url": "https://www.booking.com/city/cz/prague.html"
+      }
+    },
+    "Innsbruck, Austria": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 159,
+        "url": "https://www.booking.com/threestars/city/at/innsbruck.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 210,
+        "url": "https://www.booking.com/apartments/city/at/innsbruck.html"
+      },
+      "low": {
+        "amount": 41,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Austria/Innsbruck"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 226,
+        "url": "https://www.booking.com/threestars/city/at/innsbruck.html"
+      }
+    },
+    "Ubud, Indonesia": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 45,
+        "url": "https://www.booking.com/city/id/ubud.en.html"
+      },
+      "Resort": {
+        "currency": "USD",
+        "amount": 23,
+        "url": "https://www.booking.com/resorts/city/id/ubud.html"
+      },
+      "low": {
+        "amount": 3,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Indonesia/Ubud/hostels-under-10-usd"
+      },
+      "Guesthouse": {
+        "amount": 32,
+        "currency": "GBP",
+        "url": "https://www.booking.com/guest-house/city/id/ubud.en-gb.html",
+        "weekend": true
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 85,
+        "url": "https://www.booking.com/city/id/ubud.en.html"
+      }
+    },
+    "Hurghada, Egypt": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 87,
+        "url": "https://www.booking.com/city/eg/al-ghardaqah.html"
+      },
+      "Apartment": {
+        "amount": 35.32,
+        "currency": "EUR",
+        "url": "https://www.booking.com/aparthotels/city/eg/al-ghardaqah.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 34,
+        "url": "https://www.booking.com/guest-house/city/eg/al-ghardaqah.html"
+      },
+      "low": {
+        "amount": 5,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Egypt/Hurghada/cheapest-hostels"
+      },
+      "Resort": {
+        "amount": 237,
+        "currency": "USD",
+        "url": "https://www.booking.com/resorts/city/eg/al-ghardaqah.html",
+        "weekend": true
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 140,
+        "url": "https://www.booking.com/city/eg/al-ghardaqah.html"
+      }
+    },
+    "New York, United States": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 310,
+        "url": "https://www.booking.com/threestars/city/us/new-york.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 344,
+        "url": "https://www.booking.com/apartments/city/us/new-york.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 159,
+        "url": "https://www.booking.com/guest-house/city/us/new-york.html"
+      },
+      "low": {
+        "amount": 41,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/USA/New-York-City/cheapest-places-to-stay"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 340,
+        "url": "https://www.booking.com/threestars/city/us/new-york.html"
+      }
+    },
+    "Rio de Janeiro, Brazil": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 84,
+        "url": "https://www.booking.com/city/br/rio-de-janeiro.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 53,
+        "url": "https://www.booking.com/apartments/city/br/rio-de-janeiro.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 67,
+        "url": "https://www.booking.com/guest-house/city/br/rio-de-janeiro.html"
+      },
+      "low": {
+        "amount": 6,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Brazil/Rio-de-Janeiro"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 123,
+        "url": "https://www.booking.com/city/br/rio-de-janeiro.html"
+      }
+    },
+    "Sydney, Australia": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 162,
+        "url": "https://www.booking.com/city/au/sydney.html"
+      },
+      "Apartment": {
+        "amount": 159,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/au/sydney.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 65,
+        "url": "https://www.booking.com/guest-house/city/au/sydney.html"
+      },
+      "low": {
+        "amount": 20.22,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-sydney"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 218,
+        "url": "https://www.booking.com/city/au/sydney.html"
+      }
+    },
+    "Kyoto, Japan": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 128,
+        "url": "https://www.booking.com/city/jp/kyoto.en.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 184,
+        "url": "https://www.booking.com/apartments/city/jp/kyoto.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 104,
+        "url": "https://www.booking.com/guest-house/city/jp/kyoto.html"
+      },
+      "low": {
+        "amount": 9.21,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-kyoto"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 204,
+        "url": "https://www.booking.com/city/jp/kyoto.en.html"
+      }
+    },
+    "Lisbon, Portugal": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 156,
+        "url": "https://www.booking.com/threestars/city/pt/lisbon.html"
+      },
+      "Apartment": {
+        "amount": 176,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/pt/lisbon.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 84,
+        "url": "https://www.booking.com/guest-house/city/pt/lisbon.html"
+      },
+      "low": {
+        "amount": 9.67,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-lisbon"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 212,
+        "url": "https://www.booking.com/threestars/city/pt/lisbon.html"
+      }
+    },
+    "Cape Town, South Africa": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 116,
+        "url": "https://www.booking.com/city/za/cape-town.en.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 121,
+        "url": "https://www.booking.com/apartments/city/za/cape-town.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 51,
+        "url": "https://www.booking.com/guest-house/city/za/cape-town.html"
+      },
+      "low": {
+        "amount": 11.41,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-cape-town"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 197,
+        "url": "https://www.booking.com/city/za/cape-town.en.html"
+      }
+    },
+    "Nice, France": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 133,
+        "url": "https://www.booking.com/city/fr/nice.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 159,
+        "url": "https://www.booking.com/apartments/city/fr/nice.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 73,
+        "url": "https://www.booking.com/guest-house/city/fr/nice.html"
+      },
+      "low": {
+        "amount": 19,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/France/Nice/best-reviewed-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 212,
+        "url": "https://www.booking.com/city/fr/nice.html"
+      }
+    },
+    "Sofia, Bulgaria": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 87,
+        "url": "https://www.booking.com/city/bg/sofia.en.html"
+      },
+      "Apartment": {
+        "amount": 91,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/bg/sofia.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 121,
+        "url": "https://www.booking.com/guest-house/city/bg/sofia.html"
+      },
+      "low": {
+        "amount": 14,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Bulgaria/Sofia"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 108,
+        "url": "https://www.booking.com/city/bg/sofia.en.html"
+      }
+    },
+    "Ohrid, North Macedonia": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 49,
+        "url": "https://www.booking.com/city/mk/ohrid.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 48,
+        "url": "https://www.booking.com/apartments/city/mk/ohrid.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 55,
+        "url": "https://www.booking.com/guest-house/city/mk/ohrid.html"
+      },
+      "low": {
+        "amount": 8.15,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-ohrid"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 74,
+        "url": "https://www.booking.com/city/mk/ohrid.html"
+      }
+    },
+    "Athens, Greece": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 98,
+        "url": "https://www.booking.com/threestars/city/gr/athens.html"
+      },
+      "Apartment": {
+        "amount": 196,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/gr/athens.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 18,
+        "url": "https://www.booking.com/guest-house/city/gr/athens.en-gb.html"
+      },
+      "low": {
+        "amount": 5,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Greece/Athens/cheapest-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 199,
+        "url": "https://www.booking.com/threestars/city/gr/athens.html"
+      }
+    },
+    "Paris, France": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 186,
+        "url": "https://www.booking.com/threestars/city/fr/paris.en-us.html"
+      },
+      "Apartment": {
+        "amount": 288,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/fr/paris.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 208,
+        "url": "https://www.booking.com/guest-house/city/fr/paris.en-gb.html"
+      },
+      "low": {
+        "amount": 21,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/France/Paris"
+      }
+    },
+    "London, United Kingdom": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 180,
+        "url": "https://www.booking.com/city/GB/london.html"
+      },
+      "Apartment": {
+        "amount": 138,
+        "currency": "GBP",
+        "url": "https://www.booking.com/aparthotels/city/gb/London.en-gb.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 105,
+        "url": "https://www.booking.com/guest-house/city/gb/london.html"
+      },
+      "low": {
+        "amount": 13,
+        "currency": "GBP",
+        "url": "https://www.hostelz.com/hostels/England/London"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 283,
+        "url": "https://www.booking.com/city/GB/london.html"
+      }
+    },
+    "Berlin, Germany": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 121,
+        "url": "https://www.booking.com/city/de/berlin.en.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 196,
+        "url": "https://www.booking.com/apartments/city/de/berlin.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 90,
+        "url": "https://www.booking.com/guest-house/city/de/berlin.html"
+      },
+      "low": {
+        "amount": 16,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/berlin-hostel-stay-review"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 162,
+        "url": "https://www.booking.com/city/de/berlin.en.html"
+      }
+    },
+    "Vienna, Austria": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 133,
+        "url": "https://www.booking.com/city/at/vienna.en.html"
+      },
+      "Apartment": {
+        "amount": 106,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/at/vienna.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 158,
+        "url": "https://www.booking.com/guest-house/city/at/vienna.html"
+      },
+      "low": {
+        "amount": 16,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Austria/Vienna"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 177,
+        "url": "https://www.booking.com/city/at/vienna.en.html"
+      }
+    },
+    "Madrid, Spain": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 179,
+        "url": "https://www.booking.com/city/es/madrid.html"
+      },
+      "Apartment": {
+        "amount": 259,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/es/madrid.html",
+        "serviced": true
+      },
+      "low": {
+        "amount": 12,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Spain/Madrid/best-hostels"
+      },
+      "Guesthouse": {
+        "amount": 128,
+        "currency": "GBP",
+        "url": "https://www.booking.com/guest-house/city/es/madrid.en-gb.html",
+        "weekend": true
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 287,
+        "url": "https://www.booking.com/city/es/madrid.html"
+      }
+    },
+    "Amsterdam, Netherlands": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 216,
+        "url": "https://www.booking.com/city/nl/amsterdam.en.html"
+      },
+      "Apartment": {
+        "amount": 328,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/nl/amsterdam.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 164,
+        "url": "https://www.booking.com/guest-house/city/nl/amsterdam.html"
+      },
+      "low": {
+        "amount": 17.89,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-amsterdam"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 280,
+        "url": "https://www.booking.com/city/nl/amsterdam.en.html"
+      }
+    },
+    "Budapest, Hungary": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 108,
+        "url": "https://www.booking.com/city/hu/Budapest.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 169,
+        "url": "https://www.booking.com/apartments/city/hu/budapest.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 43,
+        "url": "https://www.booking.com/guest-house/city/hu/budapest.html"
+      },
+      "low": {
+        "amount": 7,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/where-to-stay-in-budapest-solo-traveler"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 156,
+        "url": "https://www.booking.com/city/hu/Budapest.html"
+      }
+    },
+    "Istanbul, Türkiye": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 72,
+        "url": "https://www.booking.com/city/tr/istanbul.en.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 69,
+        "url": "https://www.booking.com/apartments/city/tr/istanbul.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 46,
+        "url": "https://www.booking.com/guest-house/city/tr/istanbul.html"
+      },
+      "low": {
+        "amount": 9,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Turkey/Istanbul"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 121,
+        "url": "https://www.booking.com/city/tr/istanbul.en.html"
+      }
+    },
+    "Porto, Portugal": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 113,
+        "url": "https://www.booking.com/city/pt/porto.html"
+      },
+      "Apartment": {
+        "amount": 87,
+        "currency": "GBP",
+        "url": "https://www.booking.com/aparthotels/city/pt/porto.en-gb.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 82,
+        "url": "https://www.booking.com/guest-house/city/pt/porto.html"
+      },
+      "low": {
+        "amount": 8,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Portugal/Porto/best-value-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 160,
+        "url": "https://www.booking.com/city/pt/porto.html"
+      }
+    },
+    "Milan, Italy": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 177,
+        "url": "https://www.booking.com/threestars/city/it/milan.html"
+      },
+      "Apartment": {
+        "amount": 370,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/it/milan.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 88,
+        "url": "https://www.booking.com/guest-house/city/it/milan.en-gb.html"
+      },
+      "low": {
+        "amount": 18.2,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-milan"
+      }
+    },
+    "Venice, Italy": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 168,
+        "url": "https://www.booking.com/threestars/city/it/venice.html"
+      },
+      "Apartment": {
+        "amount": 286,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/it/venice.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 114,
+        "url": "https://www.booking.com/guest-house/city/it/venice.en-gb.html"
+      },
+      "low": {
+        "amount": 22.5,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/cheapest-hostels-in-venice"
+      }
+    },
+    "Florence, Italy": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 186,
+        "url": "https://www.booking.com/city/IT/florence.html"
+      },
+      "Apartment": {
+        "amount": 270,
+        "currency": "USD",
+        "url": "https://www.booking.com/aparthotels/city/it/florence.html",
+        "serviced": true
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 82,
+        "url": "https://www.booking.com/guest-house/city/it/florence.en-us.html"
+      },
+      "low": {
+        "amount": 25,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/where-to-stay-in-florence-for-the-first-time"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 266,
+        "url": "https://www.booking.com/city/IT/florence.html"
+      }
+    },
+    "Dubrovnik, Croatia": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 109,
+        "url": "https://www.booking.com/city/hr/dubrovnik.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 194,
+        "url": "https://www.booking.com/apartments/city/hr/dubrovnik.html"
+      },
+      "Guesthouse": {
+        "currency": "GBP",
+        "amount": 133,
+        "url": "https://www.booking.com/guest-house/city/hr/dubrovnik.en-gb.html"
+      },
+      "low": {
+        "amount": 18,
+        "currency": "EUR",
+        "url": "https://www.hostelz.com/hostels/Croatia/Dubrovnik/best-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 169,
+        "url": "https://www.booking.com/city/hr/dubrovnik.html"
+      }
+    },
+    "Krakow, Poland": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 117,
+        "url": "https://www.booking.com/threestars/city/pl/krakow.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 79,
+        "url": "https://www.booking.com/apartments/city/pl/krakow.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 105,
+        "url": "https://www.booking.com/guest-house/city/pl/krakow.html"
+      },
+      "low": {
+        "amount": 12,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Poland/Krakow/best-reviewed-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 151,
+        "url": "https://www.booking.com/threestars/city/pl/krakow.html"
+      }
+    },
+    "Copenhagen, Denmark": {
+      "Hotel": {
+        "currency": "USD",
+        "amount": 191,
+        "url": "https://www.booking.com/threestars/city/dk/copenhagen.html"
+      },
+      "Apartment": {
+        "currency": "USD",
+        "amount": 467,
+        "url": "https://www.booking.com/apartments/city/dk/copenhagen.html"
+      },
+      "Guesthouse": {
+        "currency": "USD",
+        "amount": 115,
+        "url": "https://www.booking.com/guest-house/city/dk/copenhagen.html"
+      },
+      "low": {
+        "amount": 21,
+        "currency": "USD",
+        "url": "https://www.hostelz.com/hostels/Denmark/Copenhagen/cheapest-hostels"
+      },
+      "Premium": {
+        "currency": "USD",
+        "amount": 219,
+        "url": "https://www.booking.com/threestars/city/dk/copenhagen.html"
+      }
+    }
+  },
+  "routes": {
+    "skopje|Prague, Czechia": {
+      "Bus": {
+        "amount": 96.21,
+        "currency": "USD",
+        "url": "https://www.flixbus.com/bus-routes/bus-skopje-prague",
+        "minutes": 1295
+      }
+    },
+    "skopje|Innsbruck, Austria": {
+      "Flight": {
+        "amount": 178,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/inn/skopje-to-innsbruck.html"
+      }
+    },
+    "skopje|Rio de Janeiro, Brazil": {
+      "Flight": {
+        "amount": 935,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/gig/skopje-to-rio-de-janeiro-internacional.html"
+      }
+    },
+    "skopje|Sydney, Australia": {
+      "Flight": {
+        "amount": 1010,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/syd/skopje-to-sydney.html"
+      }
+    },
+    "skopje|Sofia, Bulgaria": {
+      "Bus": {
+        "amount": 31.81,
+        "currency": "USD",
+        "url": "https://www.flixbus.com/bus-routes/bus-skopje-sofia",
+        "minutes": 280
+      }
+    },
+    "skopje|Ohrid, North Macedonia": {
+      "Bus": {
+        "amount": 17.89,
+        "currency": "USD",
+        "url": "https://www.flixbus.com/bus-routes/bus-skopje-ohrid",
+        "minutes": 200
+      }
+    },
+    "skopje|Berlin, Germany": {
+      "Flight": {
+        "amount": 42,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/ber/skopje-to-berlin-brandenburg.html"
+      }
+    },
+    "skopje|Vienna, Austria": {
+      "Bus": {
+        "amount": 79.77,
+        "currency": "USD",
+        "url": "https://www.flixbus.com/bus-routes/bus-skopje-vienna",
+        "minutes": 925
+      }
+    },
+    "skopje|Madrid, Spain": {
+      "Flight": {
+        "amount": 42,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/mad/skopje-to-madrid.html"
+      }
+    },
+    "skopje|Amsterdam, Netherlands": {
+      "Flight": {
+        "amount": 128,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/ams/skopje-to-amsterdam-schiphol.html"
+      }
+    },
+    "skopje|Budapest, Hungary": {
+      "Flight": {
+        "amount": 26,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/bud/skopje-to-budapest.html"
+      },
+      "Bus": {
+        "amount": 59.94,
+        "currency": "USD",
+        "url": "https://www.flixbus.com/bus-routes/bus-skopje-budapest",
+        "minutes": 841
+      }
+    },
+    "skopje|Florence, Italy": {
+      "Flight": {
+        "amount": 136,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/flr/skopje-to-florence.html"
+      }
+    },
+    "skopje|Copenhagen, Denmark": {
+      "Flight": {
+        "amount": 78,
+        "currency": "GBP",
+        "url": "https://www.skyscanner.net/routes/skp/cph/skopje-to-copenhagen.html"
+      }
+    },
+    "london|Paris, France": {
+      "Train": {
+        "amount": 53,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/london-to-paris",
+        "minutes": 148
+      }
+    },
+    "paris|London, United Kingdom": {
+      "Train": {
+        "amount": 49.5,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/train-times/paris-to-london",
+        "minutes": 163
+      }
+    },
+    "amsterdam|Paris, France": {
+      "Train": {
+        "amount": 86.97,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/amsterdam-to-paris-gare-de-lest",
+        "minutes": 266
+      }
+    },
+    "paris|Amsterdam, Netherlands": {
+      "Train": {
+        "amount": 30.74,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/train-times/paris-to-amsterdam",
+        "minutes": 246
+      }
+    },
+    "prague|Berlin, Germany": {
+      "Train": {
+        "amount": 25.88,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/train-times/prague-to-berlin-sudkreuz",
+        "minutes": 297
+      }
+    },
+    "vienna|Budapest, Hungary": {
+      "Train": {
+        "amount": 7.9,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/train-times/vienna-to-budapest",
+        "minutes": 156
+      }
+    },
+    "prague|Vienna, Austria": {
+      "Train": {
+        "amount": 11.29,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/prague-to-vienna",
+        "minutes": 257
+      }
+    },
+    "vienna|Prague, Czechia": {
+      "Train": {
+        "amount": 11.32,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/vienna-to-prague",
+        "minutes": 270
+      }
+    },
+    "rome|Milan, Italy": {
+      "Train": {
+        "amount": 13.17,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/train-times/rome-to-milan",
+        "minutes": 209
+      }
+    },
+    "milan|Rome, Italy": {
+      "Train": {
+        "amount": 16.86,
+        "currency": "USD",
+        "url": "https://www.thetrainline.com/en-us/train-times/milan-to-rome",
+        "minutes": 202
+      }
+    },
+    "rome|Florence, Italy": {
+      "Train": {
+        "amount": 12.31,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/rome-to-florence",
+        "minutes": 99
+      }
+    },
+    "florence|Rome, Italy": {
+      "Train": {
+        "amount": 12.3,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/florence-to-rome",
+        "minutes": 97
+      }
+    },
+    "madrid|Barcelona, Spain": {
+      "Train": {
+        "amount": 16.68,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/madrid-to-barcelona",
+        "minutes": 197
+      }
+    },
+    "barcelona|Madrid, Spain": {
+      "Train": {
+        "amount": 16.68,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/barcelona-to-madrid",
+        "minutes": 195
+      }
+    },
+    "milan|Venice, Italy": {
+      "Train": {
+        "amount": 13.1,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/milan-to-venice",
+        "minutes": 184
+      }
+    },
+    "venice|Milan, Italy": {
+      "Train": {
+        "amount": 13.08,
+        "currency": "GBP",
+        "url": "https://www.thetrainline.com/en/train-times/venice-to-milan",
+        "minutes": 174
+      }
+    }
+  },
+  "coords": {
+    "rome": [
+      41.895,
+      12.482
+    ],
+    "barcelona": [
+      41.387,
+      2.17
+    ],
+    "prague": [
+      50.087,
+      14.421
+    ],
+    "innsbruck": [
+      47.268,
+      11.394
+    ],
+    "ubud": [
+      -8.507,
+      115.263
+    ],
+    "hurghada": [
+      27.222,
+      33.839
+    ],
+    "new york": [
+      40.758,
+      -73.985
+    ],
+    "rio de janeiro": [
+      -22.977,
+      -43.19
+    ],
+    "sydney": [
+      -33.862,
+      151.21
+    ],
+    "kyoto": [
+      35.005,
+      135.768
+    ],
+    "lisbon": [
+      38.713,
+      -9.139
+    ],
+    "cape town": [
+      -33.925,
+      18.424
+    ],
+    "nice": [
+      43.697,
+      7.27
+    ],
+    "sofia": [
+      42.6977,
+      23.3219
+    ],
+    "ohrid": [
+      41.112,
+      20.799
+    ],
+    "athens": [
+      37.9838,
+      23.7275
+    ],
+    "paris": [
+      48.8566,
+      2.3522
+    ],
+    "london": [
+      51.5074,
+      -0.1278
+    ],
+    "berlin": [
+      52.52,
+      13.405
+    ],
+    "vienna": [
+      48.2082,
+      16.3738
+    ],
+    "madrid": [
+      40.4168,
+      -3.7038
+    ],
+    "amsterdam": [
+      52.373,
+      4.893
+    ],
+    "budapest": [
+      47.4979,
+      19.0402
+    ],
+    "istanbul": [
+      41.0082,
+      28.9784
+    ],
+    "porto": [
+      41.1496,
+      -8.611
+    ],
+    "milan": [
+      45.4642,
+      9.19
+    ],
+    "venice": [
+      45.437,
+      12.335
+    ],
+    "florence": [
+      43.7696,
+      11.2558
+    ],
+    "dubrovnik": [
+      42.641,
+      18.109
+    ],
+    "krakow": [
+      50.0614,
+      19.9366
+    ],
+    "copenhagen": [
+      55.6761,
+      12.5683
+    ]
+  }
+}

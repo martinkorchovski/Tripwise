@@ -1,0 +1,157 @@
+{
+  "Rome, Italy": {
+    "currency": "EUR",
+    "amount": 53,
+    "url": "https://www.hostelz.com/hostels/Italy/Rome"
+  },
+  "Barcelona, Spain": {
+    "currency": "EUR",
+    "amount": 48,
+    "url": "https://www.hostelz.com/hostels/Spain/Barcelona"
+  },
+  "Prague, Czechia": {
+    "currency": "USD",
+    "amount": 37,
+    "url": "https://www.hostelz.com/hostels/Czech-Republic/Prague"
+  },
+  "Innsbruck, Austria": {
+    "currency": "EUR",
+    "amount": 59,
+    "url": "https://www.hostelz.com/hostels/Austria/Innsbruck"
+  },
+  "Ubud, Indonesia": {
+    "currency": "USD",
+    "amount": 13,
+    "url": "https://www.hostelz.com/hostels/Indonesia/Ubud"
+  },
+  "Hurghada, Egypt": {
+    "currency": "USD",
+    "amount": 14,
+    "url": "https://www.hostelz.com/hostels-in-hurghada-with-private-rooms"
+  },
+  "New York, United States": {
+    "currency": "USD",
+    "amount": 77,
+    "url": "https://www.hostelz.com/hostels/USA/New-York/New-York-City"
+  },
+  "Rio de Janeiro, Brazil": {
+    "currency": "USD",
+    "amount": 35,
+    "url": "https://www.hostelz.com/hostels-in-rio-de-janeiro-with-private-rooms"
+  },
+  "Sydney, Australia": {
+    "currency": "USD",
+    "amount": 49,
+    "url": "https://www.hostelz.com/cheapest-hostels-in-sydney"
+  },
+  "Kyoto, Japan": {
+    "currency": "USD",
+    "amount": 35,
+    "url": "https://www.hostelz.com/cheapest-hostels-in-kyoto"
+  },
+  "Lisbon, Portugal": {
+    "currency": "EUR",
+    "amount": 31,
+    "url": "https://www.hostelz.com/hostels/Portugal/Lisbon"
+  },
+  "Cape Town, South Africa": {
+    "currency": "USD",
+    "amount": 26,
+    "url": "https://www.hostelz.com/hostels/South-Africa/Cape-Town"
+  },
+  "Nice, France": {
+    "currency": "USD",
+    "amount": 45,
+    "url": "https://www.hostelz.com/best-hostels-nice"
+  },
+  "Sofia, Bulgaria": {
+    "currency": "USD",
+    "amount": 25,
+    "url": "https://www.hostelz.com/best-hostels-sofia"
+  },
+  "Ohrid, North Macedonia": {
+    "currency": "USD",
+    "amount": 15,
+    "url": "https://www.hostelz.com/hostels-in-ohrid-with-private-rooms"
+  },
+  "Athens, Greece": {
+    "currency": "EUR",
+    "amount": 26,
+    "url": "https://www.hostelz.com/hostels/Greece/Athens"
+  },
+  "Paris, France": {
+    "amount": 50,
+    "currency": "EUR",
+    "url": "https://www.hostelz.com/hostels/France/Paris"
+  },
+  "London, United Kingdom": {
+    "amount": 34,
+    "currency": "GBP",
+    "url": "https://www.hostelz.com/hostels/England/London"
+  },
+  "Berlin, Germany": {
+    "amount": 35,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/best-hostels-berlin"
+  },
+  "Vienna, Austria": {
+    "amount": 39,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/hostels-in-vienna-with-private-rooms"
+  },
+  "Madrid, Spain": {
+    "amount": 41,
+    "currency": "EUR",
+    "url": "https://www.hostelz.com/hostels/Spain/Madrid"
+  },
+  "Amsterdam, Netherlands": {
+    "amount": 47,
+    "currency": "EUR",
+    "url": "https://www.hostelz.com/hostels/Netherlands/Amsterdam"
+  },
+  "Budapest, Hungary": {
+    "amount": 33,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/hostels/Hungary/Budapest"
+  },
+  "Istanbul, Türkiye": {
+    "amount": 22,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/best-hostels-istanbul"
+  },
+  "Porto, Portugal": {
+    "amount": 30,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/hostels-in-porto-with-private-rooms"
+  },
+  "Milan, Italy": {
+    "amount": 45,
+    "currency": "EUR",
+    "url": "https://www.hostelz.com/hostels/Italy/Milan"
+  },
+  "Venice, Italy": {
+    "amount": 55,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/cheapest-hostels-in-venice"
+  },
+  "Florence, Italy": {
+    "amount": 42,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/best-hostels-florence"
+  },
+  "Dubrovnik, Croatia": {
+    "amount": 50,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/best-hostels-in-dubrovnik-for-solo-female-travelers"
+  },
+  "Krakow, Poland": {
+    "amount": 26,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/best-hostels-in-krakow-for-solo-female-travelers"
+  },
+  "Copenhagen, Denmark": {
+    "amount": 40,
+    "currency": "USD",
+    "url": "https://www.hostelz.com/hostels/Denmark/Copenhagen"
+  }
+}

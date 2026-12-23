@@ -6,7 +6,7 @@ Use the local profile on a connected development machine with dependencies insta
 
 ## A seven-minute walkthrough
 
-1. **Discovery.** Open the homepage. Browse editorial picks, open Inspiration, and explain that the catalogue contains 16 example destinations across six continents. Prices, ratings and recommended months are teaching examples.
+1. **Discovery.** Open the homepage. Browse editorial picks, open Inspiration, and explain that the catalogue contains 31 example destinations across six continents. Prices, ratings and recommended months are teaching examples.
 2. **Preferences.** Choose Plan a trip. Enter Skopje, leave Destination blank for Anywhere and select dates six days apart next April, two travellers and EUR 1,500. Choose Beach holiday, Beaches and History interests, Warm climate, Balanced pace, walking, Any transport and Hotel. Leave the wizard briefly and resume its draft from the homepage. Drafts belong to this browser tab.
 3. **Recommendations.** Read the match reasons. Compare Hurghada with Barcelona or another visible match, inspect costs and sort by journey time. Explain why a high match is not a booking guarantee. Clear filters before comparing if necessary.
 4. **Transport and stay.** Select Choose destination. Compare journey times and fares under Transport, then open Stay. Choose a different transport mode and a guesthouse. Observe the new group estimate, nightly price, reserve and remaining balance. Open Budget to review category shares and adjust extras or reserve. If enabled, show the source date of the currency rate or explicitly identify the demo rate.

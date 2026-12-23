@@ -1,0 +1,219 @@
+{
+  "Rome": {
+    "Colosseum": "Walk around the outer arches before exploring the seating tiers. Check timed entry in advance.",
+    "Pantheon": "Look up at the open oculus and trace the pattern of recessed panels in the dome.",
+    "Trevi Fountain": "Look for the two contrasting sea horses below the central figure. Check current access rules.",
+    "Villa Borghese": "Take a shaded walk towards the lake. Gallery admission is separate.",
+    "Capitoline Museums": "Start with the ancient sculpture collection and look for views over the Forum.",
+    "Campo de Fiori": "Browse the square and nearby bakery lanes. Go earlier if you want market stalls.",
+    "Spanish Steps": "Climb towards Trinità dei Monti and turn back for a view down Via dei Condotti.",
+    "Piazza Navona": "Walk the long outline of the ancient stadium and compare the three fountains."
+  },
+  "Barcelona": {
+    "Sagrada Familia": "Compare the sculpted Nativity and Passion façades. Check timed tickets for the interior.",
+    "La Boqueria": "Pick one unfamiliar ingredient to try and explore the stalls beyond the entrance.",
+    "Barceloneta Beach": "Walk the promenade towards the harbour or leave time for a beach break.",
+    "Park Guell": "Follow the mosaic details from the dragon staircase to the terrace. Check entry slots.",
+    "Casa Batllo": "Look for the mask-like balconies and the curved roof from across the street.",
+    "Picasso Museum": "Follow the early sketches before comparing the variations on Las Meninas."
+  },
+  "Prague": {
+    "Charles Bridge": "Cross towards Kampa and look below the parapet for Bruncvík on his pier.",
+    "Old Town Square": "Find the astronomical clock and compare the two towers of Týn Church.",
+    "Prague Castle": "Start in the courtyards and choose which interiors to visit. Check the ticket circuit.",
+    "Letna Park": "Follow the ridge for views of the bridges along the Vltava.",
+    "National Museum": "Choose a gallery before you arrive and leave time for the grand staircase."
+  },
+  "Innsbruck": {
+    "Golden Roof": "Look up at the copper tiles and painted details from the old town square.",
+    "Bergisel Ski Jump": "See the sweep of the ski jump against the mountains. Check tower access before going.",
+    "Hofgarten": "Take a quiet loop through the garden paths near the palace.",
+    "Hofburg": "Explore the formal rooms and look for portraits in the Giants’ Hall."
+  },
+  "Ubud": {
+    "Monkey Forest": "Follow the forest paths and observe the macaques from a distance. Follow staff guidance.",
+    "Ubud Palace": "Study the carved gateways and stay within the public courtyards.",
+    "Campuhan Ridge": "Walk the open ridge in cooler daylight and turn back when ready.",
+    "Ubud Art Market": "Compare woven bags and textiles across stalls before buying.",
+    "Blanco Museum": "Explore the paintings and leave time for the garden setting."
+  },
+  "Hurghada": {
+    "Hurghada Marina": "Walk the waterfront past the boats and find a spot for sunset.",
+    "Al Mina Mosque": "View the minarets from the waterfront. Check visitor access and dress guidance before entering.",
+    "Old Vic Beach": "Check beach access and day fees before planning a swim.",
+    "El Sakala Square": "Use the square as a starting point for a walk along the surrounding shopping streets."
+  },
+  "New York": {
+    "Central Park": "Pick a short loop linking Bethesda Terrace and the lake.",
+    "MoMA": "Choose a few galleries by artist or period. Check which works are on view.",
+    "Times Square": "See the illuminated signs from the pedestrian plazas and explore the theatre district.",
+    "Bryant Park": "Pause by the lawn and walk towards the library façade.",
+    "Empire State Building": "Check visibility and timed entry before paying for an observation deck."
+  },
+  "Rio de Janeiro": {
+    "Copacabana Beach": "Follow the wave-pattern promenade and take in the curve of the bay.",
+    "Copacabana Fort": "Explore the coastal fortifications and look back along Copacabana.",
+    "Arpoador": "Watch the waves from the shore and look west along Ipanema.",
+    "Ipanema Beach": "Walk the beachfront with views towards the Two Brothers peaks."
+  },
+  "Sydney": {
+    "Opera House": "Circle the building for changing views of the sails and harbour. Tours are separate.",
+    "Royal Botanic Garden": "Walk the waterfront paths towards Mrs Macquarie’s Chair for a harbour panorama.",
+    "The Rocks": "Explore the sandstone lanes and old warehouses near the quay.",
+    "Museum of Contemporary Art": "Choose an exhibition and look for Australian contemporary artists."
+  },
+  "Kyoto": {
+    "Nishiki Market": "Look for Kyoto vegetables and yuba. Ask vendors where to eat your purchases.",
+    "Yasaka Shrine": "Walk through the west gate and look for the lanterns around the dance stage.",
+    "Maruyama Park": "Follow the paths around the pond and pause under the trees.",
+    "Kiyomizu-dera": "Explore the hillside approach and take in the view from the wooden stage.",
+    "Kyoto National Museum": "Check the exhibition calendar before choosing a gallery of Japanese art."
+  },
+  "Lisbon": {
+    "Commerce Square": "Walk from the triumphal arch towards the river steps for a wide Tagus view.",
+    "Santa Justa Lift": "See the ironwork from below. Check lift service before joining a queue.",
+    "Lisbon Cathedral": "Compare the fortress-like towers with the rose window above the entrance.",
+    "Time Out Market": "Compare local dishes across the counters before choosing a shared meal.",
+    "Sao Jorge Castle": "Follow the ramparts for rooftop views and allow time for the uphill approach."
+  },
+  "Cape Town": {
+    "Company Gardens": "Walk the tree-lined avenue and look for the historic buildings along its edge.",
+    "District Six Museum": "Follow residents’ stories through the maps and photographs of the neighbourhood.",
+    "Greenmarket Square": "Browse the craft stalls and look up at the surrounding façades.",
+    "Castle of Good Hope": "Walk the courtyards and explore the shape of the bastions.",
+    "Table Mountain lower cable station": "Check weather, queues and cableway status. This stop covers the lower station only."
+  },
+  "Nice": {
+    "Castle Hill": "Climb to the viewpoints above the old town for the sweep of the bay.",
+    "Cours Saleya": "Browse flowers or produce depending on the market day. Check the schedule first.",
+    "Plage Beau Rivage": "Walk the pebble shoreline. Check charges before using private loungers.",
+    "Place Massena": "Look for the figure sculptures above the square and the patterned paving.",
+    "Matisse Museum": "Explore Matisse’s use of colour and shape in the Cimiez setting."
+  },
+  "Sofia": {
+    "Alexander Nevsky Cathedral": "Circle the gold domes and check access before stepping inside during services.",
+    "Ivan Vazov National Theatre": "View the theatre façade from the City Garden. Performances need separate tickets.",
+    "Ancient Serdica": "Trace the old street layout among the ruins near the modern metro station.",
+    "Borisova Gradina": "Follow a tree-lined path towards the lake for a quieter break.",
+    "Central Market Hall": "Look for the clock and arched entrance before browsing inside."
+  },
+  "Ohrid": {
+    "Saint John at Kaneo": "Walk to the lakeside church for views across the water. Allow for uneven paths.",
+    "Plaosnik": "Explore the archaeological area around the church and check visitor boundaries.",
+    "Samuel Fortress": "Follow the fortress walls for views over the old town and lake.",
+    "Ancient Theatre of Ohrid": "Study the stone seating and imagine the stage against the hillside.",
+    "Potpesh Beach": "Take a lakeside break and check the path back before dusk."
+  },
+  "Athens": {
+    "Acropolis of Athens": "Follow the ascent to the Parthenon and look across the city. Check entry slots.",
+    "Acropolis Museum": "Start with the archaeological remains and finish with the Parthenon Gallery.",
+    "National Garden": "Take a shaded loop past the ponds near Syntagma.",
+    "Varvakios Central Market": "Browse the produce and spice streets around the central food market.",
+    "Monastiraki Square": "Compare the historic buildings around the square before exploring the market lanes."
+  },
+  "Paris": {
+    "Notre-Dame riverside walk": "Follow the Seine for changing views of the cathedral and its flying buttresses.",
+    "Place des Vosges": "Walk beneath the arcades and pause in the central garden.",
+    "Louvre pyramid courtyard": "Frame the glass pyramid against the palace façades. Museum entry is separate.",
+    "Tuileries Garden": "Walk between the ponds and look for sculptures along the main axis.",
+    "Eiffel Tower views from Trocadéro": "Use the terraces to frame the tower across the river. No tower entry is included."
+  },
+  "London": {
+    "Westminster Bridge views": "Walk across for views of the Palace of Westminster and the clock tower.",
+    "St James's Park": "Cross the Blue Bridge for views along the lake.",
+    "Trafalgar Square": "Look for the lions and the changing artwork on the Fourth Plinth.",
+    "Covent Garden piazza": "Browse the covered market and pause for street performances if running.",
+    "South Bank riverside walk": "Follow the Thames path and compare the skyline from the pedestrian bridges."
+  },
+  "Berlin": {
+    "Brandenburg Gate": "View the Quadriga from Pariser Platz and walk beneath the columns.",
+    "Reichstag exterior": "See the glass dome from the lawn. Check registration separately for interior visits.",
+    "Tiergarten walk": "Choose a short woodland loop around the paths near the Victory Column.",
+    "Museum Island riverside": "Follow the Spree past the museums and look for reflections from a bridge.",
+    "Gendarmenmarkt": "Compare the two domed buildings either side of the concert hall."
+  },
+  "Vienna": {
+    "Stephansplatz": "Trace the tiled roof of St Stephen’s Cathedral from the square.",
+    "Hofburg exterior at Michaelerplatz": "Look for the curved palace entrance and exposed ruins in the square.",
+    "Volksgarten": "Follow the formal garden paths towards the Theseus Temple.",
+    "MuseumsQuartier courtyard": "Explore the courtyards and choose a spot to pause between museums.",
+    "Naschmarkt street walk": "Walk the stall-lined street and compare snacks before buying."
+  },
+  "Madrid": {
+    "Plaza Mayor": "Enter through an arch and look for the painted façade of Casa de la Panadería.",
+    "Puerta del Sol": "Find the kilometre zero marker and the bear sculpture.",
+    "Retiro Park lake walk": "Circle the boating lake and pause by the colonnade.",
+    "Palace views from Plaza de Oriente": "Walk the gardens between the theatre and the Royal Palace.",
+    "Barrio de las Letras walk": "Look for literary quotations set into the paving along Calle de las Huertas."
+  },
+  "Amsterdam": {
+    "Dam Square": "Compare the palace façade with the Nieuwe Kerk from the square.",
+    "Jordaan canal walk": "Follow a quiet canal and cross a bridge for views of narrow houses.",
+    "Nine Streets window shopping": "Browse the independent shop windows between canal crossings.",
+    "Vondelpark": "Pick a short loop beside the ponds and lawns.",
+    "Museumplein": "Walk the open square for views of the Rijksmuseum. Galleries require separate entry."
+  },
+  "Budapest": {
+    "Chain Bridge walk": "Cross the Danube on foot and compare the Buda and Pest skylines.",
+    "Castle District streets": "Explore the cobbled lanes and pause at overlooks towards Pest.",
+    "Parliament views from Batthyány Square": "Frame Parliament across the Danube from the riverside path.",
+    "Margaret Island gardens": "Choose a garden loop and check the distance back to your bridge.",
+    "Andrássy Avenue walk": "Look for ornate balconies and the opera house along the avenue."
+  },
+  "Istanbul": {
+    "Hippodrome of Constantinople": "Find the obelisks and the Serpent Column along the old racecourse.",
+    "Hagia Sophia exterior": "View the layered domes from the square. Check access separately for a visit inside.",
+    "Gülhane Park": "Follow the shaded paths towards the end of the historic palace grounds.",
+    "Galata Bridge walk": "Watch ferries cross the Golden Horn from the pedestrian walkway.",
+    "Spice Bazaar lanes": "Compare spice displays and tea blends in the market lanes."
+  },
+  "Porto": {
+    "Ribeira waterfront": "Walk past the riverfront houses and look across to the cellars of Gaia.",
+    "Dom Luís I Bridge walk": "Choose a pedestrian deck for views along the Douro. The upper level carries trams.",
+    "Carmo church tiled facade": "View the blue and white tile panel from the side street.",
+    "Crystal Palace gardens": "Follow the terraces towards viewpoints over the Douro.",
+    "Bolhão market district": "Browse produce stalls during market hours or explore the surrounding food shops."
+  },
+  "Milan": {
+    "Piazza del Duomo": "Look for the spires above the cathedral entrance. Rooftop tickets are separate.",
+    "Galleria Vittorio Emanuele II": "Stand beneath the glass dome and examine the mosaics underfoot.",
+    "Brera district walk": "Browse the galleries and side streets around the art academy.",
+    "Sforza Castle exterior": "Follow the moat and towers towards the park entrance.",
+    "Parco Sempione": "Take a gentle walk towards the Arch of Peace."
+  },
+  "Venice": {
+    "Rialto Bridge": "Cross the bridge for a view down the Grand Canal and explore the market side.",
+    "St Mark's Square": "Study the basilica mosaics from the square and walk towards the lagoon.",
+    "Fondamenta delle Zattere": "Walk the broad waterfront facing Giudecca and pause for a canal view.",
+    "Cannaregio canal walk": "Follow quieter canals and look for small bridges away from the main route.",
+    "Campo Santa Margherita": "Take a café break and watch daily life around the square."
+  },
+  "Florence": {
+    "Piazza del Duomo": "Walk around the cathedral to compare the marble patterns and the dome.",
+    "Piazza della Signoria sculptures": "Look for the outdoor sculptures under the Loggia dei Lanzi.",
+    "Ponte Vecchio": "Pause in the middle for views along the Arno between the shops.",
+    "Piazzale Michelangelo viewpoint": "Allow for the uphill walk and look for the cathedral above the skyline.",
+    "Oltrarno artisan streets": "Explore workshop windows around Santo Spirito and check before photographing interiors."
+  },
+  "Dubrovnik": {
+    "Pile Gate": "Look for the drawbridge approach and the statue above the gate.",
+    "Stradun walk": "Follow the polished stone street and explore a side lane at either end.",
+    "Old Harbour promenade": "Walk past the harbour boats towards the breakwater views.",
+    "Banje public beach": "Look back at the city walls from the shore. Check fees for private facilities.",
+    "Jesuit Stairs": "Follow the baroque staircase towards the church and look back over the square."
+  },
+  "Krakow": {
+    "Main Market Square": "Walk around the Cloth Hall and listen for the trumpet call from St Mary’s.",
+    "Planty Park walk": "Follow a section of the green belt around the old town.",
+    "Wawel riverside walk": "Walk beside the Vistula below the castle and look for the dragon sculpture.",
+    "Kazimierz street art walk": "Look for murals around the side streets. Street art changes over time.",
+    "Plac Nowy food stalls": "Look for zapiekanka stalls around the central market building."
+  },
+  "Copenhagen": {
+    "Nyhavn waterfront": "Walk opposite the colourful houses for views across the boats and canal.",
+    "King's Garden": "Follow the garden paths around Rosenborg Castle. Interior entry is separate.",
+    "Amalienborg Palace Square": "Compare the four palace façades from the square and look towards the Marble Church.",
+    "Strøget pedestrian walk": "Browse the pedestrian shopping street and duck into the smaller squares.",
+    "Little Mermaid promenade": "Follow the harbour promenade to the sculpture and look back towards the waterfront."
+  }
+}

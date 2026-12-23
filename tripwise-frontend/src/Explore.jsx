@@ -1,3 +1,6 @@
+import {VisitNote} from './VisitGuide'
+import Shortlist from './Shortlist'
+import {duration} from './compare'
 import {Save} from './Workspace'
 import {Workspace} from './context'
 import {modes,lodging,labelsFor,interestMap} from './catalog'
@@ -86,7 +89,7 @@ export function Details({match:m,sights,p,choose,save,edit,adjust,review,stayFir
     </div></div>
     <details onToggle={e=>expand(e.currentTarget.open)}><summary>Map, weather & nearby sights</summary>{nearby&&<div className="split"><MapView city={d} stops={sights}/>{!m.local&&<Forecast key={d.id} city={d} date={p.startDate}/>}</div>}
     <h2>Places to explore</h2><div className="grid">{sights.map((a,i)=><article className="panel" key={a.id}>
-      <b>{i+1}. {a.name}</b><p>{a.category} · {a.durationMinutes} min · {cash(a.price*s.exchange.value)} each</p><Save kind="sights" place={a}/>
+      <b>{i+1}. {a.name}</b><VisitNote city={d} place={a}/><p>{a.category.toLowerCase()} · {a.durationMinutes} min · {cash(a.price*s.exchange.value)} each</p><Save kind="sights" place={a}/>
     </article>)}</div>
     </details><h2>More in {d.continent}</h2>
     {cities.filter(c=>c.id!==d.id&&c.continent===d.continent).map(c=><a className="chip" key={c.id} href={'#city/'+c.id}>{c.name} ↗</a>)}
@@ -99,8 +102,9 @@ export default function Explore({matches,p,open,intent}) {
   const [draft,change]=useState(p)
   const local=matches.some(m=>m.local)
   const drawer=useRef(null)
-  const key='tw:explore'
-  const [stored]=useState(()=>loadSession(key,{}))
+  // A fresh catalogue link gets a fresh history entry. Back restores that entry's filters.
+  const all=intent==='all'
+  const [stored]=useState(()=>all?(history.state?.catalogue??{}):loadSession('tw:explore',{}))
   const [q,query]=useState(typeof stored.q==='string'?stored.q:'')
   const [sort,order]=useState(stored.sort||'Recommended'),[within,limit]=useState(!!stored.within)
   const [compare,pick]=useState(Array.isArray(stored.compare)?stored.compare.filter(id=>matches.some(m=>m.destination.id===id)):[])
@@ -110,14 +114,18 @@ export default function Explore({matches,p,open,intent}) {
   const [map,view]=useState(!!stored.map),[count,more]=useState(Number(stored.count)||6)
   useEffect(()=>{
     const restore=loadSession('tw:back',null)
-    if(restore?.page===location.hash)window.scrollTo(0,restore.y)
+    if(restore?.page===location.hash&&(!all||history.state?.catalogue))window.scrollTo(0,restore.y)
     keepSession('tw:back',null)
     const page=location.hash
     const track=()=>{if(location.hash===page)keepSession('tw:position',{page,y:window.scrollY})}
     window.addEventListener('scroll',track,{passive:true})
     return ()=>window.removeEventListener('scroll',track)
-  },[])
-  useEffect(()=>keepSession(key,{q,sort,within,compare,only,filters,map,count}),[q,sort,within,compare,only,filters,map,count])
+  },[all])
+  useEffect(()=>{
+    const filtersState={q,sort,within,compare,only,filters,map,count}
+    if(!all)keepSession('tw:explore',filtersState)
+    else if(location.hash==='#explore/all')history.replaceState({...history.state,catalogue:filtersState},'')
+  },[all,q,sort,within,compare,only,filters,map,count])
   function reset(){
     set({});query('');order('Recommended');limit(false);change(p);show(false);pick([]);more(6)
   }
@@ -178,12 +186,8 @@ export default function Explore({matches,p,open,intent}) {
     {map&&results.length>0&&<MapView locations={locations} onSelect={open}/>}
     {matches.length>0&&matches.every(m=>m.plan.summary.remaining<0)&&<p className="warn">All estimates exceed your budget. Try fewer days, a hostel or another departure.</p>}
     {!results.length&&<p>No matches. <button className="link" onClick={reset}>Clear filters</button> or <a href="#plan">adjust your preferences</a>.</p>}
-    {only&&<div className="compareTable"><table><thead><tr><th>Estimated trip total</th>{results.map(m=><th key={m.destination.id}>{m.destination.name}</th>)}</tr></thead>
-      <tbody>{['Journey','Stay','Food','Tickets','Total','Remaining'].map(k=><tr key={k}><th>{k}</th>{results.map(m=>{
-        const s=m.plan.summary
-        return <td key={m.destination.id}>{{Journey:cash(s.journey.total),Stay:cash(s.stay.total),Food:cash(s.costs.Food),Tickets:m.local?'Excluded':cash(s.costs.Tickets),Total:cash(s.total),Remaining:cash(s.remaining)}[k]}</td>
-      })}</tr>)}</tbody></table></div>}
-    <div className="resultsGrid">{results.slice(0,only?results.length:count).map(match=>{
+    {only&&<Shortlist {...{results,cash,open,intent}}/>}
+    <div className="resultsGrid">{results.slice(0,only||all?results.length:count).map(match=>{
       const {destination:d,plan}=match
       const s=plan.summary,selected=compare.includes(d.id)
       return <article className="destination" key={d.id}>
@@ -191,12 +195,13 @@ export default function Explore({matches,p,open,intent}) {
         <Save place={d}/><section>
         <h2>{d.name} <small>{d.country}</small></h2>
         <p className="matchReason">{matchReason(match)}</p>
+        <small>{s.journey.name}{s.journey.minutes>0?' · ~'+duration(s.journey.minutes)+' outbound':''}{p.days>1&&' · '+s.stay.name}</small>
         <strong>{cash(s.total)} estimated for {travellers(p.travellers)}</strong>
         <span className={s.remaining<0?'overrun':'eyebrow'}>{cash(Math.abs(s.remaining))} {s.remaining<0?'over budget':'left in budget'}</span>
         <div className="actions"><button onClick={()=>open(d.id)}>{intent==='stays'?'Compare stays':intent==='transport'?'Compare transport':'Choose destination'}</button>
         <button className="link" aria-pressed={selected} onClick={()=>{pick(selected?compare.filter(i=>i!==d.id):[...compare,d.id]);if(selected)show(false)}}>{selected?'Selected':'Compare'}</button></div>
       </section></article>
     })}</div>
-    {!only&&count<results.length&&<button onClick={()=>more(count+6)}>Show more destinations ({results.length-count} left)</button>}</section>
+    {!only&&!all&&count<results.length&&<button onClick={()=>more(count+6)}>Show more destinations ({results.length-count} left)</button>}</section>
   </>
 }

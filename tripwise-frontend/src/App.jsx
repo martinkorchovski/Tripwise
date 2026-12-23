@@ -145,10 +145,10 @@ export default function App() {
     if(['explore','city'].includes(section)&&(p.startDate<today||!p.startDate||!p.departure.trim()||!(p.days>=1&&p.days<=14)||!(p.travellers>=1)||!(p.budget>0))){
       go('plan');return
     }
-    if(section==='explore'&&search===p&&matches.length)return
+    if(section==='explore'&&search===p&&matches.length&&!search.destinationId)return
     if(section==='explore') run(async()=>{
       results([])
-      const query=page==='explore/plan'?{...p,destinationId:null}:p
+      const query=p.destinationId!=null?{...p,destinationId:null}:p
       let data
       if(catalog!=='ready'){
         const selected=resolveCity(query.destinationId,cities)
@@ -255,10 +255,6 @@ export default function App() {
     else go('explore/plan')
   }
   const form={p,set,cities,categories,submit:generate}
-  function openExplore(){
-    leaveEditor()
-    if(p.destinationId)discover({...p,destinationId:null})
-  }
   function currency(code){
     const next=convert(p,code,provider?.rates)
     if(validPlan(next)&&!editId&&hasChanges(next,initial,provider?.rates))storeDraft(user,next,1)
@@ -291,7 +287,11 @@ export default function App() {
     editing(null)
     expand(false)
   }
-  const planHere=city=>{editing(null);set({...p,destinationId:city.id});go('plan')}
+  const planHere=(city,direct=false)=>{
+    editing(null);set({...p,destinationId:city.id})
+    if(direct)startCity(city.id,page||'home')
+    else go('plan')
+  }
   const retry=()=>{results([]);run(reload)}
   function discover(data){
     results([]);set(data);refresh(i=>i+1)
@@ -305,7 +305,7 @@ export default function App() {
       <a className="logo" href="#home" onClick={leaveEditor}><img src="/compass.svg" width="36" alt=""/>TripWise</a>
       <button className="chip mobile" aria-controls="navigation" aria-expanded={menu} onClick={()=>expand(!menu)}>{menu?'Close':'Menu'}</button>
       <div id="navigation" className={'navlinks '+(menu?'open':'')}>
-        <a aria-current={!planning&&['city','explore'].includes(section)?'page':undefined} href="#explore" onClick={openExplore}>Explore</a>
+        <a aria-current={!planning&&['city','explore'].includes(section)?'page':undefined} href="#explore" onClick={leaveEditor}>Explore</a>
         <a aria-current={planning?'page':undefined} href="#plan" onClick={()=>{expand(false)}}>Plan a trip</a>
         <a aria-current={section==='inspiration'?'page':undefined} href="#inspiration">Inspiration</a>
         <a aria-current={['trip','trips'].includes(section)?'page':undefined} href="#trips">My trips</a>
@@ -344,7 +344,7 @@ export default function App() {
         <div className="actions"><a className="button" href="#plan">Edit trip details</a>
           {!failure.validation&&<button className="chip" onClick={()=>refresh(i=>i+1)}>Try again</button>}</div>
       </section>)}
-    {section==='explore'&&!failure&&(!matches.length||catalog==='loading'?<Skeletons/>:<Explore intent={id} key={revision} matches={matches} p={search} open={key=>id==='stays'||id==='transport'?go('city/'+key+(id==='stays'?'/stays':'')):startCity(key,page)}/>)}
+    {section==='explore'&&!failure&&(!matches.length||catalog==='loading'?<Skeletons/>:<Explore intent={id} key={page+revision} matches={matches} p={search} open={key=>id==='stays'||id==='transport'?go('city/'+key+(id==='stays'?'/stays':'')):startCity(key,page)}/>)}
     {section==='city'&&detail?.destination.id===Number(id)&&(page.endsWith('/plan')&&!detail.local?
       <Itinerary key={page} previousTotal={detail.previousTotal} back={'#'+loadSession('tw:return:'+id,'plan')} run={run} setTrip={next=>{
         set(next.preferences);display({...detail,previousTotal:null,plan:next.plan})

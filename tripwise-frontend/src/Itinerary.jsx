@@ -1,3 +1,7 @@
+import {TripOverview} from './TripOverview'
+import {VisitGuide,VisitNote} from './VisitGuide'
+import {swapDays} from './guide'
+import {lowerCosts} from './compare'
 import {useState,useEffect} from 'react'
 import {api,money} from './api'
 import {Budget} from './Explore'
@@ -7,7 +11,7 @@ import {scheduleRequest} from './catalog'
 import TripOptions from './TripOptions'
 import {Icon} from './Visuals'
 import {keepSession,loadSession} from './planning'
-import {directions} from './connections'
+import {directions,dayRoutes} from './connections'
 import {schedule,travelWindow,daysFrom} from './travel'
 import {dateRange,travellers} from './planning'
 import {Field,Photo,Progress} from './Controls'
@@ -20,6 +24,7 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
   const {id,destination:d,preferences:p,plan}=trip
   const tabKey='tw:dashboard:'+d.id+':'+(id||'preview')
   const [tab,switchTo]=useState(()=>tabs.includes(loadSession(tabKey))?loadSession(tabKey):tabs[0])
+  const [overview,showOverview]=useState(false)
   const [mapOpen,showMap]=useState(()=>typeof window==='undefined'||window.innerWidth>760)
   const position=tabs.indexOf(tab)
   useEffect(()=>{
@@ -40,7 +45,7 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
     switchTo(name);keepSession(tabKey,name)
     document.querySelector('.tripDock').scrollIntoView({block:'start',behavior:'instant'})
   }
-  function change(changes){
+  function change(changes,onSuccess){
     if(busy)return
     run(async()=>{
       const preferences={...p,...changes,destinationId:d.id}
@@ -53,12 +58,14 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
       }
       if(save)setTrip({...trip,preferences,plan:revised})
       else setTrip(await api(path+'/schedule','PUT',scheduleRequest(preferences,revised)))
+      onSuccess?.()
       highlight(null);setChoices(null)
     })
   }
   const day=plan.days[index]||plan.days[0], s=plan.summary, path='/trips/'+id
   const cash=n=>money(n,p.currency)
   const {arrival,departure}=travelWindow(s,index,p.days)
+  const savings=tab==='Budget'&&s.remaining<0?lowerCosts(s):[]
   const stops=schedule(day,s,index)
   const date=new Date(p.startDate)
   date.setUTCDate(date.getUTCDate()+index)
@@ -70,12 +77,32 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
         const request={...scheduleRequest(p,plan),activity:Number(key)||null,action:method==='DELETE'?'remove':action||url.slice(1),edit:body}
         setTrip({...trip,plan:await api('/trips/preview','POST',request)})
       }else setTrip(await api(path+url,method,body))
-      highlight(null);setChoices(null)
+      if(body?.attractionId)viewDay(index,body.attractionId)
+      else {highlight(null);setChoices(null)}
     })
   }
   useEffect(()=>{
     if(choices)document.getElementById('alternatives')?.focus()
   },[choices])
+  function viewDay(i,stop=null){
+    history.replaceState({...history.state,tripDay:i},'')
+    showOverview(false);select(i);highlight(stop);setChoices(null)
+    if(stop!=null)requestAnimationFrame(()=>{
+      const node=document.getElementById('stop-'+stop)
+      node?.focus({preventScroll:true})
+      node?.scrollIntoView({block:'center'})
+    })
+  }
+  function swap(first,second){
+    if(busy)return
+    run(async()=>{
+      const request=scheduleRequest({...p,destinationId:d.id},plan)
+      request.days=swapDays(request.days,first,second)
+      if(save)setTrip({...trip,plan:await api('/trips/preview','POST',request)})
+      else setTrip(await api(path+'/schedule','PUT',request))
+      viewDay(index,second)
+    })
+  }
   function options(activity) {
     run(async()=>setChoices({activity,list:save?await api('/trips/preview','POST',{...scheduleRequest(p,plan),action:'alternatives',activity,edit:{day:index+1}}):await api(path+'/alternatives?day='+(index+1)+(activity?'&activity='+activity:''))}))
   }
@@ -103,28 +130,51 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
     {previousTotal!=null&&<p>Updated from {cash(previousTotal)} after checking the selected route and daily activities. See Budget for the breakdown.</p>}
     {s.warning&&<p className="warn">{s.warning}</p>}
     {(tab==='Transport'||tab==='Stay')&&<TripOptions key={tab+p.currency} {...{p,d,s,busy,change}} stay={tab==='Stay'}/>}
+    {savings.length>0&&<aside className="costIdeas">
+      <b>Ways to bring the cost down</b>
+      <small>Estimated differences before reserve. Changing transport may also affect your activities.</small>
+      <div className="actions">{savings.map(({section,name,difference})=>
+        <button key={section} className="chip" onClick={()=>navigate(section)}>Compare {name.toLowerCase()} · {cash(difference)} less</button>)}</div>
+    </aside>}
     {tab==='Budget'&&<Budget summary={s} p={p} showWarning={false} expanded {...{change,busy}}/>}
     {tab==='Itinerary'&&<>
-    {!save&&<div className="actions"><Export trip={trip}/><button className="chip" disabled={busy} onClick={()=>confirm('Regenerate all days?')&&update('/generate')}>Regenerate trip</button></div>}
-    <button className="chip mapSwitch" aria-expanded={mapOpen} onClick={()=>showMap(!mapOpen)}>{mapOpen?'Hide map':'Show day map'}</button>
+
+    <div className="guideTools">
+    <div className="guideView" role="group" aria-label="Itinerary view">
+      <button aria-pressed={!overview} onClick={()=>showOverview(false)}>Day plan</button>
+      <button aria-pressed={overview} onClick={()=>showOverview(true)}>Whole trip</button>
+    </div>
+    {plan.days.some(day=>day.activities.length>0)&&<select aria-label="Find a stop" disabled={busy} value="" onChange={e=>{
+      const [i,stop]=e.target.value.split('/').map(Number)
+      viewDay(i,stop)
+    }}>
+      <option disabled value="">Find a stop in {d.name}</option>
+      {plan.days.flatMap((day,i)=>day.activities.map(a=>
+        <option key={a.id} value={i+'/'+a.id}>{a.name} · Day {i+1}</option>))}
+    </select>}
+    {!overview&&<button className="chip mapSwitch" aria-expanded={mapOpen} onClick={()=>showMap(!mapOpen)}>{mapOpen?'Hide map':'Show day map'}</button>}</div>
+    {overview?<TripOverview city={d} plan={plan} p={p} openDay={viewDay}/>:<>
     <div className={mapOpen?'split timeline':'timeline'}><section>
-    <div className="dayRail">{plan.days.map((_,i)=><button className="chip" disabled={busy} key={i} aria-pressed={i===index} onClick={()=>{history.replaceState({...history.state,tripDay:i},'');highlight(null);select(i);setChoices(null)}}>Day {i+1}<small>{new Date(daysFrom(p.startDate,i)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}</small></button>)}</div>
+    <div className="dayRail">{plan.days.map((entry,i)=><button className="chip" disabled={busy} key={i} aria-pressed={i===index} onClick={()=>viewDay(i)}>Day {i+1}<small>{new Date(daysFrom(p.startDate,i)).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})} · {entry.activities.length===1?'1 stop':entry.activities.length?entry.activities.length+' stops':travelWindow(s,i,p.days).arrival?'Arrival':travelWindow(s,i,p.days).departure?'Return':'Open day'}</small></button>)}</div>
     <h2>{date.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}</h2>
-    {!!stops.length&&<p>Suggested times · check opening hours before visiting</p>}<b>{cash(plan.dailyCosts[index])} estimated for the group today</b>
+    {!!stops.length&&<p>Suggested local times · confirm hours and ticket prices</p>}<b>{cash(plan.dailyCosts[index])} estimated for the group today</b>
+    <div className="dayRoutes">{dayRoutes(stops,p.driving).map(route=>
+      <a key={route.first} href={route.href} target="_blank" rel="noreferrer">Google Maps · stops {route.first}–{route.last} ↗</a>)}</div>
     <details><summary>Travel details</summary><p>{day.minutes} min total · {day.distanceKm} km straight line · {day.travelMinutes} min estimated {p.driving?'driving':'walking'} including return · {cash(day.tickets)} tickets</p></details>
     {day.activities.length===0&&<div className="panel"><h3>{arrival&&departure?'Travel day':arrival?'Arrival & check-in':departure?'Return journey':'Time to explore'}</h3><p>{arrival||departure?'Allow time for travel, transfers and '+(departure?'checking out.':'settling in.'):'No stops planned. Explore at your own pace or check for activities within your budget.'}</p></div>}
     <div className="stops">{stops.map((a,i)=>{
       const from=stops[i-1]||d
       const url='/activities/'+a.id
-      return <article id={'stop-'+a.id} className={'panel '+(selected===a.id?'picked':'')} key={a.id}>
+      return <article tabIndex={-1} id={'stop-'+a.id} className={'panel '+(selected===a.id?'picked':'')} key={a.id}>
         {(!i||period(a.start)!==period(stops[i-1].start))&&<small className="period">{period(a.start)}</small>}
         <button className="chip" aria-pressed={selected===a.id} onClick={()=>{
           highlight(a.id);showMap(true)
           if(window.innerWidth<=760)requestAnimationFrame(()=>document.querySelector('.timeline aside')?.scrollIntoView({block:'nearest'}))
         }}>{a.start}–{a.end} · Show on map</button>
-        <small>About {a.travelMinutes} min away</small>
+        <small>About {a.travelMinutes} min from {i?from.name:"the city centre"}</small>
         <h3><span className="stopNumber">{i+1}</span> {a.name}</h3>
-        <p>{a.description||a.category.toLowerCase()} · {d.name} · {a.durationMinutes} min · {cash(a.tickets)} group</p>
+        <small>{a.category.toLowerCase()} · {a.durationMinutes} min · {a.tickets===0?'No entry cost planned':Number.isFinite(a.tickets)?cash(a.tickets)+' for the group':'Check entry price'}</small>
+        <VisitNote city={d} place={a}/>
         <fieldset disabled={busy} className="actions">
         <a href={directions([from.latitude,from.longitude].join(','),[a.latitude,a.longitude].join(','),false,p.driving?'driving':'walking')} target="_blank" rel="noreferrer">Directions</a>
         <button className="chip" onClick={()=>options(a.id)}>Replace</button>
@@ -137,13 +187,12 @@ export default function Itinerary({trip,run,setTrip,edit,save,busy,updating,back
     })}
     </div><fieldset disabled={busy} className="actions"><button onClick={()=>options(null)}>+ Add activity</button>
       <button className="chip" onClick={()=>update('/regenerate',{day:index+1})}>Regenerate day</button></fieldset>
-    {choices&&<section id="alternatives" tabIndex={-1} className="panel"><h3>{choices.activity?'Choose a replacement':'Add a stop'}</h3>
-      {!choices.list.length&&<p>No unused activities fit the time and budget.</p>}
-      {choices.list.map(a=><button className="option" key={a.id}
-        onClick={()=>update(choices.activity?'/activities/'+choices.activity+'/replace':'/add',{day:index+1,attractionId:a.id})}>
-        {a.name} · {a.durationMinutes} min · {cash(a.price*s.exchange.value)} each</button>)}
-      <button className="chip" onClick={()=>setChoices(null)}>Cancel</button></section>}
+    {choices&&<VisitGuide key={choices.activity??'add'} {...{choices,plan,index,p,d,cash,busy,swap}}
+      close={()=>setChoices(null)}
+      choose={attractionId=>update(choices.activity?'/activities/'+choices.activity+'/replace':'/add',{day:index+1,attractionId})}/>}
     </section>{mapOpen&&<aside><MapView key={index} city={d} stops={day.activities} route driving={p.driving} selected={selected} onSelect={key=>{highlight(key);document.getElementById('stop-'+key)?.scrollIntoView({block:'nearest'})}}/></aside>}</div>
+    </>}
+    <Export trip={trip}>{!save&&<button className="chip" disabled={busy} onClick={()=>confirm('Regenerate all days?')&&update('/generate')}>Regenerate trip</button>}</Export>
     {!save&&<Checklist id={id} run={run}/>}</>}
     <div className="actions sectionLinks">
       {position>0?<button className="chip" onClick={()=>navigate(tabs[position-1])}>Back to {['','transport','accommodation','itinerary'][position]}</button>:<a href={save?back:'#trips'}>Back</a>}

@@ -28,8 +28,8 @@ class AccessTest {
         var versions=database.queryForList(
             "select version from flyway_schema_history where success = true and version is not null",String.class);
         assertTrue(versions.containsAll(List.of("1","2","3","4","5","6","7","8")));
-        assertTrue(database.queryForObject("select count(*) from destination",Integer.class)>=16);
-        assertTrue(database.queryForObject("select count(*) from attraction",Integer.class)>=80);
+        assertTrue(database.queryForObject("select count(*) from destination",Integer.class)>=31);
+        assertTrue(database.queryForObject("select count(*) from attraction",Integer.class)>=155);
     }
     @Test void catalogueIntegrity(){
         for(String query:List.of(
@@ -80,7 +80,7 @@ class AccessTest {
             null,"Skopje",java.time.LocalDate.now().plusDays(7),5,2,2000,"EUR",Set.of(),
             "Any","Any","Balanced","Any","Any",false,0,7,1.7,0,0,0,5,null));
         var matches=mapper.readTree(call("POST","/recommendations",null,p,200));
-        assertTrue(matches.size()>=16);
+        assertTrue(matches.size()>=31);
         for(var match:matches){
             assertFalse(match.path("reasons").toString().contains("shared interest"));
             assertEquals(5,match.at("/plan/days").size());

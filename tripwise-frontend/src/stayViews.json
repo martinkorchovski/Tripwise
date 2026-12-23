@@ -1,0 +1,272 @@
+{
+  "Rome": [
+    {
+      "src": "photo-1650220486102-676d15ae411d",
+      "source": "https://unsplash.com/photos/a-view-of-a-street-from-a-balcony-b63AHkn2yNQ"
+    },
+    {
+      "src": "photo-1698957031101-dc152838f86c",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-through-a-window-g9pxW9h5ZXU"
+    },
+    {
+      "src": "photo-1650811019535-26c83d4f5315",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-through-a-window-a91lDWfAYsk"
+    },
+    {
+      "src": "photo-1663352208327-8bba5ff67bdc",
+      "source": "https://unsplash.com/photos/a-view-through-a-window-of-a-building-BvugEhMn0TM"
+    }
+  ],
+  "Barcelona": [
+    {
+      "src": "photo-1760475288112-cee5f48ec945",
+      "source": "https://unsplash.com/photos/apartment-buildings-seen-through-a-window-on-a-sunny-day-EVTQ48C-STs"
+    }
+  ],
+  "Prague": [
+    {
+      "src": "photo-1775162260187-bc81251444f4",
+      "source": "https://unsplash.com/photos/view-of-a-city-through-a-stone-window-opening-GkvCqsgZtu0"
+    },
+    {
+      "src": "photo-1791398802268-d713d870169a",
+      "source": "https://unsplash.com/photos/old-town-bridge-tower-in-prague-vVcFGvHRoio"
+    },
+    {
+      "src": "photo-1766485019156-7dce76e3b519",
+      "source": "https://unsplash.com/photos/view-of-prague-cityscape-with-historic-buildings-and-towers-SX0e57wgJrA"
+    }
+  ],
+  "Innsbruck": [
+    {
+      "src": "photo-1673280023841-14b44c62301b",
+      "source": "https://unsplash.com/photos/a-view-of-a-snowy-mountain-through-a-window-zVizdhytKf4"
+    }
+  ],
+  "Ubud": [
+    {
+      "src": "photo-1561787657-0814540a95b4",
+      "source": "https://unsplash.com/photos/closed-glass-door-in-empty-room-ZfGbkpNofHQ"
+    },
+    {
+      "src": "photo-1681485212957-fa04b19128e5",
+      "source": "https://unsplash.com/photos/an-aerial-view-of-a-living-room-with-a-sliding-glass-door-jiMc1OXcAMI"
+    }
+  ],
+  "Hurghada": [
+    {
+      "src": "photo-1667555125597-462812b8fb2b",
+      "source": "https://unsplash.com/photos/a-view-of-a-beach-and-some-buildings-Ck8sEhD2K4o"
+    }
+  ],
+  "New York": [
+    {
+      "src": "photo-1712231806836-5c2f25c0b735",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-window-vo2-OFgDlIw"
+    },
+    {
+      "src": "photo-1767749605370-ae433feb4bc8",
+      "source": "https://unsplash.com/photos/city-skyline-viewed-through-a-window-at-sunset-ABfncLKTFnA"
+    },
+    {
+      "src": "photo-1683219386001-738ce8d83f7e",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-window-nnvSN8MXLIc"
+    },
+    {
+      "src": "photo-1770817796768-bb34ad4fe007",
+      "source": "https://unsplash.com/photos/city-skyline-seen-through-a-window-on-a-hazy-day-qQrR_F6pcI4"
+    },
+    {
+      "src": "photo-1750814195043-dc0057839949",
+      "source": "https://unsplash.com/photos/the-empire-state-building-is-seen-through-a-window-0IWmM-qGbmc"
+    }
+  ],
+  "Rio de Janeiro": [
+    {
+      "src": "photo-1699221956361-8cdc6a344d81",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-window-of-a-building-lchXgu-MmKg"
+    }
+  ],
+  "Sydney": [
+    {
+      "src": "photo-1769188409186-864de08c4642",
+      "source": "https://unsplash.com/photos/city-skyline-with-harbor-and-green-trees-921gaTnRqBo"
+    }
+  ],
+  "Kyoto": [
+    {
+      "src": "photo-1670127589169-c4aaff821783",
+      "source": "https://unsplash.com/photos/a-view-of-a-forest-through-a-window-_V4ltccbZpc"
+    },
+    {
+      "src": "photo-1729949607063-34590384b26b",
+      "source": "https://unsplash.com/photos/a-woman-looking-at-her-cell-phone-through-a-window-cJpAGS0BggY"
+    }
+  ],
+  "Lisbon": [
+    {
+      "src": "photo-1666203060754-d3eb97517d51",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-through-a-window-uuOWwTHxSU4"
+    }
+  ],
+  "Cape Town": [
+    {
+      "src": "photo-1789297056477-79495cb5164f",
+      "source": "https://unsplash.com/photos/cape-town-city-center-and-harbor-VbK9hiVGReQ"
+    },
+    {
+      "src": "photo-1551524164-6bb6236c70fb",
+      "source": "https://unsplash.com/photos/aerial-view-of-house-with-outdoor-pool-and-garden-PKbxk5JAs3o"
+    }
+  ],
+  "Nice": [
+    {
+      "src": "photo-1682283237475-9bed2fdfc73c",
+      "source": "https://unsplash.com/photos/a-view-of-the-ocean-from-a-balcony-of-a-hotel-KKpHmVbTR5o"
+    }
+  ],
+  "Sofia": [
+    {
+      "src": "photo-1522051654488-d1452aaa0ae8",
+      "source": "https://unsplash.com/photos/woman-standing-on-rooftop-u6Igr0mzcHQ"
+    }
+  ],
+  "Ohrid": [
+    {
+      "src": "photo-1588519077428-9a0143a01174",
+      "source": "https://unsplash.com/photos/city-buildings-near-body-of-water-under-blue-sky-during-daytime-wyEJGFMFRZo"
+    }
+  ],
+  "Athens": [
+    {
+      "src": "photo-1744039932780-1819b9ddeb84",
+      "source": "https://unsplash.com/photos/view-through-a-window-of-a-balcony-with-plants-72p7lxBQJPU"
+    },
+    {
+      "src": "photo-1782235795550-e267c382d546",
+      "source": "https://unsplash.com/photos/athens-city-skyline-framed-by-blurred-tree-branches-YhM2MGYcTWg"
+    }
+  ],
+  "Paris": [
+    {
+      "src": "photo-1737814735440-dd36361508db",
+      "source": "https://unsplash.com/photos/a-view-of-a-building-through-a-window-Cdzv4VpTKcU"
+    },
+    {
+      "src": "photo-1649740718655-3c70b0e3d431",
+      "source": "https://unsplash.com/photos/a-view-of-a-building-from-a-window-lFEzlbw3bfI"
+    },
+    {
+      "src": "photo-1795404723183-5f189ee5c70c",
+      "source": "https://unsplash.com/photos/hotel-de-ville-across-seine-in-paris-ht-0WoVyLrw"
+    }
+  ],
+  "London": [
+    {
+      "src": "photo-1540057091285-cea1a54ecbc8",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-through-a-window-E3GiJfw-xzw"
+    },
+    {
+      "src": "photo-1506795593475-bac1181c01a5",
+      "source": "https://unsplash.com/photos/view-of-westminster-palace-from-a-window-hURctkEZHOY"
+    }
+  ],
+  "Berlin": [
+    {
+      "src": "photo-1769972353094-915a61797ea9",
+      "source": "https://unsplash.com/photos/view-of-a-city-street-through-a-window-UKyNPbXcaXw"
+    }
+  ],
+  "Vienna": [
+    {
+      "src": "photo-1759960034642-6fbdef7fb9e6",
+      "source": "https://unsplash.com/photos/plants-and-lamp-on-windowsill-overlooking-street-scene-NLwYvsAOkFQ"
+    }
+  ],
+  "Madrid": [
+    {
+      "src": "photo-1783253102837-866fc481f2b3",
+      "source": "https://unsplash.com/photos/city-buildings-and-street-seen-through-a-reflective-window-wwCAhBXkgmo"
+    }
+  ],
+  "Amsterdam": [
+    {
+      "src": "photo-1775925817659-156c41f64aff",
+      "source": "https://unsplash.com/photos/view-of-amsterdam-canal-houses-through-a-window-TgbSlV77m8I"
+    },
+    {
+      "src": "photo-1685469815806-8f0f9ac4d731",
+      "source": "https://unsplash.com/photos/a-tall-brick-building-with-many-windows-and-balconies-VL--_uUkbns"
+    }
+  ],
+  "Budapest": [
+    {
+      "src": "photo-1701696371744-f2dfe63a83eb",
+      "source": "https://unsplash.com/photos/a-view-of-a-large-building-from-a-window-DbexUC7KreY"
+    },
+    {
+      "src": "photo-1727409162440-046e1a8b578c",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-balcony-J4aivWnHyWI"
+    }
+  ],
+  "Istanbul": [
+    {
+      "src": "photo-1661769255069-2cf29a80d366",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-window-k8J2KzCHhJk"
+    },
+    {
+      "src": "photo-1703534972672-aac8aa5de57d",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-street-through-a-rain-covered-window-wMvNV8Qu_TE"
+    }
+  ],
+  "Porto": [
+    {
+      "src": "photo-1782359436169-29a1ca6b320a",
+      "source": "https://unsplash.com/photos/porto-cityscape-featuring-orange-roofs-and-a-tall-bell-tower-LbRHhuDDgYU"
+    }
+  ],
+  "Milan": [
+    {
+      "src": "photo-1683902299227-52179ffb4c73",
+      "source": "https://unsplash.com/photos/a-view-of-a-building-through-a-window-RoAcNICxVbg"
+    }
+  ],
+  "Venice": [
+    {
+      "src": "photo-1699388411863-38adff554a5e",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-at-night-from-a-window-qB7Qrvhljgs"
+    },
+    {
+      "src": "photo-1748367959778-12d026a20a99",
+      "source": "https://unsplash.com/photos/venice-cityscape-at-sunset-reflects-in-the-water-OWCKAdC-kUg"
+    }
+  ],
+  "Florence": [
+    {
+      "src": "photo-1706627698245-d631e11cc7a9",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-the-top-of-a-building-JLl0HbLz8DM"
+    }
+  ],
+  "Dubrovnik": [
+    {
+      "src": "photo-1698181509431-1a7102a1f92c",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-hill-hW5jgb3_cmg"
+    }
+  ],
+  "Krakow": [
+    {
+      "src": "photo-1783441813891-9009960b5130",
+      "source": "https://unsplash.com/photos/historic-wawel-castle-above-river-with-boats-under-blue-sky-GmSsN0gdsmg"
+    }
+  ],
+  "Copenhagen": [
+    {
+      "src": "photo-1759743918954-f373b0d8a891",
+      "source": "https://unsplash.com/photos/bright-living-room-with-large-windows-overlooking-street-5WR0q562X8Q"
+    },
+    {
+      "src": "photo-1531041233226-c8a14aea8f71",
+      "source": "https://unsplash.com/photos/copenhagen-denmark-RaRnuPiLHmc"
+    }
+  ]
+}

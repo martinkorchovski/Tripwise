@@ -9,8 +9,8 @@ import {createElement as h} from 'react'
 import {renderToStaticMarkup as render} from 'react-dom/server'
 
 test('local previews stay separate from database records',()=>{
-  assert.equal(previews(initial).length,16)
-  assert.equal(editorial.flatMap(d=>d.sights).length,80)
+  assert.equal(previews(initial).length,31)
+  assert.equal(editorial.flatMap(d=>d.sights).length,155)
   for(const d of editorial){
     assert.throws(()=>payload({...initial,destinationId:d.id}))
     const m=preview(d,initial)
@@ -159,8 +159,14 @@ test('Anywhere accepts absent and empty interests without inventing preferences'
 test('each theme has ten distinct supported bases and a stable URL',()=>{
   assert.equal(new Set(themes.map(t=>t[0])).size,14)
   for(const theme of themes){
-    const ideas=ideasFor(theme,editorial)
+    const ideas=ideasFor(theme,editorial,new Map(previews(initial).map(m=>[m.destination.id,m.plan.summary.total])))
     assert.equal(new Set(ideas.map(i=>i.city.id)).size,10,theme[1])
     assert.ok(ideas.every(i=>i.idea))
   }
+})
+
+test('affordable ideas rank whole trips and omit unavailable prices',()=>{
+  const theme=themes.find(t=>t[0]==='affordable')
+  const totals=new Map([[editorial[0].id,740],[editorial[1].id,425]])
+  assert.deepEqual(ideasFor(theme,editorial,totals).map(i=>i.city.id),[editorial[1].id,editorial[0].id])
 })

@@ -33,7 +33,7 @@ function CityInput({cities,origin=false,p,set}){
     },400)
     return ()=>{clearTimeout(timer);controller.abort()}
   },[lookup,query])
-  const local=origin?[...hubs,...cities]:cities
+  const local=origin?[...cities,...hubs.filter(h=>!cities.some(c=>title(c)===title(h)))]:cities
   const extra=lookup&&remote?.query===query?remote.list:[]
   const options=[...local.filter(c=>matchesCity(c,typed||'')),...extra]
     .filter((c,i,a)=>a.findIndex(o=>fold(title(c))===fold(title(o)))===i).slice(0,10)
@@ -76,8 +76,8 @@ function CityInput({cities,origin=false,p,set}){
         aria-controls={id+'list'} aria-activedescendant={open&&options[index]?id+index:undefined}
         aria-invalid={!!invalid} value={value} placeholder={origin?'City':'Anywhere'} required={origin} maxLength={80}
         autoComplete="off" onChange={change} onKeyDown={keydown}
-        onFocus={e=>{if(chosen&&!origin)type(null);show(true);e.target.select()}} onBlur={()=>{show(false);highlight(-1)}}/>
-      {value&&<button type="button" className="link" aria-label={origin?'Clear origin':'Clear destination'} onClick={()=>{select(null);input.current.focus()}}><Icon name="close" size={16}/></button>}
+        onClick={()=>show(true)} onFocus={e=>{if(chosen&&!origin)type(null);show(true);e.target.select()}} onBlur={()=>{show(false);highlight(-1)}}/>
+      {value&&<button type="button" className="link" aria-label={origin?'Clear origin':'Clear destination'} onClick={()=>{select(null);input.current.focus();show(false)}}><Icon name="close" size={16}/></button>}
     </div>
     {invalid&&!open&&<small role="alert">Choose a supported city or leave blank.</small>}
     {open&&<div className="suggestBox">

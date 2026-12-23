@@ -30,13 +30,17 @@ public class TravelComparison implements TravelProvider {
         "rome",new double[]{41.9,12.49}, "new york",new double[]{40.71,-74.01},
         "madrid",new double[]{40.42,-3.7}, "vienna",new double[]{48.21,16.37});
     public Offers offers(TripRequest p, Destination d, double rate) {
-        var origin = ORIGINS.get(p.departure().split(",",2)[0].strip().toLowerCase(Locale.ROOT));
+        String city=p.departure().split(",",2)[0].strip().toLowerCase(Locale.ROOT);
+        var origin = ORIGINS.get(city);
+        var coords=DemoProvider.GUIDES.path("coords").get(city);
+        if(coords!=null)origin=new double[]{coords.get(0).asDouble(),coords.get(1).asDouble()};
         var details=p.journey();
         if(details!=null && details.latitude()!=null && details.longitude()!=null)
             origin=new double[]{details.latitude(),details.longitude()};
         double km = origin == null ? 1800 : DistanceUtil.haversine(origin[0],origin[1],d.getLatitude(),d.getLongitude());
         var search=new Search(p.departure(),d.getName(),d.getCountry(),p.startDate(),
-            p.startDate().plusDays(p.days()-1),p.travellers(),p.currency(),p.journey(),p.stay(),p.stayLevel(),km,rate);
+            p.startDate().plusDays(p.days()-1),p.travellers(),p.currency(),p.journey(),p.stay(),p.stayLevel(),km,rate,
+            p.prices()!=null&&Objects.equals(p.prices().destinationId(),d.getId())&&Boolean.TRUE.equals(p.prices().lowDorm()));
         var journeys=new ArrayList<>(transport.ground(km,p,rate));
         // Only send a chosen city pair to a configured router. A manual road distance takes priority.
         Road road=null;
@@ -61,6 +65,8 @@ public class TravelComparison implements TravelProvider {
             }
         }
         journeys.addAll(flights.flights(search));
+        if(transport instanceof DemoProvider demo)
+            journeys.replaceAll(option->demo.routeEstimate(search,option));
         if(km<5&&p.roadKm()==0){
             journeys.clear();
             journeys.add(new Option("Local",0,0,0,0));
