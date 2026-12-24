@@ -2,7 +2,7 @@ import {Steps} from './Collections'
 export function Information({section,provider}){
   if(section==='how')return <Steps/>
   if(section==='privacy')return <section className="reading"><h1>Privacy information</h1>
-    <p>Account details, favourites and saved trips are stored on the application server. Sign-in tokens stay in memory. Draft preferences use this tab’s session storage. Sign out before leaving a shared device.</p>
+    <p>Account details, favourites and saved trips are stored on the application server. Sign-in tokens stay in memory. Draft preferences use this tab’s session storage. Your light or dark theme choice stays in this browser’s local storage. Sign out before leaving a shared device.</p>
     <p>Images and map tiles load from Unsplash and OpenStreetMap. Those services receive your network address. When enabled, worldwide origin suggestions send three or more typed characters to Open-Meteo. Weather and route services use destination coordinates.</p>
     <a href="#sources">Review data sources →</a></section>
   if(section==='sources')return <section className="reading"><h1>Data sources</h1>

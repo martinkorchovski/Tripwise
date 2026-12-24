@@ -1,3 +1,11 @@
+.themeToggle,.themeToggle[aria-pressed=true]{flex:none;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;background:transparent;color:var(--navy);border:1px solid var(--stone)}
+.themeToggle:hover{background:var(--tint);color:var(--navy)}
+.themeMobile{display:none}
+@media(max-width:1050px){
+  .themeDesktop{display:none}
+  .themeMobile{display:inline-flex;margin-left:auto}
+  nav .logo{margin-right:0}
+}
 .confirmDialog{width:min(460px,calc(100vw - 32px));padding:0;border:3px solid var(--stone);border-radius:50px;background:var(--surface);color:var(--navy);box-shadow:0 6px 22px #17382f14;overscroll-behavior:contain}
 .confirmDialog::backdrop{background:#062d3966}
 .confirmDialog>div{padding:24px 26px}
@@ -8,3 +16,76 @@
 .confirmActions .confirmButton{border-radius:14px;min-height:42px}
 #dayHeading:focus:not(:focus-visible){outline:none}
 
+@media screen{
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --navy:#e4eeec;--teal:#5fd0bb;--fill:#0d7466;--fill-hover:#11887a;
+  --canvas:#0f181b;--surface:#172327;--raised:#1f2e33;--stone:#2e4147;
+  --muted:#a3b7ba;--tint:#17332f;--deep:#a9eadb;--shadow:0 5px 18px #0006;
+  color:var(--navy);background:var(--canvas);
+
+  & body{background:var(--canvas)}
+  & :is(p,small,figcaption,.sourceBadge,.collectionTitle,.visitNote p,.visitGuide article p){color:var(--muted)}
+  & :is(label,.collectionTitle h3,.editorCard h3 a,.scene h3,.tripPrice b,.priceContext b){color:var(--navy)}
+  & a,& .visitNote a{color:var(--teal)}
+  & nav a{color:var(--navy)}
+  & .logo,& .navlinks a[aria-current]{color:var(--teal)}
+
+  & :is(header,.quick,.panel,article,.authScene,.filters,.tripHero,.compareTable,.tripTotals>div,.suggestBox,.confirmDialog,.filterDialog,.tripPreview,.expanded,.skip){background:var(--surface);color:var(--navy);border-color:var(--stone)}
+  & .collection .editorCard{background:none}
+  & :is(input:not([type=checkbox]),select){background:var(--raised);color:var(--navy);border-color:#45606a}
+  & .quick .picker summary span{background:var(--raised);border-color:#45606a}
+  & input::placeholder{color:#7f969b}
+  & :is(.localnote,.ideas,.searchSummary,.emptyTrips,.costIdeas,.previewFoot,.flightTest,.navlinks a[aria-current],.journeyBar){background:var(--tint);border-color:var(--stone);color:var(--navy)}
+  & :is(.dashboardNav,.guideView,.steps b,.skeleton,.costLine div,.budget progress){background:var(--raised)}
+  & .shimmer{background:linear-gradient(#24383d 55%,var(--surface) 55%)}
+  & :is(.warn,.tripDock .tripTotals .overrun){background:#3b2a14;color:#ffd39a}
+  & .overrun{color:#ffc184}
+  & .tripTotals>div:first-child{background:var(--tint);color:var(--deep)}
+  & .tripDock .tripTotals>div{background:var(--raised)}
+  & .tripDock .tripTotals .overrun{background:#3b2a14}
+  & :is(.journey i,.stops,.resultsGrid .line,.panel .line,.scroll .line){border-color:var(--stone)}
+  & :is(.summaryItems small,.compareTable th small){color:var(--muted)}
+
+  & :is(button,.button){background:var(--fill);color:white}
+  & :is(button,.button):hover{background:var(--fill-hover);color:white}
+  & :is(.chip,.option,button.bar,main button.save,.choices button,.suggestions button,.story button,.themeToggle){background:var(--surface);color:var(--navy);border-color:var(--stone)}
+  & :is(.chip,.option,button.bar,main button.save,.choices button,.suggestions button,.themeToggle):hover{background:var(--tint);color:var(--deep)}
+  & :is(.link,.dashboardNav button,.guideView button,.summaryToggle){background:transparent;color:var(--teal)}
+  & :is(.dashboardNav button,.guideView button){color:var(--muted)}
+  & :is(.link,.dashboardNav button,.guideView button,.summaryToggle):hover{background:var(--tint);color:var(--deep)}
+  & :is([aria-pressed=true],.link[aria-pressed=true],.choices [aria-pressed=true],.destination .actions .link[aria-pressed=true]):not(.themeToggle){background:var(--tint);color:var(--deep);border-color:var(--teal)}
+  & :is(.guideView button[aria-pressed=true],.rail .chip[aria-pressed=true],.dayRail .chip[aria-pressed=true],.visitGuide .option,.optionCard .line button:disabled,.optionCard>button:disabled){background:var(--fill);color:white}
+  & .dashboardNav button[aria-pressed=true]{background:var(--surface);color:var(--teal)}
+  & .optionCard>button:enabled{background:var(--surface);color:var(--teal);border-color:var(--teal)}
+  & .counter button{background:var(--tint);color:var(--teal)}
+
+  & :is(.optionCard.chosen,.tripOptions .optionCard.chosen,.offer.picked){background:var(--tint)}
+  & .providerActions a{background:var(--tint)}
+  & .tripOptions .providerActions a{background:none;color:var(--muted)}
+  & .tripOptions .providerActions :is(.providerMain,a:hover){color:var(--teal)}
+  & .stops article:before{border-color:var(--canvas)}
+  & :is(.stopNumber,.steps [aria-current] b,.steps .done b){background:var(--fill);color:white}
+  & .progressNav li[aria-current] b{box-shadow:0 0 0 4px #1d4a43}
+  & .overviewStop{background:var(--surface);color:var(--navy)}
+  & :is(.overviewStop:hover,.overviewStop[aria-pressed=true]){background:var(--tint);color:var(--deep)}
+  & .overviewStop span{background:var(--raised);color:var(--teal)}
+  & .overviewDay .line{color:var(--teal)}
+  & .compareTable thead,& .compareTable thead th:first-child{background:var(--tint)}
+  & .compareTable th:first-child{background:var(--raised)}
+  & .compareTable tbody tr:hover{background:var(--raised)}
+
+  & :is(.hero,.story,.authScene aside,.magazine .feature) :is(p,small,h2,h3 a,.eyebrow,.link,a){color:white}
+  & .story button{background:var(--surface)}
+  & .magazine .feature .link{background:transparent}
+  & .ticket{background:var(--surface);color:var(--navy)}
+  & .photo span{background:var(--surface);color:var(--navy)}
+  & .siteFoot{background:#0a1a29}
+  & .siteFoot :is(p,a,.footBase span){color:#cee0e7}
+  & .siteFoot .logo{color:white}
+
+ & .map{background:var(--raised)}
+  & .leaflet-tile{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9)}
+  & .leaflet-popup-content-wrapper,& .leaflet-popup-tip,& .leaflet-bar a,& .leaflet-control-attribution{background:var(--surface);color:var(--navy);border-color:var(--stone)}
+}
+}

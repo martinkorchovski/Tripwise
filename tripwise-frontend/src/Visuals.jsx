@@ -20,6 +20,7 @@ const paths={
   heart:'M12 21 3 12C-3 4 7 0 12 7c5-7 15-3 9 5Z',
   filters:'M3 6h6m4 0h8M3 18h10m4 0h4M9 3v6m6 6v6',
   sun:'M12 7a5 5 0 1 0 .1 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+  moon:'M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z',
   check:'m4 12 5 5L20 6',
   list:'M9 5h12M9 12h12M9 19h12M3 5h1m-1 7h1m-1 7h1',
   arrow:'M3 12h18m-7-7 7 7-7 7'

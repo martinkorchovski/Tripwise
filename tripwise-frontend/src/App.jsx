@@ -12,6 +12,7 @@ import {Workspace} from './context'
 import {LocalNote,Skeletons} from './Visuals'
 import {editorial,localOptions,cleanOptions,availablePreferences,resolveCity,preview,previews,payload,scheduleRequest} from './catalog'
 import Collections,{Steps} from './Collections'
+import ThemeToggle from './ThemeToggle'
 const Admin=lazy(()=>import('./Admin'))
 
 const route=()=>location.hash.slice(1)||'home'
@@ -303,6 +304,7 @@ export default function App() {
       if(menu&&e.key==='Escape'){expand(false);e.currentTarget.querySelector('.mobile').focus()}
     }}>
       <a className="logo" href="#home" onClick={leaveEditor}><img src="/compass.svg" width="36" alt=""/>TripWise</a>
+      <ThemeToggle className="themeMobile"/>
       <button className="chip mobile" aria-controls="navigation" aria-expanded={menu} onClick={()=>expand(!menu)}>{menu?'Close':'Menu'}</button>
       <div id="navigation" className={'navlinks '+(menu?'open':'')}>
         <a aria-current={!planning&&['city','explore'].includes(section)?'page':undefined} href="#explore" onClick={leaveEditor}>Explore</a>
@@ -317,6 +319,7 @@ export default function App() {
           <button onClick={()=>run(async()=>{try{await api('/auth/logout','POST')}finally{clear();go('home')}})}>Log out</button></section></details>:
           <><a href="#login" onClick={()=>{if(!['register','login'].includes(section))resume(planning||section==='city'?page:'')}}>Sign in</a><a className="button" href="#register" onClick={()=>{if(!['register','login'].includes(section))resume(planning||section==='city'?page:'')}}>Register</a></>}
       </div>
+      <ThemeToggle className="themeDesktop"/>
     </nav></header>
     {busy&&<div className="loading" role="status">{section==='city'||section==='explore'?'Building your trip…':section==='login'||register?'Signing in…':'Loading…'}</div>}
     {error&&!register&&section!=='login'&&<div role="alert" className="warn notice">{error} <button className="chip" onClick={()=>fail('')}>Dismiss</button></div>}
