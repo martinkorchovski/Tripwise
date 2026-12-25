@@ -36,7 +36,8 @@ public class SecurityConfig {
     @Bean JwtDecoder decoder(SecretKeySpec key,UserRepository users) {
         var decoder=NimbusJwtDecoder.withSecretKey(key).build();
         OAuth2TokenValidator<Jwt> session=jwt->Optional.ofNullable(jwt.getSubject()).flatMap(users::findByEmail)
-            .filter(u->jwt.getClaim("ver") instanceof Number version && Objects.equals(u.getSessionVersion(),version.longValue())
+            .filter(u->jwt.getExpiresAt()!=null && jwt.getClaim("uid") instanceof Number id && Objects.equals(u.getId(),id.longValue())
+                && jwt.getClaim("ver") instanceof Number version && Objects.equals(u.getSessionVersion(),version.longValue())
                 && Objects.equals(u.getRole(),jwt.getClaimAsString("role")))
             .map(u->OAuth2TokenValidatorResult.success()).orElseGet(()->OAuth2TokenValidatorResult.failure(
                 new OAuth2Error("invalid_token")));

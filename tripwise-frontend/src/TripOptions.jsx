@@ -1,15 +1,16 @@
-import stayViews from './stayViews.json'
 import {duration,orderOptions} from './compare'
 import {dormRate,stayGuide,roomRate,routeGuide,guideAmount} from './catalog'
 import {Workspace} from './context'
-import {useState,useContext} from 'react'
+import {useState,useContext,lazy,Suspense} from 'react'
 import {Icon} from './Visuals'
 import {dateRange,travellers,quoteTotal} from './planning'
-import {money} from './api'
+import {api,money} from './api'
 import {searches} from './connections'
 
+import {daysFrom} from './travel'
 import FlightSearch from './FlightSearch'
 import Road from './Road'
+const StayPhoto=lazy(()=>import('./StayPhoto'))
 
 const rooms={
   Hotel:'A private room with hotel services.',
@@ -17,28 +18,6 @@ const rooms={
   Hostel:'Shared rooms and a social atmosphere.',
   Guesthouse:'A smaller stay with a personal touch.',
   Resort:'On-site leisure facilities and space to unwind.'
-}
-function StayViews({city}){
-  const photos=stayViews[city.name]
-  const [index,select]=useState(0)
-  const [expanded,toggle]=useState(false)
-  if(!photos?.length)return null
-  const current=photos[index]
-  return <figure className={'stayView'+(expanded?' showFull':'')}>
-    <button type="button" className="viewFrame" aria-expanded={expanded}
-      aria-label={(expanded?'Reduce':'Enlarge')+' photo of '+city.name} onClick={()=>toggle(!expanded)}>
-      <img src={'/stays/views/'+current.src+'.jpg'} alt={city.name+', '+city.country} decoding="async"/>
-      <span>{city.name} · {city.country}</span>
-    </button>
-    <figcaption>
-      <span>Destination photo · Room views vary by property. <a href={current.source} target="_blank" rel="noreferrer">Unsplash ↗</a></span>
-      {photos.length>1&&<div className="viewControls">
-        <button className="chip" onClick={()=>select((index+photos.length-1)%photos.length)}>Previous</button>
-        <span aria-live="polite">{index+1} / {photos.length}</span>
-        <button className="chip" onClick={()=>select((index+1)%photos.length)}>Next photo</button>
-      </div>}
-    </figcaption>
-  </figure>
 }
 const preferred={Flight:'Skyscanner',Car:'Open in Google Maps',Train:'Trainline',Bus:'FlixBus',Apartment:'Airbnb',Hostel:'Booking.com'}
 function Links({mode,p,d,type,onSearch,reverse=false}){
@@ -53,6 +32,29 @@ function Links({mode,p,d,type,onSearch,reverse=false}){
       {type?i?name:'Find '+type.toLowerCase()+'s on '+name:labels[name]||name} <span aria-hidden="true">↗</span></a>)}</div>
 }
 
+function Timetable({p,d}){
+  const [result,set]=useState(null)
+  async function search(back){
+    set({loading:true})
+    const date=back?daysFrom(p.startDate,p.days-1):p.startDate
+    const origin=p.departure.split(',')[0]
+    const params=new URLSearchParams({from:back?d.name:origin,to:back?origin:d.name,date})
+    try{set(await api('/providers/connections?'+params))}
+    catch(e){set({error:e.message})}
+  }
+  return <details className="scheduleLookup">
+    <summary>Swiss and cross-border public transport</summary>
+    <p>Look up departures from 08:00 local time via <a href="https://transport.opendata.ch/">transport.opendata.ch</a>. Coverage varies. Check the station names. Fares and seat availability are excluded.</p>
+    <div className="actions">{[false,true].map(back=><button className="chip" key={String(back)} disabled={result?.loading} onClick={()=>search(back)}>{back?'Return':'Outbound'} timetable</button>)}</div>
+    <div role="status">{result?.loading?'Checking departures…':result&&!result.connections?.length?
+      result.error||(result.fetched?'No matching connections for this date.':'Timetable unavailable. Please retry later.'):null}</div>
+    {result?.connections?.map((row,i)=><div className="line" key={i}>
+      <b>{row.from} → {row.to}</b>
+      <span>{row.departure.slice(0,16).replace('T',' ')} → {row.arrival.slice(0,16).replace('T',' ')} · {row.transfers} changes</span>
+    </div>)}
+    {result?.fetched&&<small>Retrieved {new Date(result.fetched).toLocaleString()}</small>}
+  </details>
+}
 function Drive({p,d,o,road,change,busy,cash}){
   const km=road?road.outboundKm+road.returnKm:p.roadKm?2*p.roadKm:100*o.fuel/(p.consumption*p.fuelPrice)
   return <>
@@ -131,8 +133,9 @@ export default function TripOptions({p,d,s,stay,busy,change,results,select,rever
     </div>
     <p className="tripContext">{dateRange(p)} · {travellers(p.travellers)} · {stay?'Check dates, guests and availability with the provider.':'Estimated return fares. Check connections, ferries and dates on provider sites.'}</p></>}
     {results&&!stay&&<small>Routes, times and fares are unconfirmed. Complete your search on the provider’s site.</small>}
+    {!stay&&choices.some(o=>['Train','Bus'].includes(o.name))&&<Timetable key={[p.departure,d.id,p.startDate,p.days].join('|')} {...{p,d}}/>}
     {!stay&&choices.some(o=>o.name==='Flight')&&<FlightSearch p={p} d={d}/>}
-    {stay&&<StayViews city={d} key={d.id}/>}
+
     {stay&&<small>Published prices are snapshots, not offers for your dates. Check availability and fees before using a starting rate.</small>}
     {!results&&choices.length>1&&<div className="optionSort">
       <span>Compared with {current.name.toLowerCase()} · before reserve</span>
@@ -146,11 +149,15 @@ export default function TripOptions({p,d,s,stay,busy,change,results,select,rever
       const floor=o.source==='Hostelz starting rate'
       const reference=stay?roomRate(d,o.name,p.stayLevel):o.source?.startsWith('Published')&&routeGuide(p,d)?.[o.name]
       const entered=selected&&current.source==='User entered'
+      const total=entered?current.total:o.total
+      const left=s.remaining-(total-current.total)*(1+p.contingency/100)
       const automatic=(stay?p.stay:p.transport)==='Any'
       return <article className={'panel optionCard'+(selected?' chosen':'')} key={o.name}>
         <div className="line"><h3><Icon name={stay?'bed':o.name}/> {o.name==='Flight'?'Flights':o.name==='Combined'?'Legacy estimate':o.name}</h3>
           <button className="chip" aria-pressed={selected} disabled={busy||selected&&!results} onClick={()=>results?select(stay?"stay":"transport",o.name==="Local"?"Any":o.name):change({[stay?'stay':'transport']:o.name==='Local'?'Any':o.name})}>
             {selected&&!select?<><Icon size={16} name="check"/>{automatic?'Auto-selected':'Selected'}</>:'Choose '+o.name.toLowerCase()}</button></div>
+        {stay&&<Suspense fallback={<div className="roomPhoto" role="status">Loading photo…</div>}><StayPhoto type={o.name} city={d} rooms={rooms}/></Suspense>}
+        {stay&&<small className={'roomFit'+(left<0?' overrun':'')}>{cash(Math.abs(left))} {left<0?'over budget':'left in budget'} for the full trip</small>}
         <strong>{cash(entered?current.total:o.total)} <small>{entered?'Your price':'est.'} {stay?'· '+nights+(nights===1?' night':' nights'):'return'}</small></strong>
         <div className="optionFacts">
         {!results&&!selected&&Number.isFinite(o.total)&&Number.isFinite(current.total)&&<b className="tradeoff">
@@ -174,7 +181,7 @@ export default function TripOptions({p,d,s,stay,busy,change,results,select,rever
         {!entered&&reference&&<small><a href={reference.url} target="_blank" rel="noreferrer">{stay?'Booking.com guide':({Bus:'FlixBus',Train:'Trainline',Flight:'Skyscanner'})[o.name]} ↗</a> · {stay?(reference.serviced?'Serviced apartment':o.name==='Hotel'?(reference===guide?.Premium?'4-star hotel':'3-star hotel'):o.name)+(reference.weekend?' weekend sample':' average')+(o.source==='Adjusted reference'?' adjusted for price range':''):o.source}</small>}
         {!entered&&!reference&&!['Car','Hostel','Local'].includes(o.name)&&<small>Model estimate · no matching quote</small>}
         {results&&<details><summary>{selected?'Selected · ':''}Estimate details</summary>
-          <small>{o.name==='Car'&&s.offers.road?'Verified routing data · OSRM':stay?'Estimated stay':o.name==='Car'?'Approximate drive':reference?'Sample fare · check dates':'Demo fare · no timetable'} · {o.total===current.total?'Same total as selected':cash(Math.abs(current.total-o.total))+(o.total>current.total?' more':' less')+' before reserve'}</small>
+          <small>{o.name==='Car'&&s.offers.road?'Verified routing data · OSRM':stay?'Estimated stay':o.name==='Car'?'Approximate drive':reference?'Sample fare · check dates':'Estimated fare · check timetable'} · {o.total===current.total?'Same total as selected':cash(Math.abs(current.total-o.total))+(o.total>current.total?' more':' less')+' before reserve'}</small>
           {o.flight&&<p>{o.flight.carrier} · {o.flight.stops} stops · {o.flight.departure} – {o.flight.arrival}</p>}
         </details>}
         </div>

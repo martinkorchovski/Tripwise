@@ -13,6 +13,18 @@ public class ProviderHttp {
     private record Entry(Result result,Instant expires){}
     private final Map<String,Entry> entries=new LinkedHashMap<>();
     private final Map<String,Instant> retry=new HashMap<>();
+    public record Check(Instant checked,Instant fetched,boolean available){}
+    private final Map<String,Check> checks=new java.util.concurrent.ConcurrentHashMap<>();
+    public Map<String,Check> checks(){return Map.copyOf(checks);}
+    private String service(URI uri){
+        return switch(uri.getHost()){
+            case "transport.opendata.ch" -> "timetable";
+            case "api.frankfurter.dev" -> "currency";
+            case "api.open-meteo.com" -> "weather";
+            case "geocoding-api.open-meteo.com" -> "geography";
+            default -> "routing";
+        };
+    }
     private final HttpClient client=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build();
     private final ObjectMapper mapper;
 
@@ -30,7 +42,7 @@ public class ProviderHttp {
         }
         try {
             var req=HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(4))
-                .header("Accept","application/json").header("User-Agent","TripWise-University/1.0").GET().build();
+                .header("Accept","application/json").header("User-Agent","TripWise/1.0 (local travel planner)").GET().build();
             var response=client.send(req,HttpResponse.BodyHandlers.ofByteArray());
             if(response.statusCode()==200 && response.body().length<1000000){
                 var data=mapper.readTree(response.body());
@@ -40,6 +52,7 @@ public class ProviderHttp {
                         if(entries.size()>=200) entries.remove(entries.keySet().iterator().next());
                         entries.put(url,new Entry(value,now.plus(ttl)));
                     }
+                    checks.put(service(uri),new Check(value.fetched(),value.fetched(),true));
                     return Optional.of(value);
                 }
             }
@@ -56,6 +69,7 @@ public class ProviderHttp {
         return Optional.empty();
     }
     private void pause(URI uri,long seconds){
+        checks.compute(service(uri),(key,old)->new Check(Instant.now(),old==null?null:old.fetched(),false));
         synchronized(entries){retry.put(uri.getHost(),Instant.now().plusSeconds(seconds));}
     }
 }

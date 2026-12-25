@@ -16,7 +16,9 @@ export function matchesCity(city,query){
   const q=fold(query),name=fold(city.name)
   return fold(city.name+', '+city.country).includes(q)||fold(aliases[name]||'').startsWith(q)
 }
-export const sampleRates={EUR:1,USD:1.08,GBP:.85,MKD:61.5,CHF:.95,RSD:117,TRY:40,JPY:160,AUD:1.65,CAD:1.48}
+import snapshot from '../../tripwise-backend/src/main/resources/reference-rates.json' with {type:'json'}
+export const sampleRates=snapshot.rates
+export const snapshotDate=snapshot.date
 export function convert(p,currency,rates){
   if(currency===p.currency)return p
   const rate=c=>rates?.[c]?.value??sampleRates[c]

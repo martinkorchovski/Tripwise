@@ -312,7 +312,7 @@ export default function App() {
         <a aria-current={section==='inspiration'?'page':undefined} href="#inspiration">Inspiration</a>
         <a aria-current={['trip','trips'].includes(section)?'page':undefined} href="#trips">My trips</a>
         {user?.role==='ADMIN'&&<a href="#admin">Admin</a>}
-        <select aria-label="Planning currency" title="Planning amounts convert using published or sample rates. Saved trips keep their currency." value={section==='trip'&&trip?trip.preferences.currency:p.currency}
+        <select aria-label="Planning currency" title="Planning amounts convert using published or dated offline rates. Saved trips keep their currency." value={section==='trip'&&trip?trip.preferences.currency:p.currency}
           disabled={busy||section==='trip'} onChange={e=>currency(e.target.value)}>{currencies.map(c=><option key={c}>{c}</option>)}</select>
         {user?<details className="profile"><summary>{user.name}</summary><section className="panel">
           {user.email}<a aria-current={section==='trips'?'page':undefined} href="#trips">Saved places</a>
@@ -324,7 +324,7 @@ export default function App() {
     {busy&&<div className="loading" role="status">{section==='city'||section==='explore'?'Building your trip…':section==='login'||register?'Signing in…':'Loading…'}</div>}
     {error&&!register&&section!=='login'&&<div role="alert" className="warn notice">{error} <button className="chip" onClick={()=>fail('')}>Dismiss</button></div>}
     <main id="content" tabIndex={-1} aria-busy={busy} key={section==='inspiration'?section:page}>
-    {['how','about','sources','privacy'].includes(section)&&<Information section={section} provider={provider}/>}
+    {['how','about','sources','privacy'].includes(section)&&<Information section={section} provider={provider} user={user} deleted={()=>{clear();go('home')}} onStatus={status}/>}
     {(busy||catalog==='loading')&&section==='city'&&!detail&&<Skeletons count={2}/>}
     {busy&&['trip','trips'].includes(section)&&!trip&&<div className="skeleton" aria-hidden="true"/>}
     {section==='inspiration'&&<>{catalog!=='ready'&&catalog!=='loading'&&<LocalNote/>}<Collections cities={cities} topic={id} full/></>}

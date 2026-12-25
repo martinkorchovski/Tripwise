@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import './product.css'
 import './dark.css'
+import './upgrade.css'
 import {initTheme} from './theme'
 import App from './App.jsx'
 

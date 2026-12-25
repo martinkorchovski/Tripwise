@@ -7,6 +7,7 @@ Use http://127.0.0.1:8080 directly or /api through Vite. JSON request bodies use
 | POST /auth/register | Public | firstName, lastName, email and password. Returns public profile |
 | POST /auth/login | Public | email and password. Returns token and user |
 | GET /auth/me | Member | Current profile |
+| DELETE /auth/me | Traveller | JSON body containing current password. Permanently deletes the authenticated profile, saved trips, checklists and favourites in one transaction. |
 | POST /auth/logout | Member | Invalidate all current sessions |
 | GET /destinations, /destinations/{id} | Public | City list or details |
 | GET /attractions, /attractions/{id} | Public | Optional destinationId query on list |
@@ -73,8 +74,9 @@ The last travel date is startDate plus days minus one. Days must be 1–14, trav
 |---|---|---|
 | GET /providers | Public | Feature configuration and currency source, rate and publication date where available |
 | GET /providers/places?q=Lisbon | Public | Explicit departure lookup, empty on failure or disabled |
+| GET /providers/connections?from=Zurich&to=Milan&date=YYYY-MM-DD | Public | Timetable rows and fetch timestamp, no fares |
 | GET /providers/weather/{city} | Public | Current city forecast data and fetch timestamp or unavailable flag |
-| POST /providers/route | Public | Body with points array of 2–30 latitude and longitude objects. Optional OSRM driving route |
+| POST /providers/route | Public | Body with points array of 2–30 latitude and longitude objects. Optional OSRM driving route. Set publicRoute to true for enabled FOSSGIS and walking to true for foot routing |
 | GET /saved | Member | Private cities and sights |
 | PUT /saved/cities/{id}?add=true | Member | Save a city. Use false to remove |
 | PUT /saved/sights/{id}?add=true | Member | Save a sight. Use false to remove |
@@ -85,7 +87,7 @@ The last travel date is startDate plus days minus one. Days must be 1–14, trav
 
 Supported currencies are EUR, USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD. The optional journey object contains origin coordinates, airport notes and Economy, Premium or Business cabin. Cabin factors on demonstration fares are 1, 1.45 and 2.5 respectively. Only a separate explicit test flight search sends airport codes to Duffel. Plan dailyCosts contains one group amount per day. Summary exchange identifies the rate used. Print and calendar generation use the already authorized trip view on the client. No public export links are created.
 
-The login and registration endpoints share an in-memory per-address limit of 20 calls per minute and return 429 when exceeded. Behind Vite or another proxy many users may appear as one address. Review trusted proxy configuration and add an external shared limiter before public deployment.
+New registrations require 15 characters with a 72-byte UTF-8 maximum. Existing login minimums are unchanged. Tokens include the database account ID and session version. Provider requests under /providers/ share 20 calls per minute per address. Public recommendations and trip previews share 90. The login, registration and account deletion endpoints share an in-memory per-address limit of 20 calls per minute and return 429 when exceeded. Behind Vite or another proxy many users may appear as one address. Review trusted proxy configuration and add an external shared limiter before public deployment.
 
 ## Travel comparison responses
 

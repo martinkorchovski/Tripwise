@@ -21,7 +21,7 @@ test('city search ignores case, accents and known aliases',()=>{
 test('currency converts monetary inputs using rates relative to EUR',()=>{
   const p={...initial,fuelPrice:2,extras:40,parking:5,tolls:12}
   const next=convert(p,'MKD')
-  for(const k of ['budget','fuelPrice','extras','parking','tolls'])assert.equal(next[k],p[k]*61.5)
+  for(const k of ['budget','fuelPrice','extras','parking','tolls'])assert.equal(next[k],Math.round(p[k]*61.621*100)/100)
   for(const k of ['roadKm','days','consumption','contingency'])assert.equal(next[k],p[k])
   assert.deepEqual(convert(next,'EUR'),p)
   assert.equal(convert(p,'USD',{USD:{value:1.2}}).budget,1800)
@@ -60,8 +60,8 @@ test('manual totals follow currency and stay bound to their destination and type
   assert.equal(summary.journey.total,100)
   assert.notEqual(preview(city,{...p,stay:'Hotel'}).plan.summary.stay.source,'User entered')
   assert.notEqual(preview(editorial[1],p).plan.summary.stay.source,'User entered')
-  assert.equal(convert(p,'MKD').prices.stayTotal,9840)
-  assert.equal(convert(p,'MKD').prices.travelTotal,6150)
+  assert.equal(convert(p,'MKD').prices.stayTotal,9859.36)
+  assert.equal(convert(p,'MKD').prices.travelTotal,6162.1)
 })
 test('accommodation searches match the chosen property type and dates',()=>{
   const providers={Hotel:['Expedia'],Guesthouse:[],Hostel:['Hostelworld'],Apartment:['Airbnb'],Resort:['Expedia']}

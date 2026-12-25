@@ -1,0 +1,902 @@
+{
+  "Rome": {
+    "Hotel": {
+      "file": "stays/collection/rome-hotel.jpg",
+      "subject": "Cozy, minimalist bedroom with neutral colors and natural light",
+      "source": "https://unsplash.com/photos/cozy-minimalist-bedroom-with-neutral-colors-and-natural-light-eSfNJWiJowg"
+    },
+    "Apartment": {
+      "file": "stays/collection/rome-apartment.jpg",
+      "subject": "Modern living room with stairs and a sofa",
+      "source": "https://unsplash.com/photos/modern-living-room-with-stairs-and-a-sofa-c3FMTjT1pfo"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/rome-guesthouse.jpg",
+      "subject": "Courtyard with arched walkways and potted plants",
+      "source": "https://unsplash.com/photos/courtyard-with-arched-walkways-and-potted-plants-GZTyox6nfRw"
+    },
+    "Resort": {
+      "file": "stays/collection/rome-resort.jpg",
+      "subject": "Infinity pool overlooking mountains at a modern luxury resort",
+      "source": "https://unsplash.com/photos/infinity-pool-overlooking-mountains-at-a-modern-luxury-resort-R4zdwYplZJ4"
+    },
+    "Hostel": {
+      "file": "stays/collection/rome-hostel.jpg",
+      "subject": "Bunk beds fill a dimly lit dormitory room",
+      "source": "https://unsplash.com/photos/bunk-beds-fill-a-dimly-lit-dormitory-room-ypE9DgHdEYo"
+    }
+  },
+  "Barcelona": {
+    "Hotel": {
+      "file": "stays/collection/barcelona-hotel.jpg",
+      "subject": "Elegant hotel room with a view of the sea",
+      "source": "https://unsplash.com/photos/elegant-hotel-room-with-a-view-of-the-sea-3gdMevwmb1U"
+    },
+    "Apartment": {
+      "file": "stays/collection/barcelona-apartment.jpg",
+      "subject": "Sunny modern apartment living room with balcony and kitchen counter",
+      "source": "https://unsplash.com/photos/sunny-modern-apartment-living-room-with-balcony-and-kitchen-counter-eDKrWCFn8is"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/barcelona-guesthouse.jpg",
+      "subject": "Courtyard with arches, columns, and blooming flowers",
+      "source": "https://unsplash.com/photos/courtyard-with-arches-columns-and-blooming-flowers-aHgR4NTWHCA"
+    },
+    "Resort": {
+      "file": "stays/collection/barcelona-resort.jpg",
+      "subject": "Rooftop pool overlooking city buildings on a sunny day",
+      "source": "https://unsplash.com/photos/rooftop-pool-overlooking-city-buildings-on-a-sunny-day-GoQjOQ69V5Q"
+    },
+    "Hostel": {
+      "file": "stays/collection/barcelona-hostel.jpg",
+      "subject": "A bedroom with a bunk bed and a desk",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-bunk-bed-and-a-desk-AXrHP0zjcBw"
+    }
+  },
+  "Prague": {
+    "Hotel": {
+      "file": "stays/collection/prague-hotel.jpg",
+      "subject": "Ornate hotel building with a unique roof under blue sky",
+      "place": "Prague",
+      "source": "https://unsplash.com/photos/ornate-hotel-building-with-a-unique-roof-under-blue-sky-RQgsHXeW7_U"
+    },
+    "Apartment": {
+      "file": "stays/collection/prague-apartment.jpg",
+      "subject": "Modern kitchen with island and seating area",
+      "source": "https://unsplash.com/photos/modern-kitchen-with-island-and-seating-area-9BXpRwURa4U"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/prague-guesthouse.jpg",
+      "subject": "A cozy bedroom with a queen-size bed and window",
+      "source": "https://unsplash.com/photos/a-cozy-bedroom-with-a-queen-size-bed-and-window-xbgq_lL7lzI"
+    },
+    "Resort": {
+      "file": "stays/collection/prague-resort.jpg",
+      "subject": "Indoor swimming pool with exercise bikes",
+      "source": "https://unsplash.com/photos/a-large-indoor-swimming-pool-in-a-building-WL-OWCmg0zY"
+    },
+    "Hostel": {
+      "file": "stays/collection/prague-hostel.jpg",
+      "subject": "A bedroom with a bunk bed and a couch",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-bunk-bed-and-a-couch-WcTRRzemPNc"
+    }
+  },
+  "Innsbruck": {
+    "Hotel": {
+      "file": "stays/collection/innsbruck-hotel.jpg",
+      "subject": "Luxurious hotel room with balcony overlooking trees",
+      "source": "https://unsplash.com/photos/luxurious-hotel-room-with-balcony-overlooking-trees-IZ8akRW_5BY"
+    },
+    "Apartment": {
+      "file": "stays/collection/innsbruck-apartment.jpg",
+      "subject": "Cozy living room with wood-burning stove",
+      "source": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-fire-place-UaWBQiB-vfI"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/innsbruck-guesthouse.jpg",
+      "subject": "Rustic bedroom with wood paneled walls",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-bed-and-a-mirror-DuzoUrpdhUA"
+    },
+    "Resort": {
+      "file": "stays/collection/innsbruck-resort.jpg",
+      "subject": "Person swimming in rectangular garden pool",
+      "source": "https://unsplash.com/photos/a-pool-surrounded-by-trees-YBYghPHGVx0"
+    },
+    "Hostel": {
+      "file": "stays/collection/innsbruck-hostel.jpg",
+      "subject": "A bedroom with a bunk bed and a desk",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-bunk-bed-and-a-desk-bjJP4WMT4Kk"
+    }
+  },
+  "Ubud": {
+    "Hotel": {
+      "file": "stays/collection/ubud-hotel.jpg",
+      "subject": "Cozy bedroom with large window overlooking lush greenery",
+      "source": "https://unsplash.com/photos/cozy-bedroom-with-large-window-overlooking-lush-greenery-RAXD1BlJmSs"
+    },
+    "Apartment": {
+      "file": "stays/collection/ubud-apartment.jpg",
+      "subject": "Lounge area with swimming pool view",
+      "place": "Ubud",
+      "source": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-large-window-clzNiSBuVAM"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/ubud-guesthouse.jpg",
+      "subject": "Canopy bed in rustic bedroom",
+      "source": "https://unsplash.com/photos/canopy-bed-in-rustic-bedroom-diNcGNMabFI"
+    },
+    "Resort": {
+      "file": "stays/collection/ubud-resort.jpg",
+      "subject": "A bird's eye view of a resort surrounded by trees",
+      "place": "Ubud",
+      "source": "https://unsplash.com/photos/a-birds-eye-view-of-a-resort-surrounded-by-trees-Qwqm8oND8SM"
+    },
+    "Hostel": {
+      "file": "stays/collection/ubud-hostel.jpg",
+      "subject": "A room filled with lots of bunk beds next to a window",
+      "source": "https://unsplash.com/photos/a-room-filled-with-lots-of-bunk-beds-next-to-a-window-TzMGehZmocI"
+    }
+  },
+  "Hurghada": {
+    "Hotel": {
+      "file": "stays/collection/hurghada-hotel.jpg",
+      "subject": "Hotel room with sea view balcony",
+      "source": "https://unsplash.com/photos/hotel-room-with-sea-view-balcony-sB8Oq8hH0hw"
+    },
+    "Apartment": {
+      "file": "stays/collection/hurghada-apartment.jpg",
+      "subject": "Bright living room with kitchen and dining area",
+      "source": "https://unsplash.com/photos/bright-living-room-with-kitchen-and-dining-area-JkBjDOal0nA"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/hurghada-guesthouse.jpg",
+      "subject": "Bright bedroom with white beds",
+      "source": "https://unsplash.com/photos/a-bedroom-with-two-beds-and-a-rug-on-the-floor-2zJlQUp_-ZQ"
+    },
+    "Resort": {
+      "file": "stays/collection/hurghada-resort.jpg",
+      "subject": "A bird's eye view of a resort on the water",
+      "place": "Hurghada",
+      "source": "https://unsplash.com/photos/a-birds-eye-view-of-a-resort-on-the-water-4wB6TZFvMHQ"
+    },
+    "Hostel": {
+      "file": "stays/collection/hurghada-hostel.jpg",
+      "subject": "Clean, well-lit room with several neatly made beds",
+      "source": "https://unsplash.com/photos/clean-well-lit-room-with-several-neatly-made-beds-0xJJ2k72AQs"
+    }
+  },
+  "New York": {
+    "Hotel": {
+      "file": "stays/collection/new-york-hotel.jpg",
+      "subject": "A view of a city from a bedroom window",
+      "place": "New York",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-bedroom-window-Pvyue6LixGY"
+    },
+    "Apartment": {
+      "file": "stays/collection/new-york-apartment.jpg",
+      "subject": "Modern living room with large windows and city view",
+      "source": "https://unsplash.com/photos/modern-living-room-with-large-windows-and-city-view-r9iAXCuSejo"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/new-york-guesthouse.jpg",
+      "subject": "A cozy bedroom with soft natural light",
+      "source": "https://unsplash.com/photos/a-cozy-bedroom-with-soft-natural-light-5VJ-R00x5J8"
+    },
+    "Resort": {
+      "file": "stays/collection/new-york-resort.jpg",
+      "subject": "A rooftop pool offers city views and relaxation",
+      "source": "https://unsplash.com/photos/a-rooftop-pool-offers-city-views-and-relaxation-UJ9bJxa3DdA"
+    },
+    "Hostel": {
+      "file": "stays/collection/new-york-hostel.jpg",
+      "subject": "A long row of bunk beds in a room",
+      "source": "https://unsplash.com/photos/a-long-row-of-bunk-beds-in-a-room-48xm3NIBdZ0"
+    }
+  },
+  "Rio de Janeiro": {
+    "Hotel": {
+      "file": "stays/collection/rio-de-janeiro-hotel.jpg",
+      "subject": "A bedroom with a view of the ocean",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-view-of-the-ocean-AMDFVRlTlAU"
+    },
+    "Apartment": {
+      "file": "stays/collection/rio-de-janeiro-apartment.jpg",
+      "subject": "A living room with a large window and a view of the city",
+      "source": "https://unsplash.com/photos/a-living-room-with-a-large-window-and-a-view-of-the-city-_fFsBNezmTc"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/rio-de-janeiro-guesthouse.jpg",
+      "subject": "Courtyard with fountain and lush tropical plants",
+      "source": "https://unsplash.com/photos/courtyard-with-fountain-and-lush-tropical-plants-pz_KJnCoMyg"
+    },
+    "Resort": {
+      "file": "stays/collection/rio-de-janeiro-resort.jpg",
+      "subject": "People in infinity pool in Rio",
+      "place": "Rio de Janeiro",
+      "source": "https://unsplash.com/photos/a-couple-sitting-on-the-edge-of-a-swimming-pool-overlooking-a-crowded-beach-and-a-deep-blue-sea-LTwmGm1WXaM"
+    },
+    "Hostel": {
+      "file": "stays/collection/rio-de-janeiro-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Alojamiento_Parque_Andresito_detalle_dormitorios_vista.jpg",
+      "author": "Fedaro",
+      "license": "CC BY-SA 4.0",
+      "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "Sydney": {
+    "Hotel": {
+      "file": "stays/collection/sydney-hotel.jpg",
+      "subject": "Luxurious hotel room with two beds and city view",
+      "source": "https://unsplash.com/photos/luxurious-hotel-room-with-two-beds-and-city-view-jbwrqHBZPUY"
+    },
+    "Apartment": {
+      "file": "stays/collection/sydney-apartment.jpg",
+      "subject": "A balcony with a table and chairs and a view of the city",
+      "source": "https://unsplash.com/photos/a-balcony-with-a-table-and-chairs-and-a-view-of-the-city-EcYoh-1hKkc"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/sydney-guesthouse.jpg",
+      "subject": "Villa with thatched umbrellas in garden",
+      "source": "https://unsplash.com/photos/villa-with-thatched-umbrellas-in-garden-PsaT7gge9UM"
+    },
+    "Resort": {
+      "file": "stays/collection/sydney-resort.jpg",
+      "subject": "Rooftop swimming pool with lounge chairs and city view",
+      "source": "https://unsplash.com/photos/rooftop-swimming-pool-with-lounge-chairs-and-city-view-8t1DBxwZ-LU"
+    },
+    "Hostel": {
+      "file": "stays/collection/sydney-hostel.jpg",
+      "subject": "A bedroom with bunk beds and a window",
+      "source": "https://unsplash.com/photos/a-bedroom-with-bunk-beds-and-a-window-f2nUxTagfIQ"
+    }
+  },
+  "Kyoto": {
+    "Hotel": {
+      "file": "stays/collection/kyoto-hotel.jpg",
+      "subject": "A room with a large window and a table with a vase on it",
+      "source": "https://unsplash.com/photos/a-room-with-a-large-window-and-a-table-with-a-vase-on-it-DT8P2mZ27cc"
+    },
+    "Apartment": {
+      "file": "stays/collection/kyoto-apartment.jpg",
+      "subject": "Spacious living room with beige sofas",
+      "source": "https://unsplash.com/photos/spacious-living-room-with-beige-sofas-mj1VcrVMs4g"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/kyoto-guesthouse.jpg",
+      "subject": "Traditional japanese room with open doorway to garden",
+      "place": "Kyoto",
+      "source": "https://unsplash.com/photos/traditional-japanese-room-with-open-doorway-to-garden-96tG_FDCBw8"
+    },
+    "Resort": {
+      "file": "stays/collection/kyoto-resort.jpg",
+      "subject": "A large indoor swimming pool in a house",
+      "source": "https://unsplash.com/photos/a-large-indoor-swimming-pool-in-a-house-UetcyJyB1W4"
+    },
+    "Hostel": {
+      "file": "stays/collection/kyoto-hostel.jpg",
+      "subject": "Wooden bunk beds in dim room",
+      "source": "https://unsplash.com/photos/brown-wooden-bunk-beds-kT-ZyaiwBe0"
+    }
+  },
+  "Lisbon": {
+    "Hotel": {
+      "file": "stays/collection/lisbon-hotel.jpg",
+      "subject": "A bedroom with a large bed and a door leading to a balcony",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-large-bed-and-a-door-leading-to-a-balcony-Jd12dooS5Rs"
+    },
+    "Apartment": {
+      "file": "stays/collection/lisbon-apartment.jpg",
+      "subject": "Modern open-plan living room and kitchen with balcony access",
+      "source": "https://unsplash.com/photos/modern-open-plan-living-room-and-kitchen-with-balcony-access-xdxCPupHXRo"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/lisbon-guesthouse.jpg",
+      "subject": "Wooden bistro set on balcony",
+      "source": "https://unsplash.com/photos/a-small-balcony-with-a-table-and-chairs-bmC3ps4i3X4"
+    },
+    "Resort": {
+      "file": "stays/collection/lisbon-resort.jpg",
+      "subject": "Rooftop swimming pool and lounge area with umbrellas",
+      "source": "https://unsplash.com/photos/rooftop-swimming-pool-and-lounge-area-with-umbrellas-Hg3ebVbSzsc"
+    },
+    "Hostel": {
+      "file": "stays/collection/lisbon-hostel.jpg",
+      "subject": "A bedroom with two beds and a window",
+      "source": "https://unsplash.com/photos/a-bedroom-with-two-beds-and-a-window-9xTLnJZL6PI"
+    }
+  },
+  "Cape Town": {
+    "Hotel": {
+      "file": "stays/collection/cape-town-hotel.jpg",
+      "subject": "Hotel room with bay view window",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-large-window-overlooking-a-body-of-water-OjX9PWvbarc"
+    },
+    "Apartment": {
+      "file": "stays/collection/cape-town-apartment.jpg",
+      "subject": "Modern living room with large window and city view",
+      "source": "https://unsplash.com/photos/modern-living-room-with-large-window-and-city-view-keYaaAL4aho"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/cape-town-guesthouse.jpg",
+      "subject": "Bedroom with two windows and a cozy bed",
+      "source": "https://unsplash.com/photos/bedroom-with-two-windows-and-a-cozy-bed-28SK0CIr2Sg"
+    },
+    "Resort": {
+      "file": "stays/collection/cape-town-resort.jpg",
+      "subject": "Infinity pool overlooking misty mountains and distant town",
+      "source": "https://unsplash.com/photos/infinity-pool-overlooking-misty-mountains-and-distant-town-IAd1oQ6OdkU"
+    },
+    "Hostel": {
+      "file": "stays/collection/cape-town-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:6bed_rm_D12(4).JPG",
+      "author": "HKYHA",
+      "license": "CC BY-SA 4.0",
+      "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "Nice": {
+    "Hotel": {
+      "file": "stays/collection/nice-hotel.jpg",
+      "subject": "A view of the ocean from a balcony of a hotel",
+      "source": "https://unsplash.com/photos/a-view-of-the-ocean-from-a-balcony-of-a-hotel-KKpHmVbTR5o"
+    },
+    "Apartment": {
+      "file": "stays/collection/nice-apartment.jpg",
+      "subject": "Sunlit living room with grey sofas",
+      "source": "https://unsplash.com/photos/a-living-room-with-a-large-window-MM7nD2FjI3U"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/nice-guesthouse.jpg",
+      "subject": "Courtyard with tiled fountain and potted plants",
+      "source": "https://unsplash.com/photos/courtyard-with-tiled-fountain-and-potted-plants-nPJPiwx7k-o"
+    },
+    "Resort": {
+      "file": "stays/collection/nice-resort.jpg",
+      "subject": "Luxury resort swimming pool with sun loungers and terraced landscaping",
+      "source": "https://unsplash.com/photos/luxury-resort-swimming-pool-with-sun-loungers-and-terraced-landscaping-YDHVZK5YZb8"
+    },
+    "Hostel": {
+      "file": "stays/collection/nice-hostel.jpg",
+      "subject": "Twin beds in cozy bedroom",
+      "source": "https://unsplash.com/photos/twin-beds-in-cozy-bedroom-HXrFD8dOxBI"
+    }
+  },
+  "Sofia": {
+    "Hotel": {
+      "file": "stays/collection/sofia-hotel.jpg",
+      "subject": "A living room with a couch and a table",
+      "place": "DOT Hotel, Sofia",
+      "source": "https://unsplash.com/photos/a-living-room-with-a-couch-and-a-table-dDWeZLYXrE8"
+    },
+    "Apartment": {
+      "file": "stays/collection/sofia-apartment.jpg",
+      "subject": "A view of a city from an apartment building",
+      "place": "Vitosha, Sofia",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-an-apartment-building-lNqxze0ngQM"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/sofia-guesthouse.jpg",
+      "subject": "A cozy bedroom with a wooden bed and nightstand",
+      "source": "https://unsplash.com/photos/a-cozy-bedroom-with-a-wooden-bed-and-nightstand-aRi-pNH82rQ"
+    },
+    "Resort": {
+      "file": "stays/collection/sofia-resort.jpg",
+      "subject": "A large indoor swimming pool with a skylight",
+      "source": "https://unsplash.com/photos/a-large-indoor-swimming-pool-with-a-skylight-NWyPgP3j63s"
+    },
+    "Hostel": {
+      "file": "stays/collection/sofia-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Carmel_Yout_Hostel_P1010637.JPG",
+      "author": "deror_avi",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Ohrid": {
+    "Hotel": {
+      "file": "stays/collection/ohrid-hotel.jpg",
+      "subject": "A bedroom with a large bed and a large window",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-large-bed-and-a-large-window-QaRyLFXQKDc"
+    },
+    "Apartment": {
+      "file": "stays/collection/ohrid-apartment.jpg",
+      "subject": "Modern bedroom with a desk and city view",
+      "source": "https://unsplash.com/photos/modern-bedroom-with-a-desk-and-city-view-t8kYx7Xvy0U"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/ohrid-guesthouse.jpg",
+      "subject": "Elegant villa with manicured gardens by a lake",
+      "source": "https://unsplash.com/photos/elegant-villa-with-manicured-gardens-by-a-lake-8oOPN5I_d2A"
+    },
+    "Resort": {
+      "file": "stays/collection/ohrid-resort.jpg",
+      "subject": "Swimming pool on mountain terrace",
+      "source": "https://unsplash.com/photos/a-pool-with-a-mountain-in-the-background-NEnYF8HK7FY"
+    },
+    "Hostel": {
+      "file": "stays/collection/ohrid-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Hostelsmile2.jpg",
+      "author": "Vladislav Tomic",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Athens": {
+    "Hotel": {
+      "file": "stays/collection/athens-hotel.jpg",
+      "subject": "Modern hotel room with two beds and large windows",
+      "source": "https://unsplash.com/photos/modern-hotel-room-with-two-beds-and-large-windows-pe1xVjJJlE4"
+    },
+    "Apartment": {
+      "file": "stays/collection/athens-apartment.jpg",
+      "subject": "A balcony with columns and a view of the city",
+      "place": "Athens",
+      "source": "https://unsplash.com/photos/a-balcony-with-columns-and-a-view-of-the-city-wYZk4g92fsc"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/athens-guesthouse.jpg",
+      "subject": "Rustic bed frame made of natural branches in a bedroom",
+      "source": "https://unsplash.com/photos/rustic-bed-frame-made-of-natural-branches-in-a-bedroom-YeS-jSQI148"
+    },
+    "Resort": {
+      "file": "stays/collection/athens-resort.jpg",
+      "subject": "A beautiful infinity pool overlooking the sea and white buildings",
+      "source": "https://unsplash.com/photos/a-beautiful-infinity-pool-overlooking-the-sea-and-white-buildings-39pUYrUDrEc"
+    },
+    "Hostel": {
+      "file": "stays/collection/athens-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Carmel_Yout_Hostel_P1010630.JPG",
+      "author": "deror_avi",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Paris": {
+    "Hotel": {
+      "file": "stays/collection/paris-hotel.jpg",
+      "subject": "Bedroom with green walls and mirror",
+      "place": "Paris",
+      "source": "https://unsplash.com/photos/well-arrange-room-Bj_rcSC5XfE"
+    },
+    "Apartment": {
+      "file": "stays/collection/paris-apartment.jpg",
+      "subject": "Modern living room with gray sectional and plants",
+      "source": "https://unsplash.com/photos/modern-living-room-with-gray-sectional-and-plants-BxbIMDrSmOI"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/paris-guesthouse.jpg",
+      "subject": "Cozy bedroom with bed, window, and hanging plants",
+      "source": "https://unsplash.com/photos/cozy-bedroom-with-bed-window-and-hanging-plants-rS0d3l1YRgI"
+    },
+    "Resort": {
+      "file": "stays/collection/paris-resort.jpg",
+      "subject": "Indoor swimming pool with lounge chairs and large windows",
+      "source": "https://unsplash.com/photos/indoor-swimming-pool-with-lounge-chairs-and-large-windows-1DKlZVunUNM"
+    },
+    "Hostel": {
+      "file": "stays/collection/paris-hostel.jpg",
+      "subject": "Bunk bed with desk in bedroom",
+      "source": "https://unsplash.com/photos/a-bedroom-with-two-bunk-beds-and-a-desk--I-C7qtq1oY"
+    }
+  },
+  "London": {
+    "Hotel": {
+      "file": "stays/collection/london-hotel.jpg",
+      "subject": "The st. pancras renaissance hotel in london",
+      "place": "St Pancras Renaissance Hotel, London",
+      "source": "https://unsplash.com/photos/the-st-pancras-renaissance-hotel-in-london-dXoS0xSAtig"
+    },
+    "Apartment": {
+      "file": "stays/collection/london-apartment.jpg",
+      "subject": "Living room with patterned pendant light",
+      "source": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-fire-place-3zpFx4JIVuc"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/london-guesthouse.jpg",
+      "subject": "A vintage bedroom with a metal bed frame and window",
+      "source": "https://unsplash.com/photos/a-vintage-bedroom-with-a-metal-bed-frame-and-window-1yv5NSV0B-Y"
+    },
+    "Resort": {
+      "file": "stays/collection/london-resort.jpg",
+      "subject": "Indoor pool area with large windows overlooking city",
+      "source": "https://unsplash.com/photos/indoor-pool-area-with-large-windows-overlooking-city-LImYMb173PI"
+    },
+    "Hostel": {
+      "file": "stays/collection/london-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Planet_Traveler_Hostel_in_Toronto_(54586286551).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0",
+      "link": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "Berlin": {
+    "Hotel": {
+      "file": "stays/collection/berlin-hotel.jpg",
+      "subject": "A view of a hotel room through a doorway",
+      "source": "https://unsplash.com/photos/a-view-of-a-hotel-room-through-a-doorway-7pyGzYhVSGc"
+    },
+    "Apartment": {
+      "file": "stays/collection/berlin-apartment.jpg",
+      "subject": "Berlin skyline from concrete balcony",
+      "place": "Berlin",
+      "source": "https://unsplash.com/photos/berlin-skyline-from-concrete-balcony-eVMOtpQj90s"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/berlin-guesthouse.jpg",
+      "subject": "A cozy wooden bedroom with modern design",
+      "source": "https://unsplash.com/photos/a-cozy-wooden-bedroom-with-modern-design-aH_EykwSvFk"
+    },
+    "Resort": {
+      "file": "stays/collection/berlin-resort.jpg",
+      "subject": "Indoor swimming pool with lounge chairs in background",
+      "source": "https://unsplash.com/photos/indoor-swimming-pool-with-lounge-chairs-in-background-xsrNukGoNz8"
+    },
+    "Hostel": {
+      "file": "stays/collection/berlin-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Cleveland_Hostel_room.jpg",
+      "author": "Sumanah",
+      "license": "CC BY-SA 4.0",
+      "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "Vienna": {
+    "Hotel": {
+      "file": "stays/collection/vienna-hotel.jpg",
+      "subject": "Modern bedroom with large bed and marble accent wall",
+      "source": "https://unsplash.com/photos/modern-bedroom-with-large-bed-and-marble-accent-wall-9QhyuOeu3Ik"
+    },
+    "Apartment": {
+      "file": "stays/collection/vienna-apartment.jpg",
+      "subject": "A kitchen and living room in a one bedroom apartment",
+      "source": "https://unsplash.com/photos/a-kitchen-and-living-room-in-a-one-bedroom-apartment-OqZaRVv3_zE"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/vienna-guesthouse.jpg",
+      "subject": "Dimly lit bedroom with sunlight through window",
+      "source": "https://unsplash.com/photos/dimly-lit-bedroom-with-sunlight-through-window-D2QjyBiACmY"
+    },
+    "Resort": {
+      "file": "stays/collection/vienna-resort.jpg",
+      "subject": "A large indoor swimming pool with lounge chairs and an umbrella",
+      "source": "https://unsplash.com/photos/a-large-indoor-swimming-pool-with-lounge-chairs-and-an-umbrella-c1sCNK-AalE"
+    },
+    "Hostel": {
+      "file": "stays/collection/vienna-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Beds_in_Coniston_Copper_mine_youth_hostel_in_2016.jpg",
+      "author": "Victuallers",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Madrid": {
+    "Hotel": {
+      "file": "stays/collection/madrid-hotel.jpg",
+      "subject": "Cozy hotel bedroom with a large bed and warm lighting",
+      "source": "https://unsplash.com/photos/cozy-hotel-bedroom-with-a-large-bed-and-warm-lighting-TFXCpP5V3Ds"
+    },
+    "Apartment": {
+      "file": "stays/collection/madrid-apartment.jpg",
+      "subject": "Modern living room with large windows and city view",
+      "source": "https://unsplash.com/photos/modern-living-room-with-large-windows-and-city-view-4yrFRvj_3ms"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/madrid-guesthouse.jpg",
+      "subject": "Courtyard entrance with chairs and plants",
+      "source": "https://unsplash.com/photos/courtyard-entrance-with-chairs-and-plants-MNuJUO-C9Uk"
+    },
+    "Resort": {
+      "file": "stays/collection/madrid-resort.jpg",
+      "subject": "Rooftop pool with city skyline at sunset",
+      "source": "https://unsplash.com/photos/rooftop-pool-with-city-skyline-at-sunset-P5-kfmTJvMI"
+    },
+    "Hostel": {
+      "file": "stays/collection/madrid-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Alojamiento_Parque_Andresito_detalle_dormitorios.jpg",
+      "author": "Fedaro",
+      "license": "CC BY-SA 4.0",
+      "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "Amsterdam": {
+    "Hotel": {
+      "file": "stays/collection/amsterdam-hotel.jpg",
+      "subject": "Grand hotel building reflected in calm water under blue sky",
+      "place": "Amsterdam",
+      "source": "https://unsplash.com/photos/grand-hotel-building-reflected-in-calm-water-under-blue-sky-O7wTHG_cZJc"
+    },
+    "Apartment": {
+      "file": "stays/collection/amsterdam-apartment.jpg",
+      "subject": "A balcony with a table and chairs on it",
+      "source": "https://unsplash.com/photos/a-balcony-with-a-table-and-chairs-on-it-dmN3SY0EUko"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/amsterdam-guesthouse.jpg",
+      "subject": "Dark grey sofa in sunlit living room",
+      "source": "https://unsplash.com/photos/gray-fabric-sofa-inside-room-tWPDKhDaE4k"
+    },
+    "Resort": {
+      "file": "stays/collection/amsterdam-resort.jpg",
+      "subject": "Swimming pool at modern hotel resort",
+      "source": "https://unsplash.com/photos/swimming-pool-at-modern-hotel-resort-J9OOMEugYP8"
+    },
+    "Hostel": {
+      "file": "stays/collection/amsterdam-hostel.jpg",
+      "subject": "A bedroom with bunk beds and a couch",
+      "source": "https://unsplash.com/photos/a-bedroom-with-bunk-beds-and-a-couch-ooxQsJEKqwU"
+    }
+  },
+  "Budapest": {
+    "Hotel": {
+      "file": "stays/collection/budapest-hotel.jpg",
+      "subject": "Luxurious bedroom with modern decor and large windows",
+      "source": "https://unsplash.com/photos/luxurious-bedroom-with-modern-decor-and-large-windows-Xph_EJ-22vE"
+    },
+    "Apartment": {
+      "file": "stays/collection/budapest-apartment.jpg",
+      "subject": "A view of a city from a balcony",
+      "place": "Budapest",
+      "source": "https://unsplash.com/photos/a-view-of-a-city-from-a-balcony-J4aivWnHyWI"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/budapest-guesthouse.jpg",
+      "subject": "Yellow apartment courtyard in Budapest",
+      "place": "Budapest",
+      "source": "https://unsplash.com/photos/yellow-apartment-courtyard-in-budapest-6FDwTUGlhUA"
+    },
+    "Resort": {
+      "file": "stays/collection/budapest-resort.jpg",
+      "subject": "A patio with a pool in the background",
+      "source": "https://unsplash.com/photos/a-patio-with-a-pool-in-the-background-_Lc110dbxPo"
+    },
+    "Hostel": {
+      "file": "stays/collection/budapest-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "place": "Aboriginal Hostel Budapest",
+      "source": "https://commons.wikimedia.org/wiki/File:Aboriginal_Hostel_Budapest.jpg",
+      "author": "Aboriginal Hostel Budapest",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Istanbul": {
+    "Hotel": {
+      "file": "stays/collection/istanbul-hotel.jpg",
+      "subject": "Woman looking at Bosphorus in Istanbul",
+      "place": "Swissôtel, Istanbul",
+      "source": "https://unsplash.com/photos/woman-lying-on-bed-facing-on-body-of-water-RiOhen_OLPs"
+    },
+    "Apartment": {
+      "file": "stays/collection/istanbul-apartment.jpg",
+      "subject": "A balcony with a view of a city",
+      "place": "Istanbul",
+      "source": "https://unsplash.com/photos/a-balcony-with-a-view-of-a-city-tVdqcmqYWxY"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/istanbul-guesthouse.jpg",
+      "subject": "Courtyard with plants and traditional architecture",
+      "source": "https://unsplash.com/photos/courtyard-with-plants-and-traditional-architecture-NvsBWuLRtSM"
+    },
+    "Resort": {
+      "file": "stays/collection/istanbul-resort.jpg",
+      "subject": "Tropical resort swimming pool with palm trees and lounge chairs",
+      "source": "https://unsplash.com/photos/tropical-resort-swimming-pool-with-palm-trees-and-lounge-chairs-xuhFaYmn9SI"
+    },
+    "Hostel": {
+      "file": "stays/collection/istanbul-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Planet_Traveler_Hostel_in_Toronto_(54586286541).jpg",
+      "author": "Daniel from Glasgow, United Kingdom",
+      "license": "CC BY 2.0",
+      "link": "https://creativecommons.org/licenses/by/2.0"
+    }
+  },
+  "Porto": {
+    "Hotel": {
+      "file": "stays/collection/porto-hotel.jpg",
+      "subject": "A hotel room with a bed, desk, chairs and a television",
+      "place": "Porto",
+      "source": "https://unsplash.com/photos/a-hotel-room-with-a-bed-desk-chairs-and-a-television-1EJXSLUfqU0"
+    },
+    "Apartment": {
+      "file": "stays/collection/porto-apartment.jpg",
+      "subject": "A balcony with two chairs and a table",
+      "source": "https://unsplash.com/photos/a-balcony-with-two-chairs-and-a-table-BeSMbdDFxtI"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/porto-guesthouse.jpg",
+      "subject": "Stone house with balcony and red tiled roof",
+      "source": "https://unsplash.com/photos/stone-house-with-balcony-and-red-tiled-roof-OKKTjhTBarc"
+    },
+    "Resort": {
+      "file": "stays/collection/porto-resort.jpg",
+      "subject": "Terraced vineyards on a hillside with a swimming pool",
+      "source": "https://unsplash.com/photos/terraced-vineyards-on-a-hillside-with-a-swimming-pool-QqkLAfS-ZYI"
+    },
+    "Hostel": {
+      "file": "stays/collection/porto-hostel.jpg",
+      "subject": "Two beds in a rustic bedroom with windows",
+      "source": "https://unsplash.com/photos/two-beds-in-a-rustic-bedroom-with-windows-Ph2AIj8vOwo"
+    }
+  },
+  "Milan": {
+    "Hotel": {
+      "file": "stays/collection/milan-hotel.jpg",
+      "subject": "A hotel room with a large bed and a flat screen TV",
+      "source": "https://unsplash.com/photos/a-hotel-room-with-a-large-bed-and-a-flat-screen-tv-xMbzmWROWxE"
+    },
+    "Apartment": {
+      "file": "stays/collection/milan-apartment.jpg",
+      "subject": "A living room filled with furniture and a kitchen",
+      "source": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-kitchen-DS9Xc7AWmwQ"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/milan-guesthouse.jpg",
+      "subject": "Cozy bedroom with a view of nature",
+      "source": "https://unsplash.com/photos/cozy-bedroom-with-a-view-of-nature-GJTyUpC1kSc"
+    },
+    "Resort": {
+      "file": "stays/collection/milan-resort.jpg",
+      "subject": "Rooftop infinity pool overlooking a sprawling cityscape",
+      "source": "https://unsplash.com/photos/rooftop-infinity-pool-overlooking-a-sprawling-cityscape-xPyvA9jjFzw"
+    },
+    "Hostel": {
+      "file": "stays/collection/milan-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:Linz_Youth_Hostel_2006.JPG",
+      "author": "MOs810",
+      "license": "CC BY-SA 4.0",
+      "link": "https://creativecommons.org/licenses/by-sa/4.0"
+    }
+  },
+  "Venice": {
+    "Hotel": {
+      "file": "stays/collection/venice-hotel.jpg",
+      "subject": "Hotel bedroom with stone wall",
+      "source": "https://unsplash.com/photos/hotel-bedroom-with-stone-wall-JQPdhYRLR24"
+    },
+    "Apartment": {
+      "file": "stays/collection/venice-apartment.jpg",
+      "subject": "A living room with a kitchen and dining area",
+      "source": "https://unsplash.com/photos/a-living-room-with-a-kitchen-and-dining-area-m8fEDZE4Gpw"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/venice-guesthouse.jpg",
+      "subject": "Courtyard of a building with tables and chairs",
+      "source": "https://unsplash.com/photos/courtyard-of-a-building-with-tables-and-chairs-D4gx3JaqAaI"
+    },
+    "Resort": {
+      "file": "stays/collection/venice-resort.jpg",
+      "subject": "Wicker sofas on hotel terrace in Zanzibar",
+      "source": "https://unsplash.com/photos/a-view-of-the-ocean-from-a-hotel-balcony-W-z7CM6AMTA"
+    },
+    "Hostel": {
+      "file": "stays/collection/venice-hostel.jpg",
+      "subject": "Bedroom with two beds and large windows overlooking garden",
+      "source": "https://unsplash.com/photos/bedroom-with-two-beds-and-large-windows-overlooking-garden-T0pcSrFn9Qo"
+    }
+  },
+  "Florence": {
+    "Hotel": {
+      "file": "stays/collection/florence-hotel.jpg",
+      "subject": "White bed in rustic wooden bedroom",
+      "source": "https://unsplash.com/photos/white-bed-in-rustic-wooden-bedroom-TODopdGYd0E"
+    },
+    "Apartment": {
+      "file": "stays/collection/florence-apartment.jpg",
+      "subject": "A cozy living room with a couch and decor",
+      "source": "https://unsplash.com/photos/a-cozy-living-room-with-a-couch-and-decor-ODFDOo_y9ns"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/florence-guesthouse.jpg",
+      "subject": "Grand historic villa with formal gardens and trees",
+      "source": "https://unsplash.com/photos/grand-historic-villa-with-formal-gardens-and-trees-1UpaTI9SqQ8"
+    },
+    "Resort": {
+      "file": "stays/collection/florence-resort.jpg",
+      "subject": "Four chairs by a pool overlooking rolling hills",
+      "place": "Il Paluffo, Tuscany",
+      "source": "https://unsplash.com/photos/four-chairs-by-a-pool-overlooking-rolling-hills-0qPy8pYlG1s"
+    },
+    "Hostel": {
+      "file": "stays/collection/florence-hostel.jpg",
+      "subject": "Shared hostel sleeping area",
+      "source": "https://commons.wikimedia.org/wiki/File:LA2_Nyk%C3%B6pings_vandrarhem_room.jpg",
+      "author": "LA2",
+      "license": "CC BY-SA 3.0",
+      "link": "https://creativecommons.org/licenses/by-sa/3.0"
+    }
+  },
+  "Dubrovnik": {
+    "Hotel": {
+      "file": "stays/collection/dubrovnik-hotel.jpg",
+      "subject": "A couple of chairs sitting on top of a patio next to a body of water",
+      "source": "https://unsplash.com/photos/a-couple-of-chairs-sitting-on-top-of-a-patio-next-to-a-body-of-water-4DG2dLLjSfU"
+    },
+    "Apartment": {
+      "file": "stays/collection/dubrovnik-apartment.jpg",
+      "subject": "Cozy living area with sofa and dining table",
+      "source": "https://unsplash.com/photos/cozy-living-area-with-sofa-and-dining-table-rWqafjGwYQM"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/dubrovnik-guesthouse.jpg",
+      "subject": "Hotel room with stone wall",
+      "source": "https://unsplash.com/photos/a-couple-of-beds-sitting-next-to-each-other-in-a-bedroom-2Wqit9jCNeY"
+    },
+    "Resort": {
+      "file": "stays/collection/dubrovnik-resort.jpg",
+      "subject": "A swimming pool with a view of the ocean",
+      "place": "Dubrovnik",
+      "source": "https://unsplash.com/photos/a-swimming-pool-with-a-view-of-the-ocean-tpxXr6iHZa4"
+    },
+    "Hostel": {
+      "file": "stays/collection/dubrovnik-hostel.jpg",
+      "subject": "A room with two beds and a rug on the floor",
+      "source": "https://unsplash.com/photos/a-room-with-two-beds-and-a-rug-on-the-floor-vFXMsnuOMTg"
+    }
+  },
+  "Krakow": {
+    "Hotel": {
+      "file": "stays/collection/krakow-hotel.jpg",
+      "subject": "Modern lounge area with sofa and armchairs",
+      "place": "PURO Hotel, Krakow",
+      "source": "https://unsplash.com/photos/black-metal-framed-beige-padded-sofa-set-inside-room-XTC538P_eWk"
+    },
+    "Apartment": {
+      "file": "stays/collection/krakow-apartment.jpg",
+      "subject": "A living room filled with furniture and a flat screen tv",
+      "source": "https://unsplash.com/photos/a-living-room-filled-with-furniture-and-a-flat-screen-tv-y64AcUTf1qc"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/krakow-guesthouse.jpg",
+      "subject": "A bed sitting in a bedroom next to a window",
+      "source": "https://unsplash.com/photos/a-bed-sitting-in-a-bedroom-next-to-a-window-8XNaO7HpaDo"
+    },
+    "Resort": {
+      "file": "stays/collection/krakow-resort.jpg",
+      "subject": "A man floating in a pool of water",
+      "source": "https://unsplash.com/photos/a-man-floating-in-a-pool-of-water-CgpPxTGLfwU"
+    },
+    "Hostel": {
+      "file": "stays/collection/krakow-hostel.jpg",
+      "subject": "Hotel room with two wooden beds",
+      "source": "https://unsplash.com/photos/black-and-white-bed-linen-uDFjowhAoqk"
+    }
+  },
+  "Copenhagen": {
+    "Hotel": {
+      "file": "stays/collection/copenhagen-hotel.jpg",
+      "subject": "Modern bedroom with wooden headboard",
+      "source": "https://unsplash.com/photos/modern-bedroom-with-wooden-headboard-i3tnvbOD0R8"
+    },
+    "Apartment": {
+      "file": "stays/collection/copenhagen-apartment.jpg",
+      "subject": "Bright living room with large windows overlooking street",
+      "place": "Copenhagen",
+      "source": "https://unsplash.com/photos/bright-living-room-with-large-windows-overlooking-street-5WR0q562X8Q"
+    },
+    "Guesthouse": {
+      "file": "stays/collection/copenhagen-guesthouse.jpg",
+      "subject": "Hotel bedroom with white linens",
+      "source": "https://unsplash.com/photos/a-bedroom-with-a-white-bed-and-a-white-wall-vMagP9dP_c0"
+    },
+    "Resort": {
+      "file": "stays/collection/copenhagen-resort.jpg",
+      "subject": "Infinity pool overlooking city skyline at dusk",
+      "source": "https://unsplash.com/photos/infinity-pool-overlooking-city-skyline-at-dusk--RWieW0kJ1E"
+    },
+    "Hostel": {
+      "file": "stays/collection/copenhagen-hostel.jpg",
+      "subject": "A bedroom with two beds and a desk",
+      "source": "https://unsplash.com/photos/a-bedroom-with-two-beds-and-a-desk-PYDkaPa6eEA"
+    }
+  }
+}

@@ -61,7 +61,7 @@ export function availablePreferences(p,options){
   if(!p.interests?.length)return {...p,interests:[],interestLabels:[]}
   return withInterests(p,labels)
 }
-import {sampleRates as rates} from './planning.js'
+import {sampleRates as rates,snapshotDate} from './planning.js'
 const origins={skopje:[41.998,21.425],london:[51.51,-.13],paris:[48.86,2.35],berlin:[52.52,13.4],madrid:[40.42,-3.7],vienna:[48.21,16.37]}
 const round=n=>Math.round(n*100)/100
 function distance(p,d){
@@ -133,8 +133,8 @@ export function preview(destination,p){
   if(destination.season.split(',').includes(String(Number(p.startDate.slice(5,7)))))reasons.push('Suggested month')
   if(p.climate===destination.climate)reasons.push(p.climate+' climate')
   const warning=[p.transport!=='Any'&&p.transport!==journey.name?'Preferred mode unavailable. Showing '+journey.name+'.':'',
-    remaining<0?'Try a shorter stay, another journey or a cheaper room.':''].filter(Boolean).join(' ')
-  const summary={costs,total,remaining,daily:round(total/p.days),perPerson:round(total/n),percent:round(total*100/p.budget),exchange:{source:'Demo rate',value:rate},
+    remaining<0?'Over budget. Compare the cost breakdown before choosing.':''].filter(Boolean).join(' ')
+  const summary={costs,total,remaining,daily:round(total/p.days),perPerson:round(total/n),percent:round(total*100/p.budget),exchange:{source:'Frankfurter snapshot',date:snapshotDate,value:rate},
     warning,journey,stay,offers:{journeys,stays,source:'Local estimates · '+(direct==null?'Unknown origin, assuming 1,800 km':Math.round(km)+' km straight line')}}
   const rank=(remaining>=0?35:0)+(style?25:0)+(interests.length?15*matches/interests.length:0)+(reasons.includes('Suggested month')?10:0)+(p.climate===destination.climate?10:0)+(journey.minutes<360?5:0)
   return {destination,local:true,score:Math.round(100*rank/(50+(interests.length?15:0)+(p.style==='Any'?0:25)+(p.climate==='Any'?0:10))),reasons,plan:{summary,days:[]}}

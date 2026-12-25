@@ -26,6 +26,15 @@ Use **Preview** on a destination card to see suggested days and the group estima
 
 **Prices are estimates.** Hostel cards show a typical rate and an optional advertised starting rate. The lower price may be unavailable for your dates or group. Use **Update with actual price** in Transport or Stay to enter a quote you found. TripWise updates the budget. Check availability and book directly with the provider.
 
+## Data and privacy
+
+The Windows local profile refreshes [Frankfurter](https://frankfurter.dev/) exchange rates hourly and shows [Open-Meteo](https://open-meteo.com/en/pricing) forecasts for non-commercial use. Sources & estimates shows provider status and the date of each reference rate. If a current quote is unavailable, check the labelled snapshot date before relying on a conversion.
+
+- Select a day in Preview to see its numbered stops. Use the route button for an on-demand walking or driving path. Map lines drawn with dashes are approximate. A route preview does not change the schedule.
+- Open Transport for Swiss and cross-border timetable searches. Confirm stations, prices and availability with the operator. Stay pictures illustrate accommodation categories. Use the linked property search to check exact addresses, rooms, amenities and available dates.
+- To disable automatic external weather and currency requests in PowerShell, set `$env:TRIPWISE_METEO='false'` and `$env:TRIPWISE_RATES='false'` before starting. Set `$env:TRIPWISE_PUBLIC_ROUTES='false'` to hide public routing. Browser images, maps and explicit external searches can still use the network.
+- New traveller passwords require 15 characters and at most 72 UTF-8 bytes. Existing passwords still work. Sign in again after upgrading. In Privacy, travellers can permanently delete their account and linked data after confirming their password.
+
 ## Run locally on Windows
 
 Install Git, JDK 21 or newer and Node.js 24 LTS with npm. Open PowerShell and run these commands the first time.

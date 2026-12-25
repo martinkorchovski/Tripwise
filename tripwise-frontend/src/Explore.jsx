@@ -39,6 +39,9 @@ export function Budget({summary:s,p,showWarning=true,expanded=false,change,busy}
         <small>{Number.isFinite(value)?percent(share):'—'}</small><b>{cash(value)}</b>
       </div>
     })}</div>
+    {p.days>2&&<details><summary>What if I leave a day earlier?</summary>
+      <p>One less night and one less day of food and local travel could save about {cash(((s.costs.Food+s.costs['Local travel'])/p.days+(s.stay.source==='User entered'?0:s.stay.total/(p.days-1)))*(1+p.contingency/100))} including reserve. This keeps tickets, transport and any price you entered fixed. Check new dates before booking.</p>
+    </details>}
     {change&&<details><summary>Adjust budget, extras and reserve</summary>
       <form key={p.currency} className="fields" onSubmit={e=>{
         e.preventDefault()

@@ -17,11 +17,11 @@ export function Field({label,value,onChange,options,type='text',icon,...attrs}){
 }
 const imagery={Innsbruck:'1762440118272-538c4288368b',Hurghada:'1744381581543-d3f9d8ffbdd3',Nice:'1791608288928-fe38282e88df'}
 const captions={Lisbon:'Yellow tram in a historic Lisbon street',Ubud:'Rice terraces near Ubud, Bali',Innsbruck:'Colourful riverside houses below the Alps in Innsbruck',Hurghada:'Sun umbrellas on the beach in Hurghada',Nice:'Promenade des Anglais and the coastline of Nice'}
-export function Photo({city,category=true}){
+export function Photo({city,category=true,hero=false}){
   const image=city.image?.startsWith('https://')?city.image:imagery[city.name]?'https://images.unsplash.com/photo-'+imagery[city.name]+'?auto=format&fit=crop&w=1100&q=80':null
   return <div className="photo">{image&&<img key={image} src={image} alt={captions[city.name]||[city.name,city.country].filter(Boolean).join(', ')}
     srcSet={image.startsWith('https://images.unsplash.com/')&&image.includes('w=1100')?[400,760,1100].map(w=>image.replace('w=1100','w='+w)+' '+w+'w').join(', '):undefined}
-    sizes="(max-width:640px) 93vw, (max-width:1024px) 48vw, 38vw" loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.parentElement.setAttribute("aria-label",city.name+" · illustration")}}/>}
+    sizes={hero?'(max-width:1100px) 94vw, 1000px':'(max-width:640px) 93vw, (max-width:1024px) 48vw, 38vw'} loading={hero?'eager':'lazy'} decoding="async" referrerPolicy="no-referrer" onError={e=>{e.currentTarget.hidden=true;e.currentTarget.parentElement.setAttribute("aria-label",city.name+" · illustration")}}/>}
     {category&&<span>{city.continent}</span>}</div>
 }
 const steps=['Trip details','Choose destination','Your trip']
@@ -101,7 +101,7 @@ export function Form({p,set,cities,categories,submit,quick=false,edit=false}){
     {!quick&&<div className="fields groupCosts">{counter}{budget}
         {choice('transport','Transport',modes,'Train')}{choice('stay','Accommodation',lodging,'bed')}</div>}
     {(!(p.budget>0)||p.budget>1e9)&&<small role="alert">Enter a positive budget up to 1,000,000,000.</small>}
-    {p.currency!=='EUR'&&<small>{provider?.rates?.[p.currency]?.source||'Demo rate'} · Converted from EUR. <a href="#sources">View rates</a></small>}
+    {p.currency!=='EUR'&&<small>{provider?.rates?.[p.currency]?.source||'Frankfurter snapshot'} · Converted from EUR. <a href="#sources">View rates</a></small>}
     {!quick&&<>
       <details className="advanced"><summary>Advanced preferences</summary>
       <div className="fields">

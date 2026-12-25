@@ -1,6 +1,6 @@
 # TripWise provider guide
 
-All planner features run on local catalogue data and demo cost models by default once dependencies have installed. No partner accounts, subscriptions or secrets are included. The browser independently requests Leaflet from unpkg, map tiles from OpenStreetMap and illustrative images from Unsplash. External service documentation was reviewed during development. Network restrictions prevented end-to-end verification of provider calls.
+TripWise calculates local estimates and works without partner credentials. The Windows local profile enables currency refresh, non-commercial weather and on-demand routing. Other profiles default to disabled for these services. Open Sources & estimates to refresh the status display. A successful response timestamp describes the last upstream HTTP/JSON fetch. It does not certify a specific quote or current availability.
 
 **No external API key is needed for the current local application.** The server's JWT_SECRET and PostgreSQL password are application credentials, not provider keys. Live airline and lodging searches are not connected. Reserved partner credentials alone will not change that.
 
@@ -16,7 +16,7 @@ $env:TRIPWISE_OSRM='http://localhost:5000'
 .\start-dev.ps1
 ```
 
-Omit the OSRM variable without an authorized server. Disable both boolean flags or leave them unset for local data only. Inspect GET /providers or open the footer for configuration and exchange sources. Enabled means an adapter is configured. The response for an individual search, rate, map or weather card is authoritative about successful retrieval.
+Omit the OSRM variable without an authorized server. Set TRIPWISE_METEO, TRIPWISE_RATES and TRIPWISE_PUBLIC_ROUTES to false to disable those adapters. Inspect GET /providers or open the footer for configuration and exchange sources. Enabled means an adapter is configured. The response for an individual search, rate, map or weather card is authoritative about successful retrieval.
 
 ## Implemented adapters
 
@@ -24,9 +24,9 @@ Omit the OSRM variable without an authorized server. Disable both boolean flags 
 |---|---|---|
 | [Open-Meteo forecast](https://open-meteo.com/en/docs) | TRIPWISE_METEO enables current model temperature, precipitation, WMO condition and seven local calendar days on destination pages. Half-hour cache. No extrapolation to future travel dates. | Public non-commercial endpoint without a key. [Pricing and limits](https://open-meteo.com/en/pricing) list 600 calls/min, 5,000/hour and 10,000/day. Commercial deployment needs appropriate licensed access and a different endpoint. |
 | [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Same flag. Press Search worldwide to send a departure query of 3–80 characters. Up to eight results with coordinates from GeoNames via Open-Meteo. One-day cache. Local suggestions never send keystrokes. External departures do not add cities to the itinerary catalogue. | Same non-commercial service restrictions. Attribute Open-Meteo and GeoNames. No separate GeoNames key for this integration. |
-| [Frankfurter v2](https://frankfurter.dev/) | TRIPWISE_RATES enables hourly reference-rate retrieval for USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD per EUR. Invalid, future, unavailable or more than seven-day-old rates use labelled demonstration values per currency. EUR is the base. Source and publication date are shown in the budget. | Public no-key reference data. No approval required for the documented API. No guaranteed quota assumed. Respect fair use and underlying data licences. Rates are not executable payment quotes. |
-| [OSRM Route service](https://project-osrm.org/docs/v5.24.0/api/) | TRIPWISE_OSRM is an origin with no path or credentials. Use HTTPS or local HTTP loopback. A driving itinerary sends 2–30 public stop coordinates including the central return. Line geometry, time and length are shown as a separate preview with a six-hour cache. Daily time limits use local estimates. A chosen city can also trigger one OSRM request for origin, destination and origin. Each returned leg feeds the car budget. Responses lacking both legs, valid GeoJSON or three waypoint snaps within 5 km fall back to the estimate. | Use a self-hosted driving instance or a compatible authorized host without client-side secrets. Self-hosting has no vendor API key or free hosted quota. Host limits apply. No shared demo server configured. |
-| [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) | Browser loads Leaflet 1.9.4 with integrity checks. Interactive maps request visible tiles only with attribution. No client key or environment setting. | Standard tile service is shared and best effort with no SLA. Keep attribution, browser caching and referrer, avoid prefetch and offline downloads. Arrange dedicated hosting for production traffic. |
+| [Frankfurter v2](https://frankfurter.dev/) | TRIPWISE_RATES enables hourly reference-rate retrieval for USD, GBP, MKD, CHF, RSD, TRY, JPY, AUD and CAD per EUR. Invalid, future, unavailable or more than seven-day-old rates use the last accepted rate up to seven days old, then the dated Frankfurter snapshot in tripwise-backend/src/main/resources/reference-rates.json. The offline planner reads the same snapshot. Update the date and all values together from the published EUR feed. EUR is the base. Source and publication date are shown in the budget. | Public no-key reference data. No approval required for the documented API. No guaranteed quota assumed. Respect fair use and underlying data licences. Rates are not executable payment quotes. |
+| [OSRM Route service](https://project-osrm.org/docs/v5.24.0/api/) | TRIPWISE_OSRM is an origin with no path or credentials. Use HTTPS or local HTTP loopback. A driving itinerary sends 2–30 public stop coordinates including the central return. Line geometry, time and length are shown as a separate preview with a six-hour cache. Daily time limits use local estimates. A chosen city can also trigger one OSRM request for origin, destination and origin. Each returned leg feeds the car budget. Responses lacking both legs, valid GeoJSON or three waypoint snaps within 5 km fall back to the estimate. | Use a self-hosted driving instance or a compatible authorized host without client-side secrets. Self-hosting has no vendor API key or free hosted quota. Host limits apply. Automatic driving requires your own server. |
+| [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) | Leaflet 1.9.4 is bundled locally. Interactive maps request visible tiles only with attribution. No client key or environment setting. | Standard tile service is shared and best effort with no SLA. Keep attribution, browser caching and referrer, avoid prefetch and offline downloads. Arrange dedicated hosting for production traffic. |
 | [Unsplash](https://unsplash.com/license) | Static images.unsplash.com URLs for editorial imagery. No search API or API key. The local SVG is a fallback. | Review individual image subjects and applicable rights before publication. No API quota assumed for an image search service. |
 
 ## Partner options evaluated
@@ -42,11 +42,17 @@ These are **not live connectors**. No live credentials were found or requested. 
 | [OpenRouteService](https://openrouteservice.org/dev/) | Alternative to OSRM. Check current API key eligibility in the developer portal. ORS_API_KEY reserved. | Review [hosted restrictions](https://openrouteservice.org/restrictions/) and plan limits before use. No free allowance or partner access assumed. |
 | [Public Nominatim](https://operations.osmfoundation.org/policies/nominatim/) | No integration or variable. No public autocomplete calls. | The public service prohibits client autocomplete and limits requests to one per second. Local suggestions and explicit Open-Meteo searches serve this application. |
 
+## Explicit public searches
+
+- [FOSSGIS OSRM](https://routing.openstreetmap.de/about.html) handles individual daily routes on button press with TRIPWISE_PUBLIC_ROUTES. The local server sends stop coordinates to routed-foot or routed-car. The provider logs requests. Maps include attribution and a correction link. The client uses a six-hour server cache, one upstream request per second per host at most and no bulk routing. Disable public routing in shared deployments. Use an authorized server for sustained use.
+- [Swiss transport API](https://transport.opendata.ch/docs.html) receives the chosen cities and outbound or return date on demand. Up to three connections from 08:00 local time are shown with station names and changes. Dates must be within one year. Results are cached for 15 minutes. The provider may resolve ambiguous cities to different stations. This endpoint supplies no group price or inventory.
+- The browser can open a Skyscanner search with supported airport codes, dates, adult count and currency. Booking.com links carry city, nights, currency, occupancy and accommodation filters. Check filters after redirect. TripWise receives no booking result. [Booking.com Demand](https://developers.booking.com/demand/docs/getting-started/prerequisites) requires approved affiliate access. [Duffel test offers](https://help.duffel.com/hc/en-gb/articles/4410085835282-Are-the-flight-prices-in-test-mode-sandbox-real) cannot confirm real fares.
+
 ## Reliability and privacy
 
 ProviderHttp uses fixed service URLs, two-second connection and four-second request timeouts, no redirects, a bounded 200-entry cache, a one-second per-host gap and backoff on failure or HTTP 429. Concurrent misses may fall back during cooldown. This per-process cache does not guarantee daily provider quotas. Add shared quota enforcement before public deployment. No account identity, account password, JWT, budget or checklist is sent to providers. The dedicated Duffel test adapter uses its own server-side access token. Explicit geocoding sends search text, forecast sends city coordinates and routing sends the stop sequence. Browser asset hosts can see network and request metadata. Never type personal addresses in the departure search.
 
-Service interfaces live in Providers.java. DemoProvider implements flight, ground and accommodation estimates. Cabin factors are illustrative and airport codes are notes only. Stays assume the centre with no real room inventory. Bus and train options are arithmetic estimates without timetable or seat claims. There is no real airline, hotel, transit or payment integration.
+Service interfaces live in Providers.java. DemoProvider implements flight, ground and accommodation estimates. Cabin factors are illustrative and airport codes are notes only. Stays assume the centre with no real room inventory. Bus and train options are arithmetic estimates without timetable or seat claims. The separate timetable panel never changes estimated fares. Airline and hotel inventory and payments remain external.
 
 ## Editorial photography
 
@@ -60,11 +66,11 @@ Each listed source page identifies the photograph as free under the [Unsplash Li
 
 ## Provider activation and verification for this revision
 
-Live API traffic was unavailable in the sandbox. Source and provider pages were reviewed. A configured flag reports capability, never a guarantee of a successful request. No paid subscriptions or partner accounts were activated.
+Local checks retrieved Frankfurter rates, weather and Swiss timetable data. A configured flag reports capability, never a guarantee of a successful request. No paid subscriptions or partner accounts were activated.
 
 ### Driving
 
-- OSRM needs road data covering the entire journey, including border regions, prepared with the driving profile. Use the [official server setup](https://github.com/Project-OSRM/osrm-backend) on your own infrastructure. Set TRIPWISE_OSRM to its authorized origin before backend startup. No shared public demonstration server is used. Fixture tests verify asymmetric distance, travel times and shared costs. A server response may contain ferries and does not establish legal travel, road closures, tolls or live traffic.
+- OSRM needs road data covering the entire journey, including border regions, prepared with the driving profile. Use the [official server setup](https://github.com/Project-OSRM/osrm-backend) on your own infrastructure. Set TRIPWISE_OSRM to its authorized origin before backend startup. The FOSSGIS button is independent of automatic driving calculations. Fixture tests verify asymmetric distance, travel times and shared costs. A server response may contain ferries and does not establish legal travel, road closures, tolls or live traffic.
 - [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) use api=1 with encoded origin, destination and travelmode for external driving and transit. The links are tested for direction and Unicode encoding. No account, key or Maps Platform billing is needed for these URLs. [Google Routes API](https://developers.google.com/maps/documentation/routes/usage-and-billing) is separate and unimplemented. It requires billing and authenticated access.
 - [OpenRouteService](https://openrouteservice.org/dev/) offers developer access under [published plans](https://openrouteservice.org/plans/). ORS_API_KEY remains reserved. No ORS connector is enabled.
 
@@ -83,7 +89,7 @@ Sign in and open Transport. Expand Duffel test flight search. Only explicit sear
 
 ### External searches and transport partnerships
 
-Links below open searches outside TripWise. Users enter trip details there. They require no key for ordinary navigation. No official authorization for automated inventory access was supplied. No partner-only parameters or unverified booking links are generated. Pricing, free tiers and quotas for partner services must be confirmed during onboarding. No environment variable activates the following link-only providers.
+Links below open searches outside TripWise. Some links prefill search criteria. They require no key for ordinary navigation. No official authorization for automated inventory access was supplied. No partner-only parameters or unverified booking links are generated. Pricing, free tiers and quotas for partner services must be confirmed during onboarding. No environment variable activates the following link-only providers.
 
 | Search page | Integration or application information |
 |---|---|
@@ -107,9 +113,13 @@ The demo and offline catalogues use [Aayush Gupta’s Lisbon tram](https://unspl
 
 ## Accommodation photography
 
-The Stay gallery uses local destination photographs from the [free Unsplash collection](https://unsplash.com/license). [Photo sources by city](tripwise-frontend/src/stayViews.json) link each file to the photographer’s page. Views are location examples and do not represent inventory, a specific room or a guaranteed view.
+The destination preview gallery uses local destination photographs from the [free Unsplash collection](https://unsplash.com/license). [Photo sources by city](tripwise-frontend/src/stayViews.json) link each file to the photographer’s page. Views are location examples and do not represent inventory, a specific room or a guaranteed view.
 
-Legacy category illustrations are distributed under the [Pexels licence](https://www.pexels.com/license/). These are generic examples, independent of destination or provider listings. Sources include [hotel](https://www.pexels.com/photo/164595/), [apartment](https://www.pexels.com/photo/1571460/), [hostel](https://www.pexels.com/photo/5137980/), [guesthouse](https://www.pexels.com/photo/106399/) and [resort](https://www.pexels.com/photo/261102/).
+[Landmark credits](tripwise-frontend/src/landmarks.json) record the Wikimedia Commons file, author, licence and image URL for each selected landmark. The browser requests thumbnails and crops them visually to fit the card. Follow each image credit for attribution and the [applicable reuse terms](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia). No external image search is performed while planning.
+
+[Stay photo credits](tripwise-frontend/src/stayPhotos.json) map each city and accommodation type to a separate local image. The 155 examples come from the [free Unsplash collection](https://unsplash.com/license) and Wikimedia Commons. Commons images link to their original file, author and individual Creative Commons licence. Cards crop the display with CSS and the gallery shows the full frame. Only identified locations have a place caption. Other interiors illustrate a style. The city views are separate from the accommodation and do not confirm any view, inventory or price.
+
+Fallback illustrations for additional destinations are distributed under the [Pexels licence](https://www.pexels.com/license/). These are generic examples, independent of destination or provider listings. Sources include [hotel](https://www.pexels.com/photo/164595/), [apartment](https://www.pexels.com/photo/1571460/), [hostel](https://www.pexels.com/photo/5137980/), [guesthouse](https://www.pexels.com/photo/106399/) and [resort](https://www.pexels.com/photo/261102/).
 
 ## Dorm rates
 

@@ -13,15 +13,33 @@ public class ProviderTest {
     final ProviderHttp offline=new ProviderHttp(json) {
         public Optional<Result> get(String url,Duration ttl){return Optional.empty();}
     };
+    @Test void timetableOnlyIncludesRequestedDateAndValidStations(){
+        var date=LocalDate.now().plusDays(1);
+        var stub=new ProviderHttp(json){
+            public Optional<Result> get(String url,Duration ttl){
+                assertTrue(url.contains("from=Zurich+HB&to=Milan&date="));
+                var rows=json.readTree("""
+                    {"connections":[{},{"from":{"station":{"name":"Zurich HB"},"departure":"%sT08:10:00+0100"},
+                    "to":{"station":{"name":"Milano Centrale"},"arrival":"%sT12:25:00+0100"},"transfers":1}]}
+                    """.formatted(date,date));
+                return Optional.of(new Result(rows,Instant.now()));
+            }
+        };
+        var service=new TravelData(stub,false,"");
+        assertEquals(1,service.connections("Zurich HB","Milan",date).connections().size());
+        assertTrue(service.connections("Zurich HB","Milan",date.plusDays(1)).connections().isEmpty());
+        assertThrows(org.springframework.web.server.ResponseStatusException.class,()->service.connections(" ","Milan",date));
+    }
     @Test void failedCallsAreSafe(){
         var service=new TravelData(offline,true,"http://localhost:5000");
         assertTrue(service.search("München").isEmpty());
         assertTrue(service.weather(new Destination()).isEmpty());
+        assertTrue(service.publicRoute(List.of(new Providers.Point(4,3),new Providers.Point(5,3)),true).isEmpty());
         assertTrue(service.route(List.of(new Providers.Point(4,3),new Providers.Point(5,3))).isEmpty());
         assertThrows(IllegalArgumentException.class,()->new TravelData(offline,true,"http://untrusted.invalid"));
     }
     @Test void rejectStaleRates(){
-        var rates=new ExchangeService(offline,1.08,.85,61.5);
+        var rates=new ExchangeService(offline);
         var rows=json.readTree("""
             [{"quote":"CHF","base":"EUR","date":"2026-02-01","rate":0.9},
              {"quote":"USD","base":"EUR","date":"2025-02-01","rate":1},
@@ -29,7 +47,7 @@ public class ProviderTest {
             """);
         assertEquals(Set.of("CHF"),rates.parse(rows,LocalDate.of(2026,2,2)).keySet());
         assertEquals(10,rates.all().size());
-        assertEquals("Demo rate",rates.quote("RSD").source());
+        assertEquals("Frankfurter snapshot",rates.quote("RSD").source());
     }
     @Test void roundTripUsesBothLegsAndSharedExpenses(){
         var stub=new ProviderHttp(json){
@@ -50,7 +68,7 @@ public class ProviderTest {
         var p=new mk.tripwise.model.dto.TripRequest(3L,"Skopje, North Macedonia",LocalDate.now(),5,2,1500,"EUR",
             Set.of(mk.tripwise.model.domain.Category.ART),"Culture","Any","Balanced","Car","Hotel",false,
             0,7,2,10,5,0,0,null);
-        var summary=new CostService(comparison,1.08,.85,61.5).summary(p,city,0);
+        var summary=new CostService(comparison,new ExchangeService(null)).summary(p,city,0);
         assertEquals(350,summary.journey().fuel());
         assertEquals(365,summary.total());
         assertEquals(182.5,summary.journey().unit());

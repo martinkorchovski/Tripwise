@@ -18,8 +18,11 @@ public class CostService {
         this.provider=provider;
         this.rates=rates;
     }
-    public CostService(TravelProvider provider,double usd,double gbp,double mkd){
-        this(provider,new ExchangeService(null,usd,gbp,mkd));
+    private String saving(List<Option> options,Option current,TripRequest p){
+        return options.stream().filter(o->!o.name().equals("Combined")&&!o.name().equals(current.name())&&o.total()<current.total())
+            .min(Comparator.comparingDouble(Option::total))
+            .map(o->o.name()+" could save "+round(current.total()-o.total())+" "+p.currency()+" before reserve. ")
+            .orElse("");
     }
     public static double round(double amount) {return BigDecimal.valueOf(amount).setScale(2,RoundingMode.HALF_UP).doubleValue();}
     public record Summary(Map<String,Double> costs, double total, double remaining, double percent,
@@ -87,9 +90,14 @@ public class CostService {
             "Requested transport unavailable. Estimated "+journey.name()+" instead. ":"";
         if(offers.source().contains("unknown origin"))warning+="Origin distance unknown. Travel uses a sample 1,800 km each way. Select a recognised city for a better estimate. ";
         if(journey.minutes()*2>p.days()*600)warning+="Travel may take most of this trip. Consider a longer stay or another route. ";
-        if(total>p.budget()) warning+=Collections.max(costs.entrySet(),Map.Entry.comparingByValue()).getKey()+
-            " is the largest expense. Try "+offers.journeys().getFirst().name()+", a "+
-            offers.stays().getFirst().name()+" stay, free sights or fewer days.";
+        if(total>p.budget()){
+            var grouped=new LinkedHashMap<>(costs);
+            grouped.remove("Return travel excluding fuel");
+            grouped.remove("Fuel");
+            grouped.put("Transport",journey.total());
+            warning+=Collections.max(grouped.entrySet(),Map.Entry.comparingByValue()).getKey()+
+                " is the largest expense. "+saving(offers.journeys(),journey,p)+saving(offers.stays(),stay,p);
+        }
         return new Summary(costs,total,round(p.budget()-total),round(total*100/p.budget()),
             round(total/p.days()),round(total/p.travellers()),journey,stay,offers,warning,rates.quote(p.currency()));
     }

@@ -75,7 +75,7 @@ test('React renders public routes, planner steps and local estimates',async()=>{
   try{
     const load=name=>server.ssrLoadModule('/src/'+name)
     const {default:App}=await load('App.jsx')
-    for(const [page,label] of Object.entries({home:'Find my trip',how:'Make it your adventure',privacy:'session storage',sources:'Data sources',about:'About TripWise','inspiration/beach':'Beach holidays',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Trip details'})){
+    for(const [page,label] of Object.entries({home:'Find my trip',how:'Make it your adventure',privacy:'session storage',sources:'Sources &amp; estimates',about:'About TripWise','inspiration/beach':'Beach holidays',inspiration:'Explore collection',login:'Welcome back',register:'Create your account',plan:'Trip details'})){
       globalThis.location={hash:'#'+page}
       assert.ok(render(h(App)).includes(label),page)
     }
@@ -116,7 +116,7 @@ test('React renders public routes, planner steps and local estimates',async()=>{
     assert.match(hotels,/Choose hotel/)
     assert.match(hotels,/Booking.com/)
     const transport=display(Comparison,{d,s,stay:false})
-    for(const text of ['Open driving route in Google Maps','FlixBus','Deutsche Bahn','Google Flights','Demo fare'])assert.ok(transport.includes(text),text)
+    for(const text of ['Open driving route in Google Maps','FlixBus','Deutsche Bahn','Google Flights','Estimated fare'])assert.ok(transport.includes(text),text)
     assert.ok(!transport.includes('Verified routing data'))
     const routed={...s,offers:{...s.offers,road:{outboundKm:900,returnKm:910,outboundMinutes:620,returnMinutes:630,fetched:'2026-12-01T00:00:00Z'}}}
     assert.match(display(Comparison,{d,s:routed,stay:false}),/1810.0 km/)

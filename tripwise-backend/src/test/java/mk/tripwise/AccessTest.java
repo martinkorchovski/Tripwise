@@ -124,6 +124,7 @@ class AccessTest {
         call("GET","/saved",null,null,401);
         call("GET","/providers",null,null,200);
         call("GET","/destinations",null,null,200);
+        call("POST","/auth/register",null,Map.of("email",email,"firstName","Test","lastName","Member","password","short-pass"),400);
         call("POST","/auth/register",null,account,200);
         call("POST","/auth/register",null,account,409);
         var u=users.findByEmail(email).orElseThrow();
@@ -197,7 +198,16 @@ class AccessTest {
         assertTrue(again.path("plan").path("summary").path("total").asDouble()<planned.path("total").asDouble());
         System.out.printf("Prague authenticated trip: %.2f EUR before and %.2f after removal%n",planned.path("total").asDouble(),
             again.path("plan").path("summary").path("total").asDouble());
+        var otherSession=login(email);
         call("POST","/auth/logout",token,null,200);
+        call("GET","/auth/me",otherSession,null,401);
+        var fresh=login(email);
+        call("DELETE","/auth/me",fresh,Map.of("password","wrong-password"),403);
+        call("GET",savedPath,fresh,null,200);
+        call("DELETE","/auth/me",fresh,Map.of("password",password),200);
+        assertTrue(users.findByEmail(email).isEmpty());
+        call("POST","/auth/register",null,account,200);
+        call("GET","/auth/me",fresh,null,401);
         call("GET","/auth/me",token,null,401);
     }
 }

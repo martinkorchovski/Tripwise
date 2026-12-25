@@ -15,7 +15,7 @@ public class DemoProvider implements Providers.BusProvider, Providers.TrainProvi
     private static final JsonNode beds=read("dorm-rates.json");
     static final JsonNode GUIDES=read("price-guides.json");
 
-    public DemoProvider(){this(new ExchangeService(null,1.08,.85,61.5));}
+    public DemoProvider(){this(new ExchangeService(null));}
 
     @org.springframework.beans.factory.annotation.Autowired
     public DemoProvider(Providers.CurrencyProvider rates){

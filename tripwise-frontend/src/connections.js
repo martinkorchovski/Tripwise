@@ -30,6 +30,13 @@ export function searches(mode,origin,city,reverse=false,p){
   const result=[...(providers[mode]||[])]
   if(['Bus','Train'].includes(mode))result.push(...providers.Combined)
   if(['Train','Combined','Bus'].includes(mode))result.push(['Transit directions',directions(origin,destination,reverse,'transit')])
+  if(mode==='Flight'&&p?.startDate&&airport(origin)&&airport(city.name)){
+    const [from,to]=reverse?[airport(city.name),airport(origin)]:[airport(origin),airport(city.name)]
+    const day=date=>date.slice(2).replaceAll('-','')
+    const dates=day(p.startDate)+'/'+day(daysFrom(p.startDate,p.days-1))
+    const params=new URLSearchParams({adultsv2:p.travellers,cabinclass:'economy',rtn:'1',currency:p.currency})
+    result[1]=['Skyscanner','https://www.skyscanner.com/transport/flights/'+from+'/'+to+'/'+dates+'/?'+params]
+  }
   if(mode==='Bus'&&airport(origin)==='SKP')result.push(['Skopje station','https://skopjebus.mk/en/app/lines/'])
   if(mode==='Stay'&&p&&p.days>1){
     const url=new URL('https://www.booking.com/searchresults.html')

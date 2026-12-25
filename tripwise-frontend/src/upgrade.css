@@ -1,0 +1,83 @@
+/* Shared surfaces for travel details and account information */
+.trust{max-width:920px;line-height:1.7}
+.trust>small,.serviceGrid article>small:first-child,.previewHero div>small{letter-spacing:.15em;font-weight:750;font-size:.75rem;color:var(--teal)}
+.trust>article,.serviceGrid article,.tripPreview .overviewDay,.scheduleLookup{
+  background:var(--surface);border:1px solid var(--stone);border-radius:18px;
+  padding:clamp(16px,3vw,26px);margin:18px 0;overflow-wrap:anywhere
+}
+.trust h1{font:600 clamp(2rem,5vw,3.5rem)/1.14 var(--display);margin:.25em 0}
+.trust article :is(h2,h3){margin:.25em 0}
+.serviceGrid,.previewFacts{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.serviceGrid article{margin:0;display:flex;align-items:start;flex-direction:column}
+.serviceGrid p{margin:0 0 16px}
+.serviceGrid b,.roomFit{background:var(--tint);color:var(--deep);padding:6px 12px;border-radius:12px;font-size:.85rem;margin-top:auto}
+.serviceGrid small{margin-top:6px}
+.trust form{display:grid;gap:14px;max-width:440px}
+.trust input[type=checkbox]{width:auto}
+button.erase{background:#a22c37;color:white}
+.roomPhoto{position:relative;margin:0;width:100%;border-radius:14px;overflow:hidden;background:var(--tint)}
+.roomPhoto img{display:block;width:100%;aspect-ratio:1.65;object-fit:cover}
+.roomPhoto figcaption{position:absolute;bottom:8px;left:8px;background:#092a30dc;padding:4px 10px;border-radius:10px;color:white;font-size:.77rem}
+.roomPhoto a{color:white;text-decoration:underline}
+.optionCard:has(.roomPhoto){align-items:stretch}
+.optionCard:has(.roomPhoto) .roomFit{margin:0;align-self:start}
+.roomPhoto figcaption{max-width:calc(100% - 16px);line-height:1.4;overflow-wrap:anywhere}
+.stayCaption small{font-weight:650;color:var(--muted)}
+.stayCaption button.link{font-size:.84rem;padding:4px 0}
+.roomPhoto button:hover img{filter:brightness(1.06)}
+@media(prefers-reduced-motion:no-preference){.roomPhoto img{transition:filter .18s}}
+.tripPreview{width:min(1040px,96vw);max-height:94dvh;padding-top:0;padding-bottom:20px;background:var(--surface);scroll-padding:72px 0;overflow-x:hidden}
+html:has(.tripPreview[open]){overflow:hidden}
+.previewTop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1100;background:var(--surface);padding:10px 0}
+.previewTop b{color:var(--teal)}
+.previewHero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:var(--deep);height:clamp(210px,36vh,410px)}
+.previewHero .photo,.previewHero img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.previewHero>div:last-child{position:absolute;inset:0;display:flex;flex-direction:column;align-items:start;justify-content:end;padding:clamp(16px,3vw,36px);background:linear-gradient(transparent 18%,#041b25d9)}
+.previewHero div>small,.previewHero h2,.previewHero .link{color:white}
+.previewHero h2{font:500 clamp(2.1rem,6vw,4.4rem)/1.1 var(--display)}
+.previewGallery{display:flex;gap:10px;margin:10px 0;overflow-x:auto}
+.previewGallery figure,.stopRow figure{flex:1;min-width:112px;margin:0}
+.previewGallery button{padding:0;background:var(--tint);overflow:hidden;width:100%;border-radius:12px}
+.previewGallery button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--teal);padding:3px}
+.previewGallery img,.stopRow img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:10px}
+.photoCredit{display:block;font-size:.72rem;overflow-wrap:anywhere;line-height:1.45}
+.previewFacts{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));margin:12px 0;gap:8px}
+.previewFacts b{border:1px solid var(--stone);border-radius:12px;padding:12px;font-size:.9rem;overflow-wrap:anywhere}
+.tripPreview .tripOverview.mapped{grid-template-columns:minmax(0,1fr);gap:14px}
+.tripPreview .overviewMap{position:static;grid-row:1}
+.tripPreview .overviewMap figure:not(.expanded) .map{height:clamp(265px,43dvh,460px)}
+.tripPreview .overviewMap label{display:flex;gap:12px;align-items:center}
+.tripPreview .overviewDay{margin:12px 0}
+.tripPreview .stopRow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--stone)}
+.tripPreview .stopRow:last-child{border-bottom:0}
+.stopRow figure{flex:0 0 22%;min-width:0}
+.stopRow button{min-width:0;flex:1}
+.stopRow em{grid-column:2/-1;font-size:.92rem;font-style:normal;color:var(--muted);line-height:1.55}
+.stopRow em small{display:block;color:var(--teal);margin-top:6px;font-weight:650}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:600px){
+  .tripPreview .stopRow{display:block}
+  .stopRow figure{margin-bottom:6px}
+  .stopRow img{aspect-ratio:2.4}
+  .previewFacts{grid-template-columns:1fr 1fr}
+  .previewFacts b{padding:9px;font-size:.8rem}
+  .tripPreview .overviewStop{grid-template-columns:26px 1fr;gap:6px}
+  .tripPreview .overviewStop>small{grid-column:2}
+}
+@media(prefers-reduced-motion:no-preference){
+  .tripPreview[open]{animation:revealTrip .2s ease-out}
+  .previewGallery img{transition:transform .2s}
+  .previewGallery button:hover img{transform:scale(1.045)}
+  @keyframes revealTrip{from{opacity:0;transform:translateY(10px)}}
+}
+
+.tripPreview .overviewMap label{white-space:nowrap}
+.tripPreview .overviewMap select{max-width:240px}
+
+.roomPhoto button{display:block;width:100%;padding:0;cursor:zoom-in}
+.roomPhoto button:focus-visible{outline-offset:-4px;outline-color:white}
+.stayGallery{width:min(680px,94vw);max-height:92dvh;border:0;border-radius:18px;background:var(--surface);color:var(--navy);overscroll-behavior:contain}
+.stayGallery::backdrop{background:#061c29b8}
+.stayGallery img{display:block;width:100%;max-height:46dvh;object-fit:contain;margin:14px 0;border-radius:12px}
+.stayGallery .line:last-child{margin-top:16px}
+html:has(.stayGallery[open]){overflow:hidden}

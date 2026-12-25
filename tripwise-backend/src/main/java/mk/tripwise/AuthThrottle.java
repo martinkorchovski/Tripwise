@@ -14,12 +14,17 @@ public class AuthThrottle extends OncePerRequestFilter {
     synchronized boolean allowed(String address,long now){
         if(now/60000!=minute){counters.clear();minute=now/60000;}
         if(counters.size()>=4096&&!counters.containsKey(address)) return false;
-        return counters.merge(address,1,Integer::sum)<=20;
+        return counters.merge(address,1,Integer::sum)<=(address.startsWith("planner:")?90:20);
     }
     protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain)
             throws IOException,ServletException {
-        if("POST".equals(req.getMethod())&&Set.of("/auth/login","/auth/register").contains(req.getServletPath())
-                &&!allowed(req.getRemoteAddr(),System.currentTimeMillis())){
+        String path=req.getServletPath();
+        boolean sensitive=("POST".equals(req.getMethod())&&Set.of("/auth/login","/auth/register").contains(path))
+            ||("DELETE".equals(req.getMethod())&&"/auth/me".equals(path));
+        boolean provider=path.startsWith("/providers/")&&!"OPTIONS".equals(req.getMethod());
+        boolean planning="POST".equals(req.getMethod())&&Set.of("/recommendations","/trips/preview").contains(path);
+        String bucket=sensitive?"auth:":provider?"providers:":"planner:";
+        if((sensitive||provider||planning)&&!allowed(bucket+req.getRemoteAddr(),System.currentTimeMillis())){
             res.setStatus(429);
             res.setHeader("Retry-After","60");
             res.setContentType("application/json");

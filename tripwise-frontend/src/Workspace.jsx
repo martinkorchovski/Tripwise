@@ -75,11 +75,11 @@ function Secret({confirm,register}){
     if(register)input.form.elements.confirmation.setCustomValidity(input.form.elements.confirmation.value!==password?'Passwords must match.':'')
   }
   return <div><label htmlFor={name}>{confirm?'Confirm password':'Password'}</label>
-    <div className="secret"><input id={name} type={show?'text':'password'} name={name} required minLength={8} maxLength={72}
+    <div className="secret"><input id={name} type={show?'text':'password'} name={name} required minLength={register?15:8} maxLength={72}
       onChange={validate} autoComplete={register?'new-password':'current-password'}/>
       <button type="button" className="link" aria-label={(show?'Hide ':'Show ')+(confirm?'confirmation':'password')} aria-pressed={show} onClick={()=>reveal(!show)}><Icon name="eye"/></button>
     </div></div>
 }
 export function Password({register}){
-  return <><Secret register={register}/>{register&&<><small>Use 8 or more characters, up to 72 UTF-8 bytes.</small><Secret confirm register/></>}</>
+  return <><Secret register={register}/>{register&&<><small>Use 15 or more characters, up to 72 UTF-8 bytes.</small><Secret confirm register/></>}</>
 }

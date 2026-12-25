@@ -20,7 +20,7 @@ export async function api(path, method = 'GET', body, signal) {
   if(owner!==token&&owner) throw Error('Session changed. Please reopen the page.')
   if (!res.ok) {
     if(res.status===401&&owner){
-      window.dispatchEvent(new CustomEvent('expired',{detail:{path,method,body}}))
+      window.dispatchEvent(new CustomEvent('expired',{detail:path.startsWith('/auth/')?{}:{path,method,body}}))
       throw new DOMException('Session expired','AbortError')
     }
     if(res.status===401&&publicRequest&&!path.startsWith('/auth/'))

@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 public class PlannerTest {
     final RouteOptimizer routes=new RouteOptimizer();
     final DemoProvider demo=new DemoProvider();
-    final CostService costs=new CostService(new TravelComparison(demo,demo,demo),1.08,.85,61.5);
+    final CostService costs=new CostService(new TravelComparison(demo,demo,demo),new mk.tripwise.service.ExchangeService(null));
     final PlannerService planner=new PlannerService(routes,costs);
     final Destination city=new Destination();
     TripRequest request(double budget,String currency) {
@@ -41,7 +41,7 @@ public class PlannerTest {
         assertEquals(113,s.total());
         assertEquals(-13,s.remaining());
         assertFalse(s.warning().isBlank());
-        assertEquals(1230,costs.tickets(request(10000,"MKD"),sight(1,0)));
+        assertEquals(1232.42,costs.tickets(request(10000,"MKD"),sight(1,0)));
     }
     @Test void balancedAndBounded() {
         var p=request(83,"EUR");

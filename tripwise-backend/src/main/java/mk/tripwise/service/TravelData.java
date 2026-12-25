@@ -15,6 +15,8 @@ public class TravelData implements GeographyProvider,WeatherProvider,RoutingProv
     private final ProviderHttp http;
     private final boolean meteo;
     private final String osrm;
+    @Value("${TRIPWISE_PUBLIC_ROUTES:false}") private boolean publicRoutes;
+    public boolean publicRoutes(){return publicRoutes;}
     public TravelData(ProviderHttp http,@Value("${TRIPWISE_METEO:false}") boolean meteo,
                       @Value("${TRIPWISE_OSRM:}") String osrm){
         this.http=http;
@@ -25,8 +27,37 @@ public class TravelData implements GeographyProvider,WeatherProvider,RoutingProv
     }
     public Map<String,String> status(){
         return Map.of("geography",meteo?"Open-Meteo / GeoNames enabled":"Local collection",
-            "weather",meteo?"Open-Meteo enabled":"Disabled","routing",osrm.isEmpty()?"Straight lines":"OSRM driving enabled",
-            "flights","Demo fares","accommodation","Demo stays","ground","Demo estimates");
+            "weather",meteo?"Open-Meteo enabled":"Disabled","routing",!osrm.isEmpty()?"OSRM driving enabled":publicRoutes?"FOSSGIS on request":"Straight lines",
+            "flights","External search","accommodation","External search","ground","Estimated fares");
+    }
+    public record Connection(String from,String to,String departure,String arrival,int transfers){}
+    public record Timetable(List<Connection> connections,java.time.Instant fetched){}
+    public Timetable connections(String from,String to,java.time.LocalDate date){
+        var today=java.time.LocalDate.now();
+        if(java.util.stream.Stream.of(from,to).anyMatch(s->s.isBlank()||s.length()>80||s.chars().anyMatch(Character::isISOControl))
+            ||date.isBefore(today)||date.isAfter(today.plusYears(1)))
+            throw new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.BAD_REQUEST,
+                "Choose two cities and a travel date within the next year.");
+        var result=http.get("https://transport.opendata.ch/v1/connections?from="+URLEncoder.encode(from,StandardCharsets.UTF_8)
+            +"&to="+URLEncoder.encode(to,StandardCharsets.UTF_8)+"&date="+date+"&time=08%3A00&limit=3",Duration.ofMinutes(15));
+        if(result.isEmpty())return new Timetable(List.of(),null);
+        var rows=new ArrayList<Connection>();
+        var format=java.time.format.DateTimeFormatter.ofPattern("uuuu-MM-dd'T'HH:mm:ssXX");
+        for(var row:result.get().data().path("connections")){
+            try{
+                var start=row.path("from");
+                var end=row.path("to");
+                var a=start.path("station").path("name").asString("");
+                var b=end.path("station").path("name").asString("");
+                var out=java.time.OffsetDateTime.parse(start.path("departure").asString(""),format);
+                var in=java.time.OffsetDateTime.parse(end.path("arrival").asString(""),format);
+                int changes=row.path("transfers").asInt(-1);
+                if(!a.isBlank()&&!b.isBlank()&&out.toLocalDate().equals(date)&&in.isAfter(out)&&changes>=0)
+                    rows.add(new Connection(a,b,out.toString(),in.toString(),changes));
+                if(rows.size()==3)break;
+            }catch(java.time.format.DateTimeParseException ignored){}
+        }
+        return new Timetable(rows,result.get().fetched());
     }
     public List<Place> search(String q){
         if(!meteo||q.strip().length()<3||q.length()>80) return List.of();
@@ -75,14 +106,23 @@ public class TravelData implements GeographyProvider,WeatherProvider,RoutingProv
         });
     }
     public Optional<ProviderHttp.Result> route(List<Point> points){
-        if(osrm.isEmpty())return Optional.empty();
+        return geometry(points,osrm);
+    }
+    // Public routing is only for individual map requests, never bulk recommendations.
+    public Optional<ProviderHttp.Result> publicRoute(List<Point> points,boolean walking){
+        if(!publicRoutes)return Optional.empty();
+        return geometry(points,"https://routing.openstreetmap.de/routed-"+(walking?"foot":"car"));
+    }
+    private Optional<ProviderHttp.Result> geometry(List<Point> points,String origin){
+        if(origin.isEmpty())return Optional.empty();
         String coords=points.stream().map(p->p.longitude()+","+p.latitude()).collect(Collectors.joining(";"));
-        return http.get(osrm+"/route/v1/driving/"+coords+"?overview=full&geometries=geojson&steps=false",
+        return http.get(origin+"/route/v1/driving/"+coords+"?overview=full&geometries=geojson&steps=false",
             Duration.ofHours(6)).filter(r->"Ok".equals(r.data().path("code").asString("")))
             .filter(r->{
                 var route=r.data().path("routes").path(0);
                 var coordsList=route.path("geometry").path("coordinates");
                 if(!"LineString".equals(route.path("geometry").path("type").asString(""))||!coordsList.isArray()||coordsList.size()<2||!route.path("duration").isNumber()||!route.path("distance").isNumber())return false;
+                if(route.path("distance").asDouble()<=0||route.path("duration").asDouble()<=0)return false;
                 for(var pair:coordsList) if(!pair.isArray()||!pair.path(0).isNumber()||!pair.path(1).isNumber()||Math.abs(pair.path(0).asDouble(999))>180||Math.abs(pair.path(1).asDouble(999))>90)return false;
                 return true;
             });
